@@ -1,4 +1,5 @@
 """D4: bounded FCFS scheduling with release-and-recompute preemption."""
+from collections import Counter
 from dataclasses import dataclass, replace
 from numbers import Integral
 from types import MappingProxyType
@@ -52,11 +53,15 @@ class Scheduler:
     budget; decode processes one token per request per step. Only newer resident
     requests can be preempted. Token IDs stay with the caller for replay.
     """
-    def __init__(self, cache, max_batch_tokens):
+    def __init__(self, cache, max_batch_tokens, prefix_tokens=None):
         self.max_batch_tokens = _positive_integer("max_batch_tokens", max_batch_tokens)
         if cache.block_tables or cache.lengths:
             raise ValueError("scheduler requires an empty managed cache")
+        if prefix_tokens is not None and not getattr(cache, "prefix_caching", False):
+            raise ValueError("prefix_tokens requires a cache created with prefix_caching=True")
         self.cache = cache
+        self._prefix_tokens = prefix_tokens  # (request_id, limit) -> that request's first tokens
+        self.reused_tokens = 0  # prefix tokens admitted from cache, including replays after preemption
         self._requests = {}
         self.requests = MappingProxyType(self._requests)
         self._pending = None
@@ -118,7 +123,15 @@ class Scheduler:
             if remaining == 0:
                 break
             state = self._requests[owner]
-            start = self.cache.lengths.get(owner, 0)
+            tokens, hit = None, ()
+            if self._prefix_tokens is not None and owner not in self.cache.block_tables:
+                # Match now, not at arrival: cached blocks may have been evicted since.
+                tokens = self._prefix_tokens(owner, max(state.processed_tokens, state.prompt_tokens))
+                hit = self.cache.prefix_index.match(tokens)
+                start = len(hit) * self.cache.block_size
+                state = replace(state, processed_tokens=max(state.processed_tokens, start))
+            else:
+                start = self.cache.lengths.get(owner, 0)
             if start < state.processed_tokens:
                 phase, stop = "recompute", state.processed_tokens
             elif start < state.prompt_tokens:
@@ -127,15 +140,23 @@ class Scheduler:
                 phase, stop = "decode", start + 1
             end = min(stop, start + remaining)
             required = (end + self.cache.block_size - 1) // self.cache.block_size
-            extra = required - len(self.cache.block_tables.get(owner, ()))
-            available = self.cache.num_free_blocks
-            victims = []
+            held = len(hit) if tokens is not None else len(self.cache.block_tables.get(owner, ()))
+            extra = required - held
+            ref_counts = self.cache.ref_counts  # one snapshot; the property copies the whole table
+            # Claiming a cached hit block makes it live, so it stops being obtainable.
+            available = self.cache.num_free_blocks - sum(1 for block in hit if ref_counts[block] == 0)
+            victims, dropped = [], Counter()  # dropped: references the chosen victims would release
             for candidate in reversed(active[index + 1:]):
                 if available >= extra:
                     break
                 if candidate in self.cache.block_tables:
                     victims.append(candidate)
-                    available += len(self.cache.block_tables[candidate])
+                    for block in self.cache.block_tables[candidate]:
+                        dropped[block] += 1
+                        # A block comes back only once every reference to it is released;
+                        # hit blocks are never credited because the new request claims them.
+                        if block not in hit and ref_counts[block] == dropped[block]:
+                            available += 1
             if available < extra:
                 # Earlier requests keep priority; do not evict anyone for an unfit plan.
                 break
@@ -146,6 +167,11 @@ class Scheduler:
                     previous, status="preempted", preemptions=previous.preemptions + 1,
                 )
                 preempted.append(victim)
+            if tokens is not None:
+                self.cache.admit_with_prefix(owner, tokens)
+                if self.cache.lengths[owner] != start:
+                    raise RuntimeError("prefix match changed while scheduling")
+                self.reused_tokens += start
             self.cache.reserve(owner, end)
             self._requests[owner] = replace(state, status="running")
             work.append(ScheduledWork(owner, start, end, phase))

@@ -44,22 +44,36 @@ class InferenceEngine:
     cumulative snapshots only for requests that sampled a token in that step.
     Forward failures before cache commit retain the D4 plan for retry.
     """
-    def __init__(self, model, kv_budget_bytes, block_size=16, max_batch_tokens=128):
+    def __init__(self, model, kv_budget_bytes, block_size=16, max_batch_tokens=128,
+                 prefix_caching=False):
         if model.training:
             raise ValueError("engine requires a model in eval mode")
         max_batch_tokens = _positive_integer("max_batch_tokens", max_batch_tokens)
         self.model = model
         self.memory_budget = plan_kv_memory(model, kv_budget_bytes, block_size)
-        self.cache = model.new_managed_paged_cache(self.memory_budget.num_blocks, block_size)
-        self.scheduler = Scheduler(self.cache, max_batch_tokens)
+        # The flag is passed only when enabled, so models with the older factory signature still work.
+        self.cache = (model.new_managed_paged_cache(self.memory_budget.num_blocks, block_size,
+                                                    prefix_caching=True)
+                      if prefix_caching else
+                      model.new_managed_paged_cache(self.memory_budget.num_blocks, block_size))
+        self.scheduler = Scheduler(
+            self.cache, max_batch_tokens,
+            (lambda owner, limit: self._requests[owner].ids[:limit].tolist()) if prefix_caching else None,
+        )
         self._requests = {}
         self._pending_logits = None
         self._closed = False
         if self.cache.allocated_bytes != self.memory_budget.allocated_bytes:
             raise RuntimeError("allocated KV bytes differ from the planned budget")
 
+    @property
+    def prefix_reused_tokens(self):
+        """Tokens whose K/V came from cached blocks instead of a forward row."""
+        return self.scheduler.reused_tokens
+
     @classmethod
-    def from_available_memory(cls, model, reserve_bytes, block_size=16, max_batch_tokens=128):
+    def from_available_memory(cls, model, reserve_bytes, block_size=16, max_batch_tokens=128,
+                              prefix_caching=False):
         """CUDA only: sample driver free bytes AFTER loading weights, minus explicit headroom.
 
         Headroom covers activations, logits, gather temporaries and other users.
@@ -72,7 +86,7 @@ class InferenceEngine:
         free_bytes, _ = torch.cuda.mem_get_info(device)
         if reserve_bytes >= free_bytes:
             raise ValueError("workspace reserve leaves no free memory for KV blocks")
-        return cls(model, free_bytes - reserve_bytes, block_size, max_batch_tokens)
+        return cls(model, free_bytes - reserve_bytes, block_size, max_batch_tokens, prefix_caching)
 
     def _check_model(self):
         if self._closed:
@@ -199,6 +213,12 @@ class InferenceEngine:
                 else:
                     torch.random.set_rng_state(state)
             raise
+        if self.cache.prefix_caching:
+            # Committed full blocks become reusable; this must precede the release of a finished request.
+            for item in plan.work:
+                if item.end // self.cache.block_size > item.start // self.cache.block_size:
+                    self.cache.register_prefix(
+                        item.request_id, self._requests[item.request_id].ids[:item.end].tolist())
         self.scheduler.complete_step()
         self._pending_logits = None
         for owner, (ids, reason) in updates.items():
