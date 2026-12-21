@@ -4,6 +4,18 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F1b status
+
+[F1b_cached_blocks.json](F1b_cached_blocks.json) was archived from the complete
+user-supplied Colab output on December 21, 2026. Its original timestamp
+`2026-12-21T13:43:20Z`, source `9a32e6e`, T4 environment and test log are preserved:
+all 289 tests passed in 25.42 seconds, with no skips (30 F1a, 23 F1b, 53 D2, 56 D3,
+51 D4 and 76 D5). The D2-D5 suites ran unchanged, so the default (prefix caching off)
+behavior is unaffected. The demos recorded the live/cached/empty state trace, tail-first
+eviction, an atomic refusal when only live blocks remained, and a shared-prefix lifecycle
+through `ManagedPagedKVCache(prefix_caching=True)`. They use a stub model, so this makes
+no engine integration or speed claim.
+
 ## F1a status
 
 [F1a_prefix_index.json](F1a_prefix_index.json) was archived from the complete

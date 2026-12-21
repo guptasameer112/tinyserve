@@ -83,7 +83,7 @@ Parts A to E and H make a project that can be explained end to end. Part F is wh
 - [x] D5 (422 B8/C1/C2/C3/D1/D2/D3/D4/D5 tests passed, 1 two-GPU test skipped; continuous generation, preemption/replay, failure/retry, seeded sampling, lifecycle and KV memory checks passed in Colab on 2026-11-10; FP16 paging and sampled FP32 greedy parity passed under the corrected precision contract)
 - [x] E1 (114 D5/E1 tests passed in Colab on 2026-11-11 at source cee6f49; live FP32 JSON/SSE parity, shared forwards, disconnect cancellation, full block release and shutdown validated)
 - [x] E2 (119 D5/E2 tests passed in Colab on 2026-11-11 at source 92de867; FP32 gate and all four FP16 workloads matched tokens, raw timing summaries verified, no preemption and full release; HF faster in all cases)
-- [ ] F1 (F1a done: 30 prefix-index tests passed in Colab on 2026-12-21 at source ddd26e9, pure Python; F1b allocator/cache, F1c scheduler/engine and F1d notebook/guide pending)
+- [ ] F1 (F1a done: 30 prefix-index tests passed in Colab on 2026-12-21 at source ddd26e9, pure Python; F1b done: 289 F1a/F1b/D2-D5 tests passed, no skips, in Colab on 2026-12-21 at source 9a32e6e, cached-block allocator and opt-in cache API with stub-model lifecycle; F1c scheduler/engine integration and F1d notebook/guide pending)
 - [ ] F2 F3 F4
 - [ ] G1 G2 G3 G4
 - [x] H (README, short blog and 22-chapter/65-page PDF verified locally on 2026-11-11: contents, bookmarks, internal/source-file links, hashes and sampled layout checked; static checks passed; CI and distribution builds excluded)
