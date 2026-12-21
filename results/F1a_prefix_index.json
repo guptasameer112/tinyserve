@@ -1,0 +1,58 @@
+{
+  "name": "F1a_prefix_index",
+  "timestamp_utc": "2026-12-21T13:20:43Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "ddd26e9",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "block_size": 4,
+    "chain_names_prompt_a": [
+      "db181f7d",
+      "84a2284c",
+      "248742ff"
+    ],
+    "chain_names_prompt_b": [
+      "ac9bfc52",
+      "d70d583d",
+      "3382c81d"
+    ],
+    "hit_blocks_new_request": [
+      10,
+      11
+    ],
+    "tokens_reusable": 8,
+    "exact_prompt_match": [
+      10,
+      11
+    ],
+    "one_extra_token_match": [
+      10,
+      11,
+      12
+    ],
+    "collision_genuine": [
+      0
+    ],
+    "collision_impostor": [],
+    "chain_before_forget": [
+      0,
+      1,
+      2
+    ],
+    "chain_after_forget": [
+      0
+    ],
+    "gpu_used": false,
+    "pytest": {
+      "returncode": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /content/tinyserve\nconfigfile: pyproject.toml\nplugins: langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0\ncollecting ... collected 30 items\n\ntests/test_f1_prefix_index.py::test_chain_digests_depend_on_every_earlier_token PASSED [  3%]\ntests/test_f1_prefix_index.py::test_partial_block_has_no_digest_and_salt_and_block_size_separate_chains PASSED [  6%]\ntests/test_f1_prefix_index.py::test_match_shares_full_blocks_but_never_the_final_token PASSED [ 10%]\ntests/test_f1_prefix_index.py::test_match_stops_at_first_divergence_and_is_read_only PASSED [ 13%]\ntests/test_f1_prefix_index.py::test_register_keeps_first_duplicate_and_is_idempotent PASSED [ 16%]\ntests/test_f1_prefix_index.py::test_register_indexes_only_full_blocks_and_only_given_blocks PASSED [ 20%]\ntests/test_f1_prefix_index.py::test_block_cannot_be_reindexed_for_other_content_until_forgotten PASSED [ 23%]\ntests/test_f1_prefix_index.py::test_forgetting_a_middle_block_makes_later_blocks_unreachable PASSED [ 26%]\ntests/test_f1_prefix_index.py::test_hash_collision_is_a_miss_and_never_served PASSED [ 30%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[0] PASSED         [ 33%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[-1] PASSED        [ 36%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[True] PASSED      [ 40%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[1.5] PASSED       [ 43%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[4] PASSED         [ 46%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens0] PASSED [ 50%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens1] PASSED [ 53%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens2] PASSED [ 56%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[abc] PASSED [ 60%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[None] PASSED [ 63%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens5] PASSED [ 66%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks0] PASSED [ 70%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks1] PASSED [ 73%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks2] PASSED [ 76%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[ab] PASSED [ 80%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[None] PASSED [ 83%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[0] PASSED [ 86%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[1] PASSED [ 90%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[2] PASSED [ 93%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[3] PASSED [ 96%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[4] PASSED [100%]\n\n============================== 30 passed in 0.11s ==============================\n",
+      "stderr": ""
+    }
+  }
+}

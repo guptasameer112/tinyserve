@@ -4,6 +4,15 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F1a status
+
+[F1a_prefix_index.json](F1a_prefix_index.json) was archived from the complete
+user-supplied Colab output on December 21, 2026. Its original timestamp
+`2026-12-21T13:20:43Z`, source `ddd26e9` and test log are preserved: all 30
+`tests/test_f1_prefix_index.py` tests passed in 0.11 seconds. The runtime had a
+T4 attached, but the lesson is pure Python (`gpu_used` is false). This validates
+only the hash-chain lookup table; no engine integration or speed claim exists yet.
+
 ## E2 status
 
 [E2_engine_vs_hf.json](E2_engine_vs_hf.json) was archived from the complete
