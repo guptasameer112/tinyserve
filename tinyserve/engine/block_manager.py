@@ -61,3 +61,8 @@ class BlockAllocator:
         self._ref_counts[block] -= 1
         if self._ref_counts[block] == 0:
             self._free.append(block)
+
+    def release_many(self, blocks):
+        """Release one request's table in order."""
+        for block in blocks:
+            self.release(block)

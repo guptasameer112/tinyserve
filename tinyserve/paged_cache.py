@@ -6,6 +6,8 @@ import torch
 
 from tinyserve.models.gqa import grouped_query_attention
 from tinyserve.engine.block_manager import BlockAllocator, _positive_integer
+from tinyserve.engine.prefix_allocator import PrefixBlockAllocator
+from tinyserve.engine.prefix_index import PrefixIndex
 from tinyserve.weights import head_dim
 
 
@@ -161,13 +163,53 @@ class ManagedPagedKVCache(PagedKVCache):
     """D3: grow and release disjoint request tables over one fixed D2 pool.
 
     Reserve capacity explicitly before forwarding. Reservations do not commit
-    tokens; a failed forward keeps its reservation for retry. No prefix sharing.
+    tokens; a failed forward keeps its reservation for retry.
+
+    F1b (opt-in prefix_caching=True): finished full blocks stay cached and indexed so a
+    new request can claim them with admit_with_prefix. Shared blocks are full and never
+    written. num_free_blocks then counts free plus cached blocks.
     """
-    def __init__(self, model, num_blocks, block_size):
-        self._allocator = BlockAllocator(num_blocks)
+    def __init__(self, model, num_blocks, block_size, prefix_caching=False):
+        block_size = _positive_integer("block_size", block_size)
+        if prefix_caching:
+            weight, config = model.get_input_embeddings().weight, model.config
+            salt = repr((str(weight.dtype), config.num_hidden_layers,
+                         config.num_key_value_heads, head_dim(config))).encode()
+            self._allocator = PrefixBlockAllocator(num_blocks, PrefixIndex(block_size, salt))
+        else:
+            self._allocator = BlockAllocator(num_blocks)
         self.num_blocks = self._allocator.num_blocks
-        self.block_size = _positive_integer("block_size", block_size)
+        self.block_size = block_size
         self._initialize_storage(model, {})
+
+    @property
+    def prefix_caching(self):
+        return isinstance(self._allocator, PrefixBlockAllocator)
+
+    @property
+    def prefix_index(self):
+        self._require_prefix_caching()
+        return self._allocator.index
+
+    @property
+    def cached_blocks(self):
+        self._require_prefix_caching()
+        return self._allocator.cached_blocks
+
+    @property
+    def num_cached_blocks(self):
+        self._require_prefix_caching()
+        return self._allocator.num_cached_blocks
+
+    def _require_prefix_caching(self):
+        if not self.prefix_caching:
+            raise ValueError("prefix caching is disabled for this cache")
+
+    def _known_request(self, request_id):
+        if (isinstance(request_id, bool) or not isinstance(request_id, Integral)
+                or request_id not in self._tables):
+            raise ValueError("unknown request ID")
+        return int(request_id)
 
     @property
     def free_blocks(self):
@@ -200,11 +242,48 @@ class ManagedPagedKVCache(PagedKVCache):
         self._lengths.setdefault(request_id, 0)
         return self._tables[request_id]
 
+    def admit_with_prefix(self, request_id, token_ids):
+        """Admit a new request on cached blocks that already hold its prefix K/V.
+
+        Returns the number of reused tokens, which is also the committed length.
+        The final token is never reused. Call reserve() next to grow the table.
+        """
+        self._require_prefix_caching()
+        if (isinstance(request_id, bool) or not isinstance(request_id, Integral)
+                or request_id < 0):
+            raise ValueError("request IDs must be nonnegative integers")
+        request_id = int(request_id)
+        if request_id in self._tables:
+            raise ValueError("request has already been admitted")
+        blocks = self._allocator.index.match(token_ids)
+        for block in blocks:  # claim before any allocation so none can be evicted
+            self._allocator.retain(block)
+        self._tables[request_id] = blocks
+        self._lengths[request_id] = len(blocks) * self.block_size
+        return self._lengths[request_id]
+
+    def register_prefix(self, request_id, token_ids):
+        """Index this request's full committed blocks; call after a successful forward commit.
+
+        Returns the number of newly indexed blocks. Blocks past the committed length
+        are never indexed, since they may still be written.
+        """
+        self._require_prefix_caching()
+        request_id = self._known_request(request_id)
+        committed = self._lengths[request_id]
+        if not isinstance(token_ids, (list, tuple)) or len(token_ids) < committed:
+            raise ValueError("token_ids must be a list covering the committed prefix")
+        return self._allocator.index.register(list(token_ids[:committed]), self._tables[request_id])
+
+    def reset(self, request_id):
+        if self.prefix_caching:
+            raise ValueError("reset would overwrite indexed or shared blocks; release the request instead")
+        super().reset(request_id)
+
     def release_request(self, request_id):
         """Forget a request and return its blocks, without clearing tensor bytes."""
         if (isinstance(request_id, bool) or not isinstance(request_id, Integral)
                 or request_id not in self._tables):
             raise ValueError("unknown request ID")
-        for block in self._tables.pop(request_id):
-            self._allocator.release(block)
+        self._allocator.release_many(self._tables.pop(request_id))
         del self._lengths[request_id]
