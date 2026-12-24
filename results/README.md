@@ -4,6 +4,27 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F1c status
+
+[F1c_engine_integration.json](F1c_engine_integration.json) was archived from the complete
+user-supplied Colab output on December 24, 2026. Its original timestamp
+`2026-12-24T11:51:40Z`, source `ad9b90b`, T4 environment and test log are preserved:
+all 298 tests passed in 13.58 seconds, with no skips (30 F1a, 23 F1b, 7 F1c engine,
+2 F1c scheduler, 53 D2, 56 D3, 51 D4 and 76 D5). The D2-D5 suites ran unchanged, so the
+default (prefix caching off) behavior is unaffected.
+
+An earlier run at the same source passed 296 tests but did not include the scheduler tests,
+because the Colab tab still held the old notebook. It is not archived. The randomized
+real-model test (`test_shared_prefix_workloads_match_generate`) printed `preemptions: 0`, so
+it never forced preemption. Preemption with cached and shared blocks is covered by the two
+deterministic scheduler tests in `tests/test_f1_prefix_scheduler.py`. These are policy-only
+simulations without a model.
+
+The scripted-model demos recorded 21 forward rows with prefix caching off against 9 with
+it on for three requests sharing a six-token prefix, with identical outputs and 12 tokens
+reused. That counts rows, not time: it makes no speed claim. Retry after an injected
+forward failure did not re-claim the prefix.
+
 ## F1b status
 
 [F1b_cached_blocks.json](F1b_cached_blocks.json) was archived from the complete
