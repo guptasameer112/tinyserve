@@ -4,6 +4,38 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F1d status
+
+[F1d_prefix_cache_timing.json](F1d_prefix_cache_timing.json) was archived from the complete
+user-supplied Colab output on December 24, 2026. Its original timestamp
+`2026-12-24T12:09:06Z`, source `2a8689b`, T4 environment and test log are preserved:
+all 319 tests passed in 22.45 seconds, with no skips (21 benchmark-harness tests plus the
+298 earlier F1 and D2-D5 tests).
+
+The FP32 gate (three requests, 32-token shared prefix, four outputs) produced identical tokens
+with prefix caching off and on. Reused tokens were `[0, 32, 32]` and forward rows fell from
+`51` to `[51, 19, 19]`.
+
+Three FP16 cases ran six sequential requests each, with 16-token suffixes, eight outputs,
+block size 16, a 128-row forward budget, one warmup per mode and three trials in alternating
+order. FP16 tokens were equal in every trial, reused tokens matched the whole-block formula
+and no request was preempted. Later requests (1 to 5) were measured; values are
+min / median / max over 15 pooled requests.
+
+| Shared prefix | Later-request rows off to on | Later TTFT ms, off | Later TTFT ms, on | Off/on later total-time ratio |
+|---|---|---|---|---|
+| 16 | 39 to 23 | 67.2 / 68.7 / 79.7 | 67.3 / 84.5 / 98.6 | 0.78, 0.93, 0.88 (per trial) |
+| 128 | 151 to 23 | 133.8 / 146.4 / 190.7 | 67.8 / 69.3 / 82.1 | 1.38, 1.18, 1.23 |
+| 512 | 535 to 23 | 326.7 / 340.8 / 429.7 | 65.6 / 69.0 / 98.9 | 1.51, 1.27, 1.53 |
+
+The 16-token prefix saved forward rows but no time. Timings were noisy: several runs in both
+modes show slow stretches of about 25 percent that end mid-run, so a three-trial median is not
+a tail-latency or general speedup claim. The first request in "on" mode was slower than "off"
+in all three trials at 16 tokens and in two of three at 512 tokens. That is unexplained; no
+profiling was done. Per-step time looks nearly independent of row count at these sizes, and
+later-request TTFT in "off" mode tracks the number of 128-row prefill chunks (cold-request medians of about 68 ms for one, 141 ms for two, 344 ms for five). That is consistent with, not proof of, step-count-limited
+prefill. Decode, HTTP, tokenizer cost and eviction pressure were not measured.
+
 ## F1c status
 
 [F1c_engine_integration.json](F1c_engine_integration.json) was archived from the complete

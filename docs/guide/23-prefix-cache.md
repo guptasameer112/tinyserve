@@ -23,8 +23,8 @@ validated by archived Colab runs:
 [F1a](../../results/F1a_prefix_index.json) (30 tests),
 [F1b](../../results/F1b_cached_blocks.json) (289 tests with the D2-D5 regressions) and
 [F1c](../../results/F1c_engine_integration.json) (298 tests). Those runs use a stub or
-scripted model, so they prove accounting and row counts, not speed. F1d measures the real
-model; its status is in the [results index](../../results/README.md).
+scripted model, so they prove accounting and row counts, not speed.
+[F1d](../../results/F1d_prefix_cache_timing.json) (319 tests) measures real TinyLlama on a T4.
 
 Everything is **opt-in**: `prefix_caching=False` is the default, so D3-E2 behavior and
 evidence are unchanged. No copy-on-write, partial-block sharing, cross-model sharing,
@@ -121,9 +121,36 @@ request with shared blocks frees only its unshared blocks. The first Colab run o
 not include them, because the open notebook was stale. Only the complete second run is
 archived.
 
-F1d adds the real-model questions: whether FP32 tokens match exactly, how many rows a shared
-prefix skips, and whether later requests get faster. It records ratios and asserts only the
-deterministic row accounting.
+## What the real model showed (F1d)
+
+The FP32 gate gave identical tokens with caching off and on. In FP16, tokens were equal in all
+trials, and reused tokens matched the whole-block formula exactly. Six sequential requests
+shared a prefix; later requests (1 to 5) are compared, with medians over 15 requests:
+
+| Shared prefix | Later-request rows, off to on | Later TTFT, off to on | Off/on total-time ratio per trial |
+|---|---|---|---|
+| 16 tokens | 39 to 23 | 68.7 to 84.5 ms | 0.78, 0.93, 0.88 |
+| 128 tokens | 151 to 23 | 146.4 to 69.3 ms | 1.38, 1.18, 1.23 |
+| 512 tokens | 535 to 23 | 340.8 to 69.0 ms | 1.51, 1.27, 1.53 |
+
+Four lessons from this table:
+
+- **Skipped rows are not skipped time.** The 16-token prefix skipped 41 percent of rows and
+  saved no time. Time per engine step was nearly independent of row count at these sizes
+  (about 67 ms whether a step ran 1 row or 32), and prefill runs in 128-row chunks. Off-mode
+  TTFT of about 68, 141 and 344 ms matches one, two and five chunks. Caching helps when it
+  removes whole prefill steps. This is consistent with the data but was not profiled.
+- **Total time improves less than TTFT.** Decode is unchanged, so a 512-token prefix cut TTFT
+  about fivefold but total time only about 1.5 times.
+- **The timings are noisy.** Several runs in both modes show slow stretches of about 25
+  percent that end mid-run, so a deterministic overhead is an unlikely cause. Three trials
+  support a direction, not a tail-latency or general speedup claim.
+- **One effect is unexplained.** The first request in "on" mode was slower than in "off" mode
+  in all three trials at 16 tokens and in two of three at 512 tokens, although nothing is
+  cached for it. No profiling was done.
+
+Decode, HTTP, tokenizer cost and eviction pressure were not measured, and the suffix tokens
+are arbitrary valid IDs.
 
 What prefix caching can and cannot do:
 

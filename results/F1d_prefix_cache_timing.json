@@ -1,0 +1,2804 @@
+{
+  "name": "F1d_prefix_cache_timing",
+  "timestamp_utc": "2026-12-24T12:09:06Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "2a8689b",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "test_run": {
+      "returncode": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /content/tinyserve\nconfigfile: pyproject.toml\nplugins: langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0\ncollecting ... collected 319 items\n\ntests/test_f1_bench.py::test_common_prefix_length[rows0-2] PASSED        [  0%]\ntests/test_f1_bench.py::test_common_prefix_length[rows1-3] PASSED        [  0%]\ntests/test_f1_bench.py::test_common_prefix_length[rows2-0] PASSED        [  0%]\ntests/test_f1_bench.py::test_common_prefix_length[rows3-2] PASSED        [  1%]\ntests/test_f1_bench.py::test_expected_reused_tokens_use_whole_blocks_and_skip_the_final_token[6-9-2-6] PASSED [  1%]\ntests/test_f1_bench.py::test_expected_reused_tokens_use_whole_blocks_and_skip_the_final_token[7-9-2-6] PASSED [  1%]\ntests/test_f1_bench.py::test_expected_reused_tokens_use_whole_blocks_and_skip_the_final_token[6-6-2-4] PASSED [  2%]\ntests/test_f1_bench.py::test_expected_reused_tokens_use_whole_blocks_and_skip_the_final_token[1-9-2-0] PASSED [  2%]\ntests/test_f1_bench.py::test_expected_reused_tokens_use_whole_blocks_and_skip_the_final_token[16-40-16-16] PASSED [  2%]\ntests/test_f1_bench.py::test_expected_reused_tokens_use_whole_blocks_and_skip_the_final_token[15-40-16-0] PASSED [  3%]\ntests/test_f1_bench.py::test_run_case_counts_rows_matches_tokens_and_restores_eos PASSED [  3%]\ntests/test_f1_bench.py::test_prefix_shorter_than_a_block_saves_nothing PASSED [  3%]\ntests/test_f1_bench.py::test_invalid_prompts_are_rejected[prompts0] PASSED [  4%]\ntests/test_f1_bench.py::test_invalid_prompts_are_rejected[prompts1] PASSED [  4%]\ntests/test_f1_bench.py::test_invalid_prompts_are_rejected[prompts2] PASSED [  4%]\ntests/test_f1_bench.py::test_invalid_prompts_are_rejected[prompts3] PASSED [  5%]\ntests/test_f1_bench.py::test_invalid_prompts_are_rejected[prompts4] PASSED [  5%]\ntests/test_f1_bench.py::test_invalid_numbers_are_rejected[kwargs0] PASSED [  5%]\ntests/test_f1_bench.py::test_invalid_numbers_are_rejected[kwargs1] PASSED [  5%]\ntests/test_f1_bench.py::test_invalid_numbers_are_rejected[kwargs2] PASSED [  6%]\ntests/test_f1_bench.py::test_invalid_numbers_are_rejected[kwargs3] PASSED [  6%]\ntests/test_f1_prefix_scheduler.py::test_claiming_cached_hit_blocks_is_not_counted_as_free_capacity PASSED [  6%]\ntests/test_f1_prefix_scheduler.py::test_preempting_a_request_with_shared_blocks_frees_only_unshared_ones PASSED [  7%]\ntests/test_f1_prefix_engine.py::test_second_request_processes_only_unshared_rows PASSED [  7%]\ntests/test_f1_prefix_engine.py::test_exact_repeat_still_runs_the_last_block PASSED [  7%]\ntests/test_f1_prefix_engine.py::test_prefix_caching_is_off_by_default PASSED [  8%]\ntests/test_f1_prefix_engine.py::test_forward_failure_retries_without_readmitting_the_prefix PASSED [  8%]\ntests/test_f1_prefix_engine.py::test_close_releases_every_lease_with_prefix_caching PASSED [  8%]\ntests/test_f1_prefix_engine.py::test_scheduler_rejects_prefix_lookup_without_a_prefix_cache PASSED [  9%]\ntests/test_f1_prefix_engine.py::test_shared_prefix_workloads_match_generate PASSED [  9%]\ntests/test_f1_prefix_allocator.py::test_released_indexed_blocks_are_cached_tail_first PASSED [  9%]\ntests/test_f1_prefix_allocator.py::test_cached_block_is_revived_by_retain_without_recomputation PASSED [ 10%]\ntests/test_f1_prefix_allocator.py::test_allocation_uses_empty_blocks_first_then_evicts_oldest_cached PASSED [ 10%]\ntests/test_f1_prefix_allocator.py::test_exhaustion_is_atomic_and_never_evicts_live_blocks PASSED [ 10%]\ntests/test_f1_prefix_allocator.py::test_default_allocator_release_many_keeps_in_order_release PASSED [ 10%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[0] PASSED [ 11%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[1] PASSED [ 11%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[2] PASSED [ 11%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[3] PASSED [ 12%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[4] PASSED [ 12%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[5] PASSED [ 12%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[6] PASSED [ 13%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[7] PASSED [ 13%]\ntests/test_f1_prefix_allocator.py::test_prefix_lifecycle_reuse_growth_sharing_and_eviction PASSED [ 13%]\ntests/test_f1_prefix_allocator.py::test_only_committed_full_blocks_are_indexed PASSED [ 14%]\ntests/test_f1_prefix_allocator.py::test_prefix_methods_are_rejected_when_disabled PASSED [ 14%]\ntests/test_f1_prefix_allocator.py::test_reset_is_rejected_with_prefix_caching PASSED [ 14%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[-1] PASSED [ 15%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[True] PASSED [ 15%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[1.5] PASSED [ 15%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[0] PASSED [ 15%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[None] PASSED [ 16%]\ntests/test_f1_prefix_allocator.py::test_invalid_prefix_calls_do_not_mutate PASSED [ 16%]\ntests/test_f1_prefix_index.py::test_chain_digests_depend_on_every_earlier_token PASSED [ 16%]\ntests/test_f1_prefix_index.py::test_partial_block_has_no_digest_and_salt_and_block_size_separate_chains PASSED [ 17%]\ntests/test_f1_prefix_index.py::test_match_shares_full_blocks_but_never_the_final_token PASSED [ 17%]\ntests/test_f1_prefix_index.py::test_match_stops_at_first_divergence_and_is_read_only PASSED [ 17%]\ntests/test_f1_prefix_index.py::test_register_keeps_first_duplicate_and_is_idempotent PASSED [ 18%]\ntests/test_f1_prefix_index.py::test_register_indexes_only_full_blocks_and_only_given_blocks PASSED [ 18%]\ntests/test_f1_prefix_index.py::test_block_cannot_be_reindexed_for_other_content_until_forgotten PASSED [ 18%]\ntests/test_f1_prefix_index.py::test_forgetting_a_middle_block_makes_later_blocks_unreachable PASSED [ 19%]\ntests/test_f1_prefix_index.py::test_hash_collision_is_a_miss_and_never_served PASSED [ 19%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[0] PASSED         [ 19%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[-1] PASSED        [ 20%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[True] PASSED      [ 20%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[1.5] PASSED       [ 20%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[4] PASSED         [ 21%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens0] PASSED [ 21%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens1] PASSED [ 21%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens2] PASSED [ 21%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[abc] PASSED [ 22%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[None] PASSED [ 22%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens5] PASSED [ 22%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks0] PASSED [ 23%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks1] PASSED [ 23%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks2] PASSED [ 23%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[ab] PASSED [ 24%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[None] PASSED [ 24%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[0] PASSED [ 24%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[1] PASSED [ 25%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[2] PASSED [ 25%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[3] PASSED [ 25%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[4] PASSED [ 26%]\ntests/test_d2_paged_cache.py::test_hand_slot_mapping_and_pool_cost PASSED [ 26%]\ntests/test_d2_paged_cache.py::test_tables_and_committed_lengths_cannot_be_changed_by_callers PASSED [ 26%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[0-2-tables0] PASSED [ 26%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-0-tables1] PASSED [ 27%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[True-2-tables2] PASSED [ 27%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-1.5-tables3] PASSED [ 27%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables4] PASSED [ 28%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables5] PASSED [ 28%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables6] PASSED [ 28%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables7] PASSED [ 29%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables8] PASSED [ 29%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables9] PASSED [ 29%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables10] PASSED [ 30%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables11] PASSED [ 30%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables12] PASSED [ 30%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables13] PASSED [ 31%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions0-owners0] PASSED [ 31%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions1-owners1] PASSED [ 31%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions2-owners2] PASSED [ 31%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions3-owners3] PASSED [ 32%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions4-None] PASSED [ 32%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions5-owners5] PASSED [ 32%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions6-owners6] PASSED [ 33%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions7-owners7] PASSED [ 33%]\ntests/test_d2_paged_cache.py::test_gather_uses_logical_order_and_hides_unwritten_slots PASSED [ 33%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[4-1] PASSED [ 34%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[4-2] PASSED [ 34%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[4-3] PASSED [ 34%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[4-4] PASSED [ 35%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[2-1] PASSED [ 35%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[2-2] PASSED [ 35%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[2-3] PASSED [ 36%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[2-4] PASSED [ 36%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[1-1] PASSED [ 36%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[1-2] PASSED [ 36%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[1-3] PASSED [ 37%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[1-4] PASSED [ 37%]\ntests/test_d2_paged_cache.py::test_mixed_decode_new_prefill_and_paused_request PASSED [ 37%]\ntests/test_d2_paged_cache.py::test_interleaved_input_order_is_scattered_back_correctly PASSED [ 38%]\ntests/test_d2_paged_cache.py::test_other_request_storage_cannot_affect_active_decode PASSED [ 38%]\ntests/test_d2_paged_cache.py::test_failed_later_layer_preserves_all_lengths_and_can_retry PASSED [ 38%]\ntests/test_d2_paged_cache.py::test_reset_one_request_reuses_blocks_and_leaves_other_length PASSED [ 39%]\ntests/test_d2_paged_cache.py::test_nonappend_positions_raise_before_writes[positions0] PASSED [ 39%]\ntests/test_d2_paged_cache.py::test_nonappend_positions_raise_before_writes[positions1] PASSED [ 39%]\ntests/test_d2_paged_cache.py::test_nonappend_positions_raise_before_writes[positions2] PASSED [ 40%]\ntests/test_d2_paged_cache.py::test_pool_capacity_and_model_context_are_separate_limits PASSED [ 40%]\ntests/test_d2_paged_cache.py::test_cache_model_dtype_eval_grad_and_backend_boundaries PASSED [ 40%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[layer] PASSED [ 41%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[key_shape] PASSED [ 41%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[key_dtype] PASSED [ 41%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[query_heads] PASSED [ 42%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[query_dtype] PASSED [ 42%]\ntests/test_d2_paged_cache.py::test_cuda_fp16_paged_against_same_rounded_weights_in_fp32 PASSED [ 42%]\ntests/test_d3_block_manager.py::test_reference_lifetime_and_reuse PASSED [ 42%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[0] PASSED [ 43%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[-1] PASSED [ 43%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[True] PASSED [ 43%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[1.5] PASSED [ 44%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[None] PASSED [ 44%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[-1] PASSED [ 44%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[3] PASSED [ 45%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[True] PASSED [ 45%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[0.5] PASSED [ 45%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[None] PASSED [ 46%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[2] PASSED [ 46%]\ntests/test_d3_block_manager.py::test_exhaustion_is_atomic_and_live_blocks_are_never_evicted PASSED [ 46%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[0] PASSED [ 47%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[1] PASSED [ 47%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[2] PASSED [ 47%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[3] PASSED [ 47%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[4] PASSED [ 48%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[5] PASSED [ 48%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[6] PASSED [ 48%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[7] PASSED [ 49%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[8] PASSED [ 49%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[9] PASSED [ 49%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[10] PASSED [ 50%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[11] PASSED [ 50%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[12] PASSED [ 50%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[13] PASSED [ 51%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[14] PASSED [ 51%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[15] PASSED [ 51%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[16] PASSED [ 52%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[17] PASSED [ 52%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[18] PASSED [ 52%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[19] PASSED [ 52%]\ntests/test_d3_block_manager.py::test_managed_growth_rounding_reset_release_and_read_only_views PASSED [ 53%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[-1-1] PASSED [ 53%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[True-1] PASSED [ 53%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1.5-1] PASSED [ 54%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[None-1] PASSED [ 54%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1-0] PASSED [ 54%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1--1] PASSED [ 55%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1-True] PASSED [ 55%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1-1.5] PASSED [ 55%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1-33] PASSED [ 56%]\ntests/test_d3_block_manager.py::test_failed_admission_and_growth_leave_tables_and_lengths_unchanged PASSED [ 56%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[0] PASSED [ 56%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[1] PASSED [ 57%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[2] PASSED [ 57%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[3] PASSED [ 57%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[4] PASSED [ 57%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[5] PASSED [ 58%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[6] PASSED [ 58%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[7] PASSED [ 58%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[8] PASSED [ 59%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[9] PASSED [ 59%]\ntests/test_d3_block_manager.py::test_managed_model_mixed_growth_reuse_and_failure_retry[cpu] PASSED [ 59%]\ntests/test_d3_block_manager.py::test_managed_model_mixed_growth_reuse_and_failure_retry[cuda] PASSED [ 60%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[0] PASSED         [ 60%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[-1] PASSED        [ 60%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[True] PASSED      [ 61%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[1.5] PASSED       [ 61%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[None] PASSED      [ 61%]\ntests/test_d4_scheduler.py::test_scheduler_requires_exclusive_empty_pool_and_detects_external_changes PASSED [ 62%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[-1-1-0] PASSED [ 62%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[True-1-0] PASSED [ 62%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[1.5-1-0] PASSED [ 63%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[None-1-0] PASSED [ 63%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-0-0] PASSED [ 63%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0--1-0] PASSED [ 63%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-True-0] PASSED [ 64%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1.5-0] PASSED [ 64%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1--1] PASSED [ 64%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1-True] PASSED [ 65%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1-1.5] PASSED [ 65%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1-None] PASSED [ 65%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-10-1] PASSED [ 66%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-33-0] PASSED [ 66%]\ntests/test_d4_scheduler.py::test_empty_scheduler_read_only_states_and_unique_lifetime_ids PASSED [ 66%]\ntests/test_d4_scheduler.py::test_continuous_admission_chunked_prefill_and_mixed_decode PASSED [ 67%]\ntests/test_d4_scheduler.py::test_newest_victim_recomputes_without_losing_logical_progress PASSED [ 67%]\ntests/test_d4_scheduler.py::test_lower_priority_request_waits_without_unnecessary_eviction PASSED [ 67%]\ntests/test_d4_scheduler.py::test_victim_selection_prefers_newest_resident_request PASSED [ 68%]\ntests/test_d4_scheduler.py::test_partial_recomputation_and_repeated_preemption_preserve_progress PASSED [ 68%]\ntests/test_d4_scheduler.py::test_incomplete_forward_preserves_pending_plan_and_rejects_lifecycle_changes PASSED [ 68%]\ntests/test_d4_scheduler.py::test_completion_validates_entire_batch_before_updating_any_request PASSED [ 68%]\ntests/test_d4_scheduler.py::test_cancel_waiting_running_and_preempted_requests PASSED [ 69%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[0] PASSED [ 69%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[1] PASSED [ 69%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[2] PASSED [ 70%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[3] PASSED [ 70%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[4] PASSED [ 70%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[5] PASSED [ 71%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[6] PASSED [ 71%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[7] PASSED [ 71%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[8] PASSED [ 72%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[9] PASSED [ 72%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[10] PASSED [ 72%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[11] PASSED [ 73%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[12] PASSED [ 73%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[13] PASSED [ 73%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[14] PASSED [ 73%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[15] PASSED [ 74%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[16] PASSED [ 74%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[17] PASSED [ 74%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[18] PASSED [ 75%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[19] PASSED [ 75%]\ntests/test_d4_scheduler.py::test_model_preemption_recompute_parity_and_failed_forward_retry[cpu] PASSED [ 75%]\ntests/test_d4_scheduler.py::test_model_preemption_recompute_parity_and_failed_forward_retry[cuda] PASSED [ 76%]\ntests/test_d5_engine.py::test_tinyllama_memory_uses_kv_heads_and_dtype[dtype0-45056] PASSED [ 76%]\ntests/test_d5_engine.py::test_tinyllama_memory_uses_kv_heads_and_dtype[dtype1-22528] PASSED [ 76%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[0-2] PASSED [ 77%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[-1-2] PASSED [ 77%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[True-2] PASSED [ 77%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1.5-2] PASSED [ 78%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[None-2] PASSED [ 78%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1-2] PASSED [ 78%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-0] PASSED [ 78%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000--1] PASSED [ 79%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-True] PASSED [ 79%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-1.5] PASSED [ 79%]\ntests/test_d5_engine.py::test_actual_storage_matches_budget_and_reuses_one_fixed_pool PASSED [ 80%]\ntests/test_d5_engine.py::test_three_outputs_need_prompt_and_two_decode_forwards PASSED [ 80%]\ntests/test_d5_engine.py::test_chunked_prefill_only_samples_its_last_row PASSED [ 80%]\ntests/test_d5_engine.py::test_continuous_arrival_mixes_prefill_decode_and_routes_each_request PASSED [ 81%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[2] PASSED [ 81%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[eos1] PASSED [ 81%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[eos2] PASSED [ 82%]\ntests/test_d5_engine.py::test_eos_at_final_budget_and_prompt_eos_semantics PASSED [ 82%]\ntests/test_d5_engine.py::test_zero_budget_clones_prompt_and_does_not_register_scheduler_work PASSED [ 82%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs0] PASSED [ 83%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs1] PASSED [ 83%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs2] PASSED [ 83%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs3] PASSED [ 84%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs4] PASSED [ 84%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs5] PASSED [ 84%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs6] PASSED [ 84%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs7] PASSED [ 85%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt0] PASSED [ 85%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt1] PASSED [ 85%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt2] PASSED [ 86%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt3] PASSED [ 86%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt4] PASSED [ 86%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[-1] PASSED       [ 87%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[True] PASSED     [ 87%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[1.5] PASSED      [ 87%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[None] PASSED     [ 88%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[9223372036854775808] PASSED [ 88%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[True] PASSED [ 88%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[-1] PASSED [ 89%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[64] PASSED [ 89%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[eos3] PASSED [ 89%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[2] PASSED [ 89%]\ntests/test_d5_engine.py::test_context_and_pool_limits_are_strict_and_exact_boundaries_work PASSED [ 90%]\ntests/test_d5_engine.py::test_cancellation_and_unique_lifetime_ids PASSED [ 90%]\ntests/test_d5_engine.py::test_preempted_request_can_be_cancelled_without_touching_other_blocks PASSED [ 90%]\ntests/test_d5_engine.py::test_preemption_replays_without_duplicate_outputs_or_extra_random_draws[False] PASSED [ 91%]\ntests/test_d5_engine.py::test_preemption_replays_without_duplicate_outputs_or_extra_random_draws[True] PASSED [ 91%]\ntests/test_d5_engine.py::test_forward_failure_keeps_plan_histories_and_rng_for_retry PASSED [ 91%]\ntests/test_d5_engine.py::test_sampling_failure_keeps_committed_logits_and_restores_all_rng[False] PASSED [ 92%]\ntests/test_d5_engine.py::test_sampling_failure_keeps_committed_logits_and_restores_all_rng[True] PASSED [ 92%]\ntests/test_d5_engine.py::test_invalid_logits_raise_without_success_shaped_output PASSED [ 92%]\ntests/test_d5_engine.py::test_model_eval_device_dtype_must_not_change_after_pool_creation PASSED [ 93%]\ntests/test_d5_engine.py::test_close_aborts_a_failed_pending_forward_and_is_idempotent PASSED [ 93%]\ntests/test_d5_engine.py::test_available_memory_requires_cuda_and_explicit_valid_headroom PASSED [ 93%]\ntests/test_d5_engine.py::test_real_model_preemption_generation_matches_hf_and_c2[cpu] PASSED [ 94%]\ntests/test_d5_engine.py::test_real_model_preemption_generation_matches_hf_and_c2[cuda] PASSED [ 94%]\ntests/test_d5_engine.py::test_real_later_layer_failure_retries_without_changing_resident_prefix PASSED [ 94%]\ntests/test_d5_engine.py::test_cuda_available_memory_rounding_and_fp16_reference PASSED [ 94%]\ntests/test_d5_engine.py::test_precision_probe_accepts_baseline_drift_without_relaxing_paging_checks PASSED [ 95%]\ntests/test_d5_engine.py::test_precision_probe_checks_argmax_even_when_logits_are_numerically_close PASSED [ 95%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-0] PASSED [ 95%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-1] PASSED [ 96%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-2] PASSED [ 96%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-0] PASSED [ 96%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-1] PASSED [ 97%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-2] PASSED [ 97%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-0] PASSED [ 97%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-1] PASSED [ 98%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-2] PASSED [ 98%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[None] PASSED [ 98%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid1] PASSED [ 99%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid2] PASSED [ 99%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid3] PASSED [ 99%]\ntests/test_d5_engine.py::test_precision_probe_rejects_mismatched_shapes_and_invalid_sample_flag PASSED [100%]\n\n============================= 319 passed in 22.45s =============================\n",
+      "stderr": ""
+    },
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "scope": "direct engine timing; sequential shared-prefix requests; no HTTP, tokenizer cost or text decoding",
+    "weights": "strict HF state_dict copy; FP32 parity gate, then converted to FP16 for timing",
+    "tf32_allowed": false,
+    "suffix_tokens": "arbitrary valid token IDs, 16 per request, distinct first token",
+    "fp32_gate": {
+      "num_requests": 3,
+      "prompt_tokens": [
+        48,
+        48,
+        48
+      ],
+      "common_prefix_tokens": 32,
+      "new_tokens": 4,
+      "trials": 1,
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "block_size": 16,
+      "max_batch_tokens": 128,
+      "eos_disabled_for_benchmark": true,
+      "original_eos_token_id": 2,
+      "warmup_runs_per_mode": 1,
+      "pool_setup_excluded": true,
+      "timing": "synchronized perf_counter per request, from admission until its last token ID is ready; no HTTP or text decoding",
+      "expected_reused_tokens_by_request": [
+        0,
+        32,
+        32
+      ],
+      "reused_tokens_by_request": [
+        0,
+        32,
+        32
+      ],
+      "forward_rows_by_request_off": [
+        51,
+        51,
+        51
+      ],
+      "forward_rows_by_request_on": [
+        51,
+        19,
+        19
+      ],
+      "summaries": {
+        "off": {
+          "first_request_ttft_ms": {
+            "min": 93.25938399996403,
+            "median": 93.25938399996403,
+            "max": 93.25938399996403,
+            "n": 1
+          },
+          "first_request_total_ms": {
+            "min": 284.19645099995705,
+            "median": 284.19645099995705,
+            "max": 284.19645099995705,
+            "n": 1
+          },
+          "later_request_ttft_ms": {
+            "min": 79.47755299994697,
+            "median": 79.54008849995375,
+            "max": 79.60262399996054,
+            "n": 2
+          },
+          "later_request_total_ms": {
+            "min": 264.4518070000004,
+            "median": 276.9349814999771,
+            "max": 289.4181559999538,
+            "n": 2
+          },
+          "sequence_total_ms": {
+            "min": 838.0664139999112,
+            "median": 838.0664139999112,
+            "max": 838.0664139999112,
+            "n": 1
+          }
+        },
+        "on": {
+          "first_request_ttft_ms": {
+            "min": 106.83856099996092,
+            "median": 106.83856099996092,
+            "max": 106.83856099996092,
+            "n": 1
+          },
+          "first_request_total_ms": {
+            "min": 384.59722199996804,
+            "median": 384.59722199996804,
+            "max": 384.59722199996804,
+            "n": 1
+          },
+          "later_request_ttft_ms": {
+            "min": 82.95881999998755,
+            "median": 83.71431199998369,
+            "max": 84.46980399997983,
+            "n": 2
+          },
+          "later_request_total_ms": {
+            "min": 315.11484800000744,
+            "median": 316.03893399997673,
+            "max": 316.963019999946,
+            "n": 2
+          },
+          "sequence_total_ms": {
+            "min": 1016.6750899999215,
+            "median": 1016.6750899999215,
+            "max": 1016.6750899999215,
+            "n": 1
+          }
+        }
+      },
+      "off_over_on_later_total_time": {
+        "min": 0.8762685596832113,
+        "median": 0.8762685596832113,
+        "max": 0.8762685596832113,
+        "n": 1
+      },
+      "token_ids_equal_in_all_trials": true,
+      "trial_records": [
+        {
+          "trial": 0,
+          "order": [
+            "off",
+            "on"
+          ],
+          "off": {
+            "requests": [
+              {
+                "ttft_ms": 93.25938399996403,
+                "latency_ms": 284.1832459999978,
+                "total_ms": 284.19645099995705,
+                "generated_token_ids": [
+                  344,
+                  29889,
+                  450,
+                  4996
+                ]
+              },
+              {
+                "ttft_ms": 79.60262399996054,
+                "latency_ms": 264.4357510000077,
+                "total_ms": 264.4518070000004,
+                "generated_token_ids": [
+                  278,
+                  17366,
+                  11203,
+                  29889
+                ]
+              },
+              {
+                "ttft_ms": 79.47755299994697,
+                "latency_ms": 289.398766999966,
+                "total_ms": 289.4181559999538,
+                "generated_token_ids": [
+                  568,
+                  29889,
+                  13,
+                  1576
+                ]
+              }
+            ],
+            "reused_tokens_by_request": [
+              0,
+              0,
+              0
+            ],
+            "forward_rows_by_request": [
+              51,
+              51,
+              51
+            ],
+            "num_blocks": 12,
+            "kv_pool_bytes": 8650752
+          },
+          "on": {
+            "requests": [
+              {
+                "ttft_ms": 106.83856099996092,
+                "latency_ms": 384.56680999996706,
+                "total_ms": 384.59722199996804,
+                "generated_token_ids": [
+                  344,
+                  29889,
+                  450,
+                  4996
+                ]
+              },
+              {
+                "ttft_ms": 84.46980399997983,
+                "latency_ms": 316.9311149999885,
+                "total_ms": 316.963019999946,
+                "generated_token_ids": [
+                  278,
+                  17366,
+                  11203,
+                  29889
+                ]
+              },
+              {
+                "ttft_ms": 82.95881999998755,
+                "latency_ms": 315.09407200002215,
+                "total_ms": 315.11484800000744,
+                "generated_token_ids": [
+                  568,
+                  29889,
+                  13,
+                  1576
+                ]
+              }
+            ],
+            "reused_tokens_by_request": [
+              0,
+              32,
+              32
+            ],
+            "forward_rows_by_request": [
+              51,
+              19,
+              19
+            ],
+            "num_blocks": 12,
+            "kv_pool_bytes": 8650752
+          },
+          "token_ids_equal_by_request": [
+            true,
+            true,
+            true
+          ],
+          "off_over_on_later_total_time": 0.8762685596832113
+        }
+      ]
+    },
+    "fp16_cases": [
+      {
+        "num_requests": 6,
+        "prompt_tokens": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "common_prefix_tokens": 16,
+        "new_tokens": 8,
+        "trials": 3,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "eos_disabled_for_benchmark": true,
+        "original_eos_token_id": 2,
+        "warmup_runs_per_mode": 1,
+        "pool_setup_excluded": true,
+        "timing": "synchronized perf_counter per request, from admission until its last token ID is ready; no HTTP or text decoding",
+        "expected_reused_tokens_by_request": [
+          0,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "reused_tokens_by_request": [
+          0,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "forward_rows_by_request_off": [
+          39,
+          39,
+          39,
+          39,
+          39,
+          39
+        ],
+        "forward_rows_by_request_on": [
+          39,
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "summaries": {
+          "off": {
+            "first_request_ttft_ms": {
+              "min": 66.93153300000176,
+              "median": 67.605239000045,
+              "max": 69.85347800002728,
+              "n": 3
+            },
+            "first_request_total_ms": {
+              "min": 529.6274940000103,
+              "median": 544.6691989999977,
+              "max": 550.5556310000088,
+              "n": 3
+            },
+            "later_request_ttft_ms": {
+              "min": 67.15023000003839,
+              "median": 68.66009800000938,
+              "max": 79.6658589999879,
+              "n": 15
+            },
+            "later_request_total_ms": {
+              "min": 530.3499720000104,
+              "median": 540.8086379999872,
+              "max": 643.1186869999692,
+              "n": 15
+            },
+            "sequence_total_ms": {
+              "min": 3224.373883000112,
+              "median": 3264.834946999997,
+              "max": 3341.3523669999563,
+              "n": 3
+            }
+          },
+          "on": {
+            "first_request_ttft_ms": {
+              "min": 69.41025899999431,
+              "median": 70.60173600001463,
+              "max": 91.04393400002664,
+              "n": 3
+            },
+            "first_request_total_ms": {
+              "min": 680.8223879999673,
+              "median": 681.1104629999818,
+              "max": 719.0565600000127,
+              "n": 3
+            },
+            "later_request_ttft_ms": {
+              "min": 67.34801100003551,
+              "median": 84.51646699995763,
+              "max": 98.58166800000845,
+              "n": 15
+            },
+            "later_request_total_ms": {
+              "min": 532.8985699999862,
+              "median": 687.583874999973,
+              "max": 710.0616179999975,
+              "n": 15
+            },
+            "sequence_total_ms": {
+              "min": 3546.939504000022,
+              "median": 3907.784336999896,
+              "max": 4155.832440999973,
+              "n": 3
+            }
+          }
+        },
+        "off_over_on_later_total_time": {
+          "min": 0.7811500699006415,
+          "median": 0.8817701195068334,
+          "max": 0.9349599390201832,
+          "n": 3
+        },
+        "token_ids_equal_in_all_trials": true,
+        "trial_records": [
+          {
+            "trial": 0,
+            "order": [
+              "off",
+              "on"
+            ],
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 67.605239000045,
+                  "latency_ms": 550.5417510000257,
+                  "total_ms": 550.5556310000088,
+                  "generated_token_ids": [
+                    344,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432
+                  ]
+                },
+                {
+                  "ttft_ms": 69.15617399999974,
+                  "latency_ms": 544.5383240000297,
+                  "total_ms": 544.5514070000286,
+                  "generated_token_ids": [
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204
+                  ]
+                },
+                {
+                  "ttft_ms": 67.15023000003839,
+                  "latency_ms": 544.439146000002,
+                  "total_ms": 544.4520610000154,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701,
+                    29916
+                  ]
+                },
+                {
+                  "ttft_ms": 68.48512099998061,
+                  "latency_ms": 538.7218559999951,
+                  "total_ms": 538.7350849999848,
+                  "generated_token_ids": [
+                    278,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975
+                  ]
+                },
+                {
+                  "ttft_ms": 69.24892099999624,
+                  "latency_ms": 547.580001999961,
+                  "total_ms": 547.59338599996,
+                  "generated_token_ids": [
+                    29913,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975,
+                    278,
+                    17366
+                  ]
+                },
+                {
+                  "ttft_ms": 70.10699799997155,
+                  "latency_ms": 538.9331929999912,
+                  "total_ms": 538.9473769999995,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                39,
+                39,
+                39,
+                39,
+                39,
+                39
+              ],
+              "num_blocks": 18,
+              "kv_pool_bytes": 6488064
+            },
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 70.60173600001463,
+                  "latency_ms": 681.0778899999832,
+                  "total_ms": 681.1104629999818,
+                  "generated_token_ids": [
+                    344,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432
+                  ]
+                },
+                {
+                  "ttft_ms": 86.35015999999496,
+                  "latency_ms": 691.712879000022,
+                  "total_ms": 691.7312119999792,
+                  "generated_token_ids": [
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204
+                  ]
+                },
+                {
+                  "ttft_ms": 98.58166800000845,
+                  "latency_ms": 691.3540300000136,
+                  "total_ms": 691.3726650000172,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701,
+                    29916
+                  ]
+                },
+                {
+                  "ttft_ms": 84.59761400001753,
+                  "latency_ms": 686.3019390000318,
+                  "total_ms": 686.3217070000474,
+                  "generated_token_ids": [
+                    278,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975
+                  ]
+                },
+                {
+                  "ttft_ms": 84.82593299999053,
+                  "latency_ms": 710.0202409999952,
+                  "total_ms": 710.0616179999975,
+                  "generated_token_ids": [
+                    29913,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975,
+                    278,
+                    17366
+                  ]
+                },
+                {
+                  "ttft_ms": 90.56961799996088,
+                  "latency_ms": 695.220466999956,
+                  "total_ms": 695.2347759999498,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                16,
+                16,
+                16,
+                16,
+                16
+              ],
+              "forward_rows_by_request": [
+                39,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 18,
+              "kv_pool_bytes": 6488064
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 0.7811500699006415
+          },
+          {
+            "trial": 1,
+            "order": [
+              "on",
+              "off"
+            ],
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 69.41025899999431,
+                  "latency_ms": 680.8095330000015,
+                  "total_ms": 680.8223879999673,
+                  "generated_token_ids": [
+                    344,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432
+                  ]
+                },
+                {
+                  "ttft_ms": 69.13486500002364,
+                  "latency_ms": 697.076729999992,
+                  "total_ms": 697.0904120000228,
+                  "generated_token_ids": [
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204
+                  ]
+                },
+                {
+                  "ttft_ms": 70.44143299998495,
+                  "latency_ms": 541.961294000032,
+                  "total_ms": 541.9751929999848,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701,
+                    29916
+                  ]
+                },
+                {
+                  "ttft_ms": 68.21246600003406,
+                  "latency_ms": 550.1747950000322,
+                  "total_ms": 550.1879090000443,
+                  "generated_token_ids": [
+                    278,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975
+                  ]
+                },
+                {
+                  "ttft_ms": 67.8051169999776,
+                  "latency_ms": 532.8276539999592,
+                  "total_ms": 532.8985699999862,
+                  "generated_token_ids": [
+                    29913,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975,
+                    278,
+                    17366
+                  ]
+                },
+                {
+                  "ttft_ms": 67.34801100003551,
+                  "latency_ms": 543.9519420000352,
+                  "total_ms": 543.9650320000169,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                16,
+                16,
+                16,
+                16,
+                16
+              ],
+              "forward_rows_by_request": [
+                39,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 18,
+              "kv_pool_bytes": 6488064
+            },
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 66.93153300000176,
+                  "latency_ms": 544.6549010000012,
+                  "total_ms": 544.6691989999977,
+                  "generated_token_ids": [
+                    344,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432
+                  ]
+                },
+                {
+                  "ttft_ms": 67.5233819999903,
+                  "latency_ms": 537.2058019999599,
+                  "total_ms": 537.2189999999932,
+                  "generated_token_ids": [
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204
+                  ]
+                },
+                {
+                  "ttft_ms": 67.69073200001685,
+                  "latency_ms": 530.3359940000405,
+                  "total_ms": 530.3499720000104,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701,
+                    29916
+                  ]
+                },
+                {
+                  "ttft_ms": 67.97999299999447,
+                  "latency_ms": 538.9839470000197,
+                  "total_ms": 538.9974910000319,
+                  "generated_token_ids": [
+                    278,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975
+                  ]
+                },
+                {
+                  "ttft_ms": 68.66009800000938,
+                  "latency_ms": 531.640694000032,
+                  "total_ms": 531.6560010000444,
+                  "generated_token_ids": [
+                    29913,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975,
+                    278,
+                    17366
+                  ]
+                },
+                {
+                  "ttft_ms": 67.98376700004383,
+                  "latency_ms": 541.4681170000222,
+                  "total_ms": 541.4822200000344,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                39,
+                39,
+                39,
+                39,
+                39,
+                39
+              ],
+              "num_blocks": 18,
+              "kv_pool_bytes": 6488064
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 0.9349599390201832
+          },
+          {
+            "trial": 2,
+            "order": [
+              "off",
+              "on"
+            ],
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 69.85347800002728,
+                  "latency_ms": 529.6143020000272,
+                  "total_ms": 529.6274940000103,
+                  "generated_token_ids": [
+                    344,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432
+                  ]
+                },
+                {
+                  "ttft_ms": 69.74547999999459,
+                  "latency_ms": 545.2045590000125,
+                  "total_ms": 545.2172369999744,
+                  "generated_token_ids": [
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204
+                  ]
+                },
+                {
+                  "ttft_ms": 68.25310599998602,
+                  "latency_ms": 540.7951149999803,
+                  "total_ms": 540.8086379999872,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701,
+                    29916
+                  ]
+                },
+                {
+                  "ttft_ms": 70.63635700001214,
+                  "latency_ms": 548.3242910000286,
+                  "total_ms": 548.3377710000354,
+                  "generated_token_ids": [
+                    278,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975
+                  ]
+                },
+                {
+                  "ttft_ms": 69.11904499997945,
+                  "latency_ms": 534.2287130000045,
+                  "total_ms": 534.2425399999797,
+                  "generated_token_ids": [
+                    29913,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975,
+                    278,
+                    17366
+                  ]
+                },
+                {
+                  "ttft_ms": 79.6658589999879,
+                  "latency_ms": 643.0756620000011,
+                  "total_ms": 643.1186869999692,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                39,
+                39,
+                39,
+                39,
+                39,
+                39
+              ],
+              "num_blocks": 18,
+              "kv_pool_bytes": 6488064
+            },
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 91.04393400002664,
+                  "latency_ms": 719.0340060000153,
+                  "total_ms": 719.0565600000127,
+                  "generated_token_ids": [
+                    344,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432
+                  ]
+                },
+                {
+                  "ttft_ms": 90.92305999996597,
+                  "latency_ms": 687.5647869999852,
+                  "total_ms": 687.583874999973,
+                  "generated_token_ids": [
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204
+                  ]
+                },
+                {
+                  "ttft_ms": 84.51646699995763,
+                  "latency_ms": 708.8233399999808,
+                  "total_ms": 708.8456319999636,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701,
+                    29916
+                  ]
+                },
+                {
+                  "ttft_ms": 90.94235499998149,
+                  "latency_ms": 690.449808999972,
+                  "total_ms": 690.4634789999591,
+                  "generated_token_ids": [
+                    278,
+                    4996,
+                    17354,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975
+                  ]
+                },
+                {
+                  "ttft_ms": 72.69631899998785,
+                  "latency_ms": 551.244687999997,
+                  "total_ms": 551.2589350000212,
+                  "generated_token_ids": [
+                    29913,
+                    1701,
+                    29916,
+                    432,
+                    17204,
+                    975,
+                    278,
+                    17366
+                  ]
+                },
+                {
+                  "ttft_ms": 67.94965500000671,
+                  "latency_ms": 550.5550859999744,
+                  "total_ms": 550.5758559999663,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                16,
+                16,
+                16,
+                16,
+                16
+              ],
+              "forward_rows_by_request": [
+                39,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 18,
+              "kv_pool_bytes": 6488064
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 0.8817701195068334
+          }
+        ]
+      },
+      {
+        "num_requests": 6,
+        "prompt_tokens": [
+          144,
+          144,
+          144,
+          144,
+          144,
+          144
+        ],
+        "common_prefix_tokens": 128,
+        "new_tokens": 8,
+        "trials": 3,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "eos_disabled_for_benchmark": true,
+        "original_eos_token_id": 2,
+        "warmup_runs_per_mode": 1,
+        "pool_setup_excluded": true,
+        "timing": "synchronized perf_counter per request, from admission until its last token ID is ready; no HTTP or text decoding",
+        "expected_reused_tokens_by_request": [
+          0,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "reused_tokens_by_request": [
+          0,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "forward_rows_by_request_off": [
+          151,
+          151,
+          151,
+          151,
+          151,
+          151
+        ],
+        "forward_rows_by_request_on": [
+          151,
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "summaries": {
+          "off": {
+            "first_request_ttft_ms": {
+              "min": 140.206542000044,
+              "median": 140.96269999998867,
+              "max": 172.1104910000122,
+              "n": 3
+            },
+            "first_request_total_ms": {
+              "min": 607.8267640000377,
+              "median": 608.2939869999677,
+              "max": 770.9180420000052,
+              "n": 3
+            },
+            "later_request_ttft_ms": {
+              "min": 133.8482010000348,
+              "median": 146.36006400002088,
+              "max": 190.6705559999864,
+              "n": 15
+            },
+            "later_request_total_ms": {
+              "min": 597.8200029999812,
+              "median": 627.9422750000094,
+              "max": 881.4129790000038,
+              "n": 15
+            },
+            "sequence_total_ms": {
+              "min": 3807.8991350000706,
+              "median": 4163.336944000037,
+              "max": 4413.502848999997,
+              "n": 3
+            }
+          },
+          "on": {
+            "first_request_ttft_ms": {
+              "min": 138.78421700002264,
+              "median": 144.6473830000059,
+              "max": 151.5181060000259,
+              "n": 3
+            },
+            "first_request_total_ms": {
+              "min": 593.3085330000267,
+              "median": 622.6020650000237,
+              "max": 672.127574000001,
+              "n": 3
+            },
+            "later_request_ttft_ms": {
+              "min": 67.81128300002592,
+              "median": 69.33284100000492,
+              "max": 82.07683700004509,
+              "n": 15
+            },
+            "later_request_total_ms": {
+              "min": 531.0879140000111,
+              "median": 548.1803700000114,
+              "max": 559.7923340000079,
+              "n": 15
+            },
+            "sequence_total_ms": {
+              "min": 3343.6762190001446,
+              "median": 3371.293403000152,
+              "max": 3383.0839059999676,
+              "n": 3
+            }
+          }
+        },
+        "off_over_on_later_total_time": {
+          "min": 1.180421954137206,
+          "median": 1.233441957331041,
+          "max": 1.384371103948177,
+          "n": 3
+        },
+        "token_ids_equal_in_all_trials": true,
+        "trial_records": [
+          {
+            "trial": 0,
+            "order": [
+              "off",
+              "on"
+            ],
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 140.96269999998867,
+                  "latency_ms": 608.2774789999803,
+                  "total_ms": 608.2939869999677,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 135.31510300003902,
+                  "latency_ms": 616.4506200000233,
+                  "total_ms": 616.4674270000319,
+                  "generated_token_ids": [
+                    278,
+                    1701,
+                    29916,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 147.47987699996656,
+                  "latency_ms": 749.6919419999699,
+                  "total_ms": 749.7196420000023,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 190.6705559999864,
+                  "latency_ms": 775.3089610000075,
+                  "total_ms": 775.339324000015,
+                  "generated_token_ids": [
+                    278,
+                    1095,
+                    310,
+                    278,
+                    2462,
+                    29892,
+                    278,
+                    4996
+                  ]
+                },
+                {
+                  "ttft_ms": 176.70743299999003,
+                  "latency_ms": 782.2452039999916,
+                  "total_ms": 782.269489999976,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    275,
+                    333,
+                    29873,
+                    332,
+                    275,
+                    333
+                  ]
+                },
+                {
+                  "ttft_ms": 174.20863699999245,
+                  "latency_ms": 881.3850689999754,
+                  "total_ms": 881.4129790000038,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                151,
+                151,
+                151,
+                151,
+                151,
+                151
+              ],
+              "num_blocks": 60,
+              "kv_pool_bytes": 21626880
+            },
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 151.5181060000259,
+                  "latency_ms": 622.588320000034,
+                  "total_ms": 622.6020650000237,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 70.83425100000795,
+                  "latency_ms": 559.7766509999929,
+                  "total_ms": 559.7923340000079,
+                  "generated_token_ids": [
+                    278,
+                    1701,
+                    29916,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 68.84971700003462,
+                  "latency_ms": 539.2918980000445,
+                  "total_ms": 539.3091000000254,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 69.76392500001793,
+                  "latency_ms": 558.9628060000109,
+                  "total_ms": 558.9773340000193,
+                  "generated_token_ids": [
+                    278,
+                    1095,
+                    310,
+                    278,
+                    2462,
+                    29892,
+                    278,
+                    4996
+                  ]
+                },
+                {
+                  "ttft_ms": 68.42717200004245,
+                  "latency_ms": 537.8936080000472,
+                  "total_ms": 537.9080950000343,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    275,
+                    333,
+                    29873,
+                    332,
+                    275,
+                    333
+                  ]
+                },
+                {
+                  "ttft_ms": 80.93476300001612,
+                  "latency_ms": 552.6887860000329,
+                  "total_ms": 552.7044750000414,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "forward_rows_by_request": [
+                151,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 60,
+              "kv_pool_bytes": 21626880
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 1.384371103948177
+          },
+          {
+            "trial": 1,
+            "order": [
+              "on",
+              "off"
+            ],
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 144.6473830000059,
+                  "latency_ms": 672.1101900000122,
+                  "total_ms": 672.127574000001,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 68.23769599998286,
+                  "latency_ms": 538.2627939999907,
+                  "total_ms": 538.2793609999794,
+                  "generated_token_ids": [
+                    278,
+                    1701,
+                    29916,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 69.66407699997035,
+                  "latency_ms": 554.8722199999929,
+                  "total_ms": 554.8870359999682,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 68.94907099996317,
+                  "latency_ms": 538.5050549999733,
+                  "total_ms": 538.5216509999964,
+                  "generated_token_ids": [
+                    278,
+                    1095,
+                    310,
+                    278,
+                    2462,
+                    29892,
+                    278,
+                    4996
+                  ]
+                },
+                {
+                  "ttft_ms": 69.33284100000492,
+                  "latency_ms": 548.165014999995,
+                  "total_ms": 548.1803700000114,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    275,
+                    333,
+                    29873,
+                    332,
+                    275,
+                    333
+                  ]
+                },
+                {
+                  "ttft_ms": 68.35386400001653,
+                  "latency_ms": 531.0709240000051,
+                  "total_ms": 531.0879140000111,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "forward_rows_by_request": [
+                151,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 60,
+              "kv_pool_bytes": 21626880
+            },
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 140.206542000044,
+                  "latency_ms": 607.812292999995,
+                  "total_ms": 607.8267640000377,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 134.18493799997577,
+                  "latency_ms": 597.8027890000135,
+                  "total_ms": 597.8200029999812,
+                  "generated_token_ids": [
+                    278,
+                    1701,
+                    29916,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 146.36006400002088,
+                  "latency_ms": 609.7702110000114,
+                  "total_ms": 609.7877199999857,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 135.7307290000449,
+                  "latency_ms": 615.6628920000458,
+                  "total_ms": 615.6802220000372,
+                  "generated_token_ids": [
+                    278,
+                    1095,
+                    310,
+                    278,
+                    2462,
+                    29892,
+                    278,
+                    4996
+                  ]
+                },
+                {
+                  "ttft_ms": 148.89004499997327,
+                  "latency_ms": 623.5644369999704,
+                  "total_ms": 623.5938749999832,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    275,
+                    333,
+                    29873,
+                    332,
+                    275,
+                    333
+                  ]
+                },
+                {
+                  "ttft_ms": 133.8482010000348,
+                  "latency_ms": 753.1600510000089,
+                  "total_ms": 753.1905510000456,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                151,
+                151,
+                151,
+                151,
+                151,
+                151
+              ],
+              "num_blocks": 60,
+              "kv_pool_bytes": 21626880
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 1.180421954137206
+          },
+          {
+            "trial": 2,
+            "order": [
+              "off",
+              "on"
+            ],
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 172.1104910000122,
+                  "latency_ms": 770.8926580000366,
+                  "total_ms": 770.9180420000052,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 167.18755200002988,
+                  "latency_ms": 748.9563299999986,
+                  "total_ms": 748.977994000029,
+                  "generated_token_ids": [
+                    278,
+                    1701,
+                    29916,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 188.55015900004446,
+                  "latency_ms": 810.5100390000075,
+                  "total_ms": 810.5259240000464,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 136.69176299998753,
+                  "latency_ms": 602.8883949999795,
+                  "total_ms": 602.9042529999629,
+                  "generated_token_ids": [
+                    278,
+                    1095,
+                    310,
+                    278,
+                    2462,
+                    29892,
+                    278,
+                    4996
+                  ]
+                },
+                {
+                  "ttft_ms": 137.74722599998768,
+                  "latency_ms": 627.927351999972,
+                  "total_ms": 627.9422750000094,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    275,
+                    333,
+                    29873,
+                    332,
+                    275,
+                    333
+                  ]
+                },
+                {
+                  "ttft_ms": 134.03140599996277,
+                  "latency_ms": 602.0528419999778,
+                  "total_ms": 602.0684559999836,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                151,
+                151,
+                151,
+                151,
+                151,
+                151
+              ],
+              "num_blocks": 60,
+              "kv_pool_bytes": 21626880
+            },
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 138.78421700002264,
+                  "latency_ms": 593.2938420000369,
+                  "total_ms": 593.3085330000267,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 67.81128300002592,
+                  "latency_ms": 548.748569000054,
+                  "total_ms": 548.763028000053,
+                  "generated_token_ids": [
+                    278,
+                    1701,
+                    29916,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 68.34174599998732,
+                  "latency_ms": 557.9668469999888,
+                  "total_ms": 557.9827970000224,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 82.07683700004509,
+                  "latency_ms": 553.0431020000037,
+                  "total_ms": 553.059792000056,
+                  "generated_token_ids": [
+                    278,
+                    1095,
+                    310,
+                    278,
+                    2462,
+                    29892,
+                    278,
+                    4996
+                  ]
+                },
+                {
+                  "ttft_ms": 72.45891599995957,
+                  "latency_ms": 545.3610469999717,
+                  "total_ms": 545.3970109999773,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    275,
+                    333,
+                    29873,
+                    332,
+                    275,
+                    333
+                  ]
+                },
+                {
+                  "ttft_ms": 71.5996490000066,
+                  "latency_ms": 545.15047000001,
+                  "total_ms": 545.1650580000091,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "forward_rows_by_request": [
+                151,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 60,
+              "kv_pool_bytes": 21626880
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 1.233441957331041
+          }
+        ]
+      },
+      {
+        "num_requests": 6,
+        "prompt_tokens": [
+          528,
+          528,
+          528,
+          528,
+          528,
+          528
+        ],
+        "common_prefix_tokens": 512,
+        "new_tokens": 8,
+        "trials": 3,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "eos_disabled_for_benchmark": true,
+        "original_eos_token_id": 2,
+        "warmup_runs_per_mode": 1,
+        "pool_setup_excluded": true,
+        "timing": "synchronized perf_counter per request, from admission until its last token ID is ready; no HTTP or text decoding",
+        "expected_reused_tokens_by_request": [
+          0,
+          512,
+          512,
+          512,
+          512,
+          512
+        ],
+        "reused_tokens_by_request": [
+          0,
+          512,
+          512,
+          512,
+          512,
+          512
+        ],
+        "forward_rows_by_request_off": [
+          535,
+          535,
+          535,
+          535,
+          535,
+          535
+        ],
+        "forward_rows_by_request_on": [
+          535,
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "summaries": {
+          "off": {
+            "first_request_ttft_ms": {
+              "min": 339.3916150000109,
+              "median": 344.3974769999727,
+              "max": 350.8067570000435,
+              "n": 3
+            },
+            "first_request_total_ms": {
+              "min": 801.3892159999614,
+              "median": 802.4392250000005,
+              "max": 826.4157910000449,
+              "n": 3
+            },
+            "later_request_ttft_ms": {
+              "min": 326.6555550000021,
+              "median": 340.8176140000023,
+              "max": 429.6620700000062,
+              "n": 15
+            },
+            "later_request_total_ms": {
+              "min": 785.9021570000095,
+              "median": 805.0385159999678,
+              "max": 990.1627560000179,
+              "n": 15
+            },
+            "sequence_total_ms": {
+              "min": 4833.049901999913,
+              "median": 4850.499406999972,
+              "max": 5089.412900000014,
+              "n": 3
+            }
+          },
+          "on": {
+            "first_request_ttft_ms": {
+              "min": 351.71856199997364,
+              "median": 434.511706999956,
+              "max": 459.053535999999,
+              "n": 3
+            },
+            "first_request_total_ms": {
+              "min": 808.2217939999623,
+              "median": 1021.2314789999937,
+              "max": 1042.7087120000351,
+              "n": 3
+            },
+            "later_request_ttft_ms": {
+              "min": 65.58252100001027,
+              "median": 69.04057199994895,
+              "max": 98.94825499998205,
+              "n": 15
+            },
+            "later_request_total_ms": {
+              "min": 515.3470160000211,
+              "median": 541.6296909999687,
+              "max": 721.475641999973,
+              "n": 15
+            },
+            "sequence_total_ms": {
+              "min": 3487.4444889999268,
+              "median": 3819.6389630000454,
+              "max": 4207.733171000029,
+              "n": 3
+            }
+          }
+        },
+        "off_over_on_later_total_time": {
+          "min": 1.2659093674953101,
+          "median": 1.5109084398077726,
+          "max": 1.5323085392377307,
+          "n": 3
+        },
+        "token_ids_equal_in_all_trials": true,
+        "trial_records": [
+          {
+            "trial": 0,
+            "order": [
+              "off",
+              "on"
+            ],
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 339.3916150000109,
+                  "latency_ms": 802.421043000038,
+                  "total_ms": 802.4392250000005,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 349.37308299998904,
+                  "latency_ms": 804.0717850000192,
+                  "total_ms": 804.0896690000068,
+                  "generated_token_ids": [
+                    278,
+                    29889,
+                    2,
+                    29871,
+                    13,
+                    29966,
+                    29989,
+                    1792
+                  ]
+                },
+                {
+                  "ttft_ms": 352.0849320000252,
+                  "latency_ms": 804.5263519999821,
+                  "total_ms": 804.5469240000216,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 335.8104739999703,
+                  "latency_ms": 827.7523439999754,
+                  "total_ms": 827.7719679999791,
+                  "generated_token_ids": [
+                    278,
+                    931,
+                    306,
+                    2355,
+                    3271,
+                    29892,
+                    306,
+                    471
+                  ]
+                },
+                {
+                  "ttft_ms": 329.3146500000148,
+                  "latency_ms": 806.5926689999969,
+                  "total_ms": 806.6131049999967,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    1989,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 337.4813989999552,
+                  "latency_ms": 805.0176239999587,
+                  "total_ms": 805.0385159999678,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                535,
+                535,
+                535,
+                535,
+                535,
+                535
+              ],
+              "num_blocks": 204,
+              "kv_pool_bytes": 73531392
+            },
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 351.71856199997364,
+                  "latency_ms": 808.1984429999807,
+                  "total_ms": 808.2217939999623,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 66.93356400000994,
+                  "latency_ms": 538.1781289999594,
+                  "total_ms": 538.1967669999881,
+                  "generated_token_ids": [
+                    278,
+                    29889,
+                    2,
+                    29871,
+                    13,
+                    29966,
+                    29989,
+                    1792
+                  ]
+                },
+                {
+                  "ttft_ms": 67.4202669999886,
+                  "latency_ms": 527.0630260000075,
+                  "total_ms": 527.0839419999902,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 74.16566699998839,
+                  "latency_ms": 545.4696049999939,
+                  "total_ms": 545.490008999991,
+                  "generated_token_ids": [
+                    278,
+                    931,
+                    306,
+                    2355,
+                    3271,
+                    29892,
+                    306,
+                    471
+                  ]
+                },
+                {
+                  "ttft_ms": 67.42909900003724,
+                  "latency_ms": 526.8032170000083,
+                  "total_ms": 526.8222860000265,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    1989,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 69.04057199994895,
+                  "latency_ms": 541.6111119999982,
+                  "total_ms": 541.6296909999687,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                512,
+                512,
+                512,
+                512,
+                512
+              ],
+              "forward_rows_by_request": [
+                535,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 204,
+              "kv_pool_bytes": 73531392
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 1.5109084398077726
+          },
+          {
+            "trial": 1,
+            "order": [
+              "on",
+              "off"
+            ],
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 459.053535999999,
+                  "latency_ms": 1042.6736680000204,
+                  "total_ms": 1042.7087120000351,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 90.22058700003299,
+                  "latency_ms": 688.483792999989,
+                  "total_ms": 688.5195300000078,
+                  "generated_token_ids": [
+                    278,
+                    29889,
+                    2,
+                    29871,
+                    13,
+                    29966,
+                    29989,
+                    1792
+                  ]
+                },
+                {
+                  "ttft_ms": 86.20146599997724,
+                  "latency_ms": 721.4366259999565,
+                  "total_ms": 721.475641999973,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 98.94825499998205,
+                  "latency_ms": 674.3629810000016,
+                  "total_ms": 674.3875010000124,
+                  "generated_token_ids": [
+                    278,
+                    931,
+                    306,
+                    2355,
+                    3271,
+                    29892,
+                    306,
+                    471
+                  ]
+                },
+                {
+                  "ttft_ms": 70.3776830000038,
+                  "latency_ms": 537.4044159999585,
+                  "total_ms": 537.4659180000094,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    1989,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 67.92332500003795,
+                  "latency_ms": 543.1507270000111,
+                  "total_ms": 543.1758679999916,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                512,
+                512,
+                512,
+                512,
+                512
+              ],
+              "forward_rows_by_request": [
+                535,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 204,
+              "kv_pool_bytes": 73531392
+            },
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 350.8067570000435,
+                  "latency_ms": 826.396213999999,
+                  "total_ms": 826.4157910000449,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 357.5931489999675,
+                  "latency_ms": 808.0031239999812,
+                  "total_ms": 808.0214599999636,
+                  "generated_token_ids": [
+                    278,
+                    29889,
+                    2,
+                    29871,
+                    13,
+                    29966,
+                    29989,
+                    1792
+                  ]
+                },
+                {
+                  "ttft_ms": 343.17581499999505,
+                  "latency_ms": 802.0511459999966,
+                  "total_ms": 802.0691139999485,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 330.4566580000028,
+                  "latency_ms": 809.5602570000437,
+                  "total_ms": 809.5800540000369,
+                  "generated_token_ids": [
+                    278,
+                    931,
+                    306,
+                    2355,
+                    3271,
+                    29892,
+                    306,
+                    471
+                  ]
+                },
+                {
+                  "ttft_ms": 328.9910450000093,
+                  "latency_ms": 791.1353619999772,
+                  "total_ms": 791.1551439999585,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    1989,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 340.8176140000023,
+                  "latency_ms": 795.7885010000041,
+                  "total_ms": 795.8083389999615,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                535,
+                535,
+                535,
+                535,
+                535,
+                535
+              ],
+              "num_blocks": 204,
+              "kv_pool_bytes": 73531392
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 1.2659093674953101
+          },
+          {
+            "trial": 2,
+            "order": [
+              "off",
+              "on"
+            ],
+            "off": {
+              "requests": [
+                {
+                  "ttft_ms": 344.3974769999727,
+                  "latency_ms": 801.3712009999949,
+                  "total_ms": 801.3892159999614,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 326.6555550000021,
+                  "latency_ms": 798.6017009999955,
+                  "total_ms": 798.6253710000142,
+                  "generated_token_ids": [
+                    278,
+                    29889,
+                    2,
+                    29871,
+                    13,
+                    29966,
+                    29989,
+                    1792
+                  ]
+                },
+                {
+                  "ttft_ms": 334.78404499999215,
+                  "latency_ms": 810.7034290000001,
+                  "total_ms": 810.7267610000122,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 343.37360099999614,
+                  "latency_ms": 785.8820229999992,
+                  "total_ms": 785.9021570000095,
+                  "generated_token_ids": [
+                    278,
+                    931,
+                    306,
+                    2355,
+                    3271,
+                    29892,
+                    306,
+                    471
+                  ]
+                },
+                {
+                  "ttft_ms": 352.98878800000466,
+                  "latency_ms": 902.576224000029,
+                  "total_ms": 902.6066389999983,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    1989,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 429.6620700000062,
+                  "latency_ms": 990.1244620000398,
+                  "total_ms": 990.1627560000179,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "forward_rows_by_request": [
+                535,
+                535,
+                535,
+                535,
+                535,
+                535
+              ],
+              "num_blocks": 204,
+              "kv_pool_bytes": 73531392
+            },
+            "on": {
+              "requests": [
+                {
+                  "ttft_ms": 434.511706999956,
+                  "latency_ms": 1021.2006069999688,
+                  "total_ms": 1021.2314789999937,
+                  "generated_token_ids": [
+                    311,
+                    310,
+                    278,
+                    4098,
+                    29889,
+                    450,
+                    4996,
+                    17354
+                  ]
+                },
+                {
+                  "ttft_ms": 95.32250600000225,
+                  "latency_ms": 671.3454640000123,
+                  "total_ms": 671.3634609999986,
+                  "generated_token_ids": [
+                    278,
+                    29889,
+                    2,
+                    29871,
+                    13,
+                    29966,
+                    29989,
+                    1792
+                  ]
+                },
+                {
+                  "ttft_ms": 65.58252100001027,
+                  "latency_ms": 515.3268380000213,
+                  "total_ms": 515.3470160000211,
+                  "generated_token_ids": [
+                    568,
+                    29889,
+                    13,
+                    13,
+                    1576,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 68.26547600002186,
+                  "latency_ms": 533.983959000011,
+                  "total_ms": 534.0023960000053,
+                  "generated_token_ids": [
+                    278,
+                    931,
+                    306,
+                    2355,
+                    3271,
+                    29892,
+                    306,
+                    471
+                  ]
+                },
+                {
+                  "ttft_ms": 66.64186899996594,
+                  "latency_ms": 528.3986159999472,
+                  "total_ms": 528.416735999997,
+                  "generated_token_ids": [
+                    29873,
+                    332,
+                    1989,
+                    29889,
+                    450,
+                    4996,
+                    17354,
+                    1701
+                  ]
+                },
+                {
+                  "ttft_ms": 73.35376800000404,
+                  "latency_ms": 549.2602450000277,
+                  "total_ms": 549.2778750000298,
+                  "generated_token_ids": [
+                    29897,
+                    29871,
+                    29896,
+                    29900,
+                    29900,
+                    29900,
+                    29900,
+                    29900
+                  ]
+                }
+              ],
+              "reused_tokens_by_request": [
+                0,
+                512,
+                512,
+                512,
+                512,
+                512
+              ],
+              "forward_rows_by_request": [
+                535,
+                23,
+                23,
+                23,
+                23,
+                23
+              ],
+              "num_blocks": 204,
+              "kv_pool_bytes": 73531392
+            },
+            "token_ids_equal_by_request": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "off_over_on_later_total_time": 1.5323085392377307
+          }
+        ]
+      }
+    ],
+    "speed_claim": "none asserted; ratios are recorded observations"
+  }
+}
