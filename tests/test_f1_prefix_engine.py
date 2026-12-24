@@ -140,7 +140,8 @@ def tiny_model():
     return LlamaForCausalLM.from_huggingface(reference)
 
 
-def test_shared_prefix_workloads_match_generate_under_preemption_pressure():
+def test_shared_prefix_workloads_match_generate():
+    """Preemption is not forced here (the run printed 0). Forced cases: test_f1_prefix_scheduler.py."""
     model = tiny_model()
     shared = [5, 9, 3, 7, 11, 2]
     total_reused = total_preemptions = 0
