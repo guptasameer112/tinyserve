@@ -1,0 +1,451 @@
+{
+  "name": "F2b_decode_step_profile",
+  "timestamp_utc": "2026-12-25T05:26:30Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "224dbbb",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "test_run": {
+      "returncode": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /content/tinyserve\nconfigfile: pyproject.toml\nplugins: langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0\ncollecting ... collected 93 items\n\ntests/test_f2_profile.py::test_summary_counts_gpu_rows_once_and_divides_by_steps PASSED [  1%]\ntests/test_f2_profile.py::test_top_cpu_ops_skip_labels_and_gpu_rows_and_sort_by_self_time PASSED [  2%]\ntests/test_f2_profile.py::test_no_gpu_rows_means_unknown_gpu_time_not_zero PASSED [  3%]\ntests/test_f2_profile.py::test_invalid_step_counts[0] PASSED             [  4%]\ntests/test_f2_profile.py::test_invalid_step_counts[-1] PASSED            [  5%]\ntests/test_f2_profile.py::test_invalid_step_counts[True] PASSED          [  6%]\ntests/test_f2_profile.py::test_invalid_step_counts[1.5] PASSED           [  7%]\ntests/test_f2_profile.py::test_decode_step_calls_cache_methods_once_per_layer_and_restores_everything PASSED [  8%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs0] PASSED [  9%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs1] PASSED [ 10%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs2] PASSED [ 11%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs3] PASSED [ 12%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs4] PASSED [ 13%]\ntests/test_f2_profile.py::test_invalid_prompts_are_rejected[prompts0] PASSED [ 15%]\ntests/test_f2_profile.py::test_invalid_prompts_are_rejected[prompts1] PASSED [ 16%]\ntests/test_f2_profile.py::test_invalid_prompts_are_rejected[prompts2] PASSED [ 17%]\ntests/test_f2_profile.py::test_invalid_prompts_are_rejected[prompts3] PASSED [ 18%]\ntests/test_d5_engine.py::test_tinyllama_memory_uses_kv_heads_and_dtype[dtype0-45056] PASSED [ 19%]\ntests/test_d5_engine.py::test_tinyllama_memory_uses_kv_heads_and_dtype[dtype1-22528] PASSED [ 20%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[0-2] PASSED [ 21%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[-1-2] PASSED [ 22%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[True-2] PASSED [ 23%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1.5-2] PASSED [ 24%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[None-2] PASSED [ 25%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1-2] PASSED [ 26%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-0] PASSED [ 27%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000--1] PASSED [ 29%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-True] PASSED [ 30%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-1.5] PASSED [ 31%]\ntests/test_d5_engine.py::test_actual_storage_matches_budget_and_reuses_one_fixed_pool PASSED [ 32%]\ntests/test_d5_engine.py::test_three_outputs_need_prompt_and_two_decode_forwards PASSED [ 33%]\ntests/test_d5_engine.py::test_chunked_prefill_only_samples_its_last_row PASSED [ 34%]\ntests/test_d5_engine.py::test_continuous_arrival_mixes_prefill_decode_and_routes_each_request PASSED [ 35%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[2] PASSED [ 36%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[eos1] PASSED [ 37%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[eos2] PASSED [ 38%]\ntests/test_d5_engine.py::test_eos_at_final_budget_and_prompt_eos_semantics PASSED [ 39%]\ntests/test_d5_engine.py::test_zero_budget_clones_prompt_and_does_not_register_scheduler_work PASSED [ 40%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs0] PASSED [ 41%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs1] PASSED [ 43%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs2] PASSED [ 44%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs3] PASSED [ 45%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs4] PASSED [ 46%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs5] PASSED [ 47%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs6] PASSED [ 48%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs7] PASSED [ 49%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt0] PASSED [ 50%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt1] PASSED [ 51%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt2] PASSED [ 52%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt3] PASSED [ 53%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt4] PASSED [ 54%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[-1] PASSED       [ 55%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[True] PASSED     [ 56%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[1.5] PASSED      [ 58%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[None] PASSED     [ 59%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[9223372036854775808] PASSED [ 60%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[True] PASSED [ 61%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[-1] PASSED [ 62%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[64] PASSED [ 63%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[eos3] PASSED [ 64%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[2] PASSED [ 65%]\ntests/test_d5_engine.py::test_context_and_pool_limits_are_strict_and_exact_boundaries_work PASSED [ 66%]\ntests/test_d5_engine.py::test_cancellation_and_unique_lifetime_ids PASSED [ 67%]\ntests/test_d5_engine.py::test_preempted_request_can_be_cancelled_without_touching_other_blocks PASSED [ 68%]\ntests/test_d5_engine.py::test_preemption_replays_without_duplicate_outputs_or_extra_random_draws[False] PASSED [ 69%]\ntests/test_d5_engine.py::test_preemption_replays_without_duplicate_outputs_or_extra_random_draws[True] PASSED [ 70%]\ntests/test_d5_engine.py::test_forward_failure_keeps_plan_histories_and_rng_for_retry PASSED [ 72%]\ntests/test_d5_engine.py::test_sampling_failure_keeps_committed_logits_and_restores_all_rng[False] PASSED [ 73%]\ntests/test_d5_engine.py::test_sampling_failure_keeps_committed_logits_and_restores_all_rng[True] PASSED [ 74%]\ntests/test_d5_engine.py::test_invalid_logits_raise_without_success_shaped_output PASSED [ 75%]\ntests/test_d5_engine.py::test_model_eval_device_dtype_must_not_change_after_pool_creation PASSED [ 76%]\ntests/test_d5_engine.py::test_close_aborts_a_failed_pending_forward_and_is_idempotent PASSED [ 77%]\ntests/test_d5_engine.py::test_available_memory_requires_cuda_and_explicit_valid_headroom PASSED [ 78%]\ntests/test_d5_engine.py::test_real_model_preemption_generation_matches_hf_and_c2[cpu] PASSED [ 79%]\ntests/test_d5_engine.py::test_real_model_preemption_generation_matches_hf_and_c2[cuda] PASSED [ 80%]\ntests/test_d5_engine.py::test_real_later_layer_failure_retries_without_changing_resident_prefix PASSED [ 81%]\ntests/test_d5_engine.py::test_cuda_available_memory_rounding_and_fp16_reference PASSED [ 82%]\ntests/test_d5_engine.py::test_precision_probe_accepts_baseline_drift_without_relaxing_paging_checks PASSED [ 83%]\ntests/test_d5_engine.py::test_precision_probe_checks_argmax_even_when_logits_are_numerically_close PASSED [ 84%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-0] PASSED [ 86%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-1] PASSED [ 87%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-2] PASSED [ 88%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-0] PASSED [ 89%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-1] PASSED [ 90%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-2] PASSED [ 91%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-0] PASSED [ 92%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-1] PASSED [ 93%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-2] PASSED [ 94%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[None] PASSED [ 95%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid1] PASSED [ 96%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid2] PASSED [ 97%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid3] PASSED [ 98%]\ntests/test_d5_engine.py::test_precision_probe_rejects_mismatched_shapes_and_invalid_sample_flag PASSED [100%]\n\n============================= 93 passed in 19.04s ==============================\n",
+      "stderr": ""
+    },
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "dtype": "float16",
+    "sync_demo": {
+      "part_a_queued_ms": 0.898716000051536,
+      "part_a_finished_ms": 104.8020410000845,
+      "part_b_no_sync_ms": 1.9396010000036767,
+      "part_b_with_sync_ms": 6.954536000080225
+    },
+    "scope": "pure decode steps, one token per request, prefix caching off, identical prompts, no HTTP",
+    "caveat": "profiler overhead inflates CPU time; use profiled numbers as proportions",
+    "cases": [
+      {
+        "requests": 1,
+        "prompt_tokens": [
+          128
+        ],
+        "steps": 8,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "wall_ms_per_step_unprofiled": 67.35726149999266,
+        "wall_ms_per_step_profiled": 120.52841999999941,
+        "profile": {
+          "gpu_busy_ms_per_step": 90.34771724999955,
+          "label_cpu_ms_per_step": {
+            "validate_request": 18.585011499999936,
+            "slot_mapping": 20.981056000000063,
+            "attend": 73.51812662499994
+          },
+          "label_calls_per_step": {
+            "validate_request": 23.0,
+            "slot_mapping": 22.0,
+            "attend": 22.0
+          },
+          "sync_calls_per_step": {
+            "cudaStreamSynchronize": 328.0,
+            "cudaDeviceSynchronize": 0.25,
+            "cudaMemcpyAsync": 492.0,
+            "cudaMemcpy": 0.0,
+            "aten::item": 190.0,
+            "aten::_local_scalar_dense": 190.0,
+            "aten::nonzero": 45.0,
+            "aten::unique": 0.0,
+            "aten::_unique2": 46.0,
+            "aten::equal": 24.0
+          },
+          "device_to_host_copies_per_step": 282.0,
+          "top_cpu_ops": [
+            {
+              "name": "cudaLaunchKernel",
+              "calls_per_step": 2424.0,
+              "self_cpu_ms_per_step": 18.832249374999453
+            },
+            {
+              "name": "cudaMemcpyAsync",
+              "calls_per_step": 492.0,
+              "self_cpu_ms_per_step": 4.952241625000051
+            },
+            {
+              "name": "aten::copy_",
+              "calls_per_step": 566.0,
+              "self_cpu_ms_per_step": 4.524965000000013
+            },
+            {
+              "name": "aten::mm",
+              "calls_per_step": 155.0,
+              "self_cpu_ms_per_step": 4.0583994999999575
+            },
+            {
+              "name": "aten::index",
+              "calls_per_step": 222.0,
+              "self_cpu_ms_per_step": 3.927760749999017
+            },
+            {
+              "name": "aten::mul",
+              "calls_per_step": 289.0,
+              "self_cpu_ms_per_step": 3.4309863749999097
+            },
+            {
+              "name": "aten::bmm",
+              "calls_per_step": 44.0,
+              "self_cpu_ms_per_step": 3.0357851250000114
+            },
+            {
+              "name": "cudaStreamSynchronize",
+              "calls_per_step": 328.0,
+              "self_cpu_ms_per_step": 2.9086645000000764
+            },
+            {
+              "name": "aten::empty_strided",
+              "calls_per_step": 406.0,
+              "self_cpu_ms_per_step": 2.5509468750003568
+            },
+            {
+              "name": "aten::add",
+              "calls_per_step": 177.0,
+              "self_cpu_ms_per_step": 2.172572999999671
+            },
+            {
+              "name": "aten::empty",
+              "calls_per_step": 434.0,
+              "self_cpu_ms_per_step": 2.097186250000574
+            },
+            {
+              "name": "aten::_unique2",
+              "calls_per_step": 46.0,
+              "self_cpu_ms_per_step": 2.0810192499997386
+            }
+          ],
+          "gpu_busy_fraction_of_profiled_step": 0.7495967942664475
+        }
+      },
+      {
+        "requests": 4,
+        "prompt_tokens": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "steps": 8,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "wall_ms_per_step_unprofiled": 194.8014150000006,
+        "wall_ms_per_step_profiled": 316.8532952499987,
+        "profile": {
+          "gpu_busy_ms_per_step": 300.628075249999,
+          "label_cpu_ms_per_step": {
+            "validate_request": 53.82832150000019,
+            "slot_mapping": 65.42801562499986,
+            "attend": 260.2735466250001
+          },
+          "label_calls_per_step": {
+            "validate_request": 23.0,
+            "slot_mapping": 22.0,
+            "attend": 22.0
+          },
+          "sync_calls_per_step": {
+            "cudaStreamSynchronize": 892.0,
+            "cudaDeviceSynchronize": 0.25,
+            "cudaMemcpyAsync": 1344.0,
+            "cudaMemcpy": 0.0,
+            "aten::item": 478.0,
+            "aten::_local_scalar_dense": 478.0,
+            "aten::nonzero": 180.0,
+            "aten::unique": 0.0,
+            "aten::_unique2": 46.0,
+            "aten::equal": 93.0
+          },
+          "device_to_host_copies_per_step": 708.0,
+          "top_cpu_ops": [
+            {
+              "name": "cudaLaunchKernel",
+              "calls_per_step": 5503.0,
+              "self_cpu_ms_per_step": 49.01199187500501
+            },
+            {
+              "name": "aten::index",
+              "calls_per_step": 888.0,
+              "self_cpu_ms_per_step": 15.920286499996413
+            },
+            {
+              "name": "cudaMemcpyAsync",
+              "calls_per_step": 1344.0,
+              "self_cpu_ms_per_step": 13.951148875000245
+            },
+            {
+              "name": "aten::bmm",
+              "calls_per_step": 176.0,
+              "self_cpu_ms_per_step": 13.493650125000634
+            },
+            {
+              "name": "aten::copy_",
+              "calls_per_step": 1397.0,
+              "self_cpu_ms_per_step": 11.951160249997853
+            },
+            {
+              "name": "aten::nonzero",
+              "calls_per_step": 180.0,
+              "self_cpu_ms_per_step": 8.230958999999345
+            },
+            {
+              "name": "cudaStreamSynchronize",
+              "calls_per_step": 892.0,
+              "self_cpu_ms_per_step": 7.113218000000491
+            },
+            {
+              "name": "aten::empty_strided",
+              "calls_per_step": 817.0,
+              "self_cpu_ms_per_step": 6.670489500001258
+            },
+            {
+              "name": "aten::mul",
+              "calls_per_step": 424.0,
+              "self_cpu_ms_per_step": 6.218085874997916
+            },
+            {
+              "name": "aten::any",
+              "calls_per_step": 328.0,
+              "self_cpu_ms_per_step": 5.4522062500005815
+            },
+            {
+              "name": "aten::div",
+              "calls_per_step": 286.0,
+              "self_cpu_ms_per_step": 5.304351125000518
+            },
+            {
+              "name": "aten::mm",
+              "calls_per_step": 155.0,
+              "self_cpu_ms_per_step": 5.286701749999057
+            }
+          ],
+          "gpu_busy_fraction_of_profiled_step": 0.9487926423892863
+        }
+      },
+      {
+        "requests": 1,
+        "prompt_tokens": [
+          512
+        ],
+        "steps": 8,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "wall_ms_per_step_unprofiled": 109.10732612501306,
+        "wall_ms_per_step_profiled": 165.12021575000801,
+        "profile": {
+          "gpu_busy_ms_per_step": 119.468024375,
+          "label_cpu_ms_per_step": {
+            "validate_request": 25.40623387499994,
+            "slot_mapping": 28.55009599999994,
+            "attend": 100.62730874999995
+          },
+          "label_calls_per_step": {
+            "validate_request": 23.0,
+            "slot_mapping": 22.0,
+            "attend": 22.0
+          },
+          "sync_calls_per_step": {
+            "cudaStreamSynchronize": 328.0,
+            "cudaDeviceSynchronize": 0.25,
+            "cudaMemcpyAsync": 492.0,
+            "cudaMemcpy": 0.0,
+            "aten::item": 190.0,
+            "aten::_local_scalar_dense": 190.0,
+            "aten::nonzero": 45.0,
+            "aten::unique": 0.0,
+            "aten::_unique2": 46.0,
+            "aten::equal": 24.0
+          },
+          "device_to_host_copies_per_step": 282.0,
+          "top_cpu_ops": [
+            {
+              "name": "cudaLaunchKernel",
+              "calls_per_step": 2424.0,
+              "self_cpu_ms_per_step": 25.71222262499822
+            },
+            {
+              "name": "cudaMemcpyAsync",
+              "calls_per_step": 492.0,
+              "self_cpu_ms_per_step": 6.385768500000417
+            },
+            {
+              "name": "aten::copy_",
+              "calls_per_step": 566.0,
+              "self_cpu_ms_per_step": 6.269269374999946
+            },
+            {
+              "name": "aten::index",
+              "calls_per_step": 222.0,
+              "self_cpu_ms_per_step": 5.759666749999414
+            },
+            {
+              "name": "aten::mm",
+              "calls_per_step": 155.0,
+              "self_cpu_ms_per_step": 5.593413000000584
+            },
+            {
+              "name": "aten::mul",
+              "calls_per_step": 289.0,
+              "self_cpu_ms_per_step": 4.987441999999877
+            },
+            {
+              "name": "aten::bmm",
+              "calls_per_step": 44.0,
+              "self_cpu_ms_per_step": 3.8898178750003436
+            },
+            {
+              "name": "aten::empty_strided",
+              "calls_per_step": 406.0,
+              "self_cpu_ms_per_step": 3.723970249999691
+            },
+            {
+              "name": "aten::empty",
+              "calls_per_step": 434.0,
+              "self_cpu_ms_per_step": 3.353276874999971
+            },
+            {
+              "name": "aten::add",
+              "calls_per_step": 177.0,
+              "self_cpu_ms_per_step": 3.0844935000001965
+            },
+            {
+              "name": "aten::_unique2",
+              "calls_per_step": 46.0,
+              "self_cpu_ms_per_step": 3.0724754999999613
+            },
+            {
+              "name": "aten::nonzero",
+              "calls_per_step": 45.0,
+              "self_cpu_ms_per_step": 2.9809668749997935
+            }
+          ],
+          "gpu_busy_fraction_of_profiled_step": 0.7235214890699669
+        }
+      },
+      {
+        "requests": 4,
+        "prompt_tokens": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "steps": 8,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "wall_ms_per_step_unprofiled": 198.91510449998862,
+        "wall_ms_per_step_profiled": 286.3303718749961,
+        "profile": {
+          "gpu_busy_ms_per_step": 286.7446463749993,
+          "label_cpu_ms_per_step": {
+            "validate_request": 48.48158737500016,
+            "slot_mapping": 58.04850225000013,
+            "attend": 232.71940325
+          },
+          "label_calls_per_step": {
+            "validate_request": 23.0,
+            "slot_mapping": 22.0,
+            "attend": 22.0
+          },
+          "sync_calls_per_step": {
+            "cudaStreamSynchronize": 892.0,
+            "cudaDeviceSynchronize": 0.25,
+            "cudaMemcpyAsync": 1344.0,
+            "cudaMemcpy": 0.0,
+            "aten::item": 478.0,
+            "aten::_local_scalar_dense": 478.0,
+            "aten::nonzero": 180.0,
+            "aten::unique": 0.0,
+            "aten::_unique2": 46.0,
+            "aten::equal": 93.0
+          },
+          "device_to_host_copies_per_step": 708.0,
+          "top_cpu_ops": [
+            {
+              "name": "cudaLaunchKernel",
+              "calls_per_step": 5503.0,
+              "self_cpu_ms_per_step": 42.50028849999901
+            },
+            {
+              "name": "aten::index",
+              "calls_per_step": 888.0,
+              "self_cpu_ms_per_step": 15.398314375001053
+            },
+            {
+              "name": "cudaMemcpyAsync",
+              "calls_per_step": 1344.0,
+              "self_cpu_ms_per_step": 12.684229874997895
+            },
+            {
+              "name": "aten::bmm",
+              "calls_per_step": 176.0,
+              "self_cpu_ms_per_step": 12.195231624999801
+            },
+            {
+              "name": "aten::copy_",
+              "calls_per_step": 1397.0,
+              "self_cpu_ms_per_step": 11.22629862500157
+            },
+            {
+              "name": "aten::nonzero",
+              "calls_per_step": 180.0,
+              "self_cpu_ms_per_step": 8.074755750001895
+            },
+            {
+              "name": "cudaStreamSynchronize",
+              "calls_per_step": 892.0,
+              "self_cpu_ms_per_step": 7.073802500000422
+            },
+            {
+              "name": "aten::empty_strided",
+              "calls_per_step": 817.0,
+              "self_cpu_ms_per_step": 5.607282500001069
+            },
+            {
+              "name": "aten::mul",
+              "calls_per_step": 424.0,
+              "self_cpu_ms_per_step": 5.189855624998625
+            },
+            {
+              "name": "aten::mm",
+              "calls_per_step": 155.0,
+              "self_cpu_ms_per_step": 4.975980875001062
+            },
+            {
+              "name": "aten::any",
+              "calls_per_step": 328.0,
+              "self_cpu_ms_per_step": 4.820636250000689
+            },
+            {
+              "name": "aten::div",
+              "calls_per_step": 286.0,
+              "self_cpu_ms_per_step": 4.773187874999001
+            }
+          ],
+          "gpu_busy_fraction_of_profiled_step": 1.0014468409246646
+        }
+      }
+    ],
+    "verdict": null
+  }
+}

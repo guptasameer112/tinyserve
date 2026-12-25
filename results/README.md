@@ -4,6 +4,47 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F2b status
+
+[F2b_decode_step_profile.json](F2b_decode_step_profile.json) was archived from the complete
+user-supplied Colab output on December 25, 2026. Its original timestamp
+`2026-12-25T05:26:30Z`, source `224dbbb`, T4 environment and test log are preserved: 93 tests
+passed in 19.04 seconds, with no skips (the profiling-helper tests plus D5).
+
+TinyLlama FP16 decode steps, eight per case, identical prompts, prefix caching off. "Plain" is
+the unprofiled wall time; "GPU busy" and the counts come from the profiler.
+
+| Requests | Context | Plain ms/step | Kernel launches/step | Stream syncs/step | `item` calls/step |
+|---|---|---|---|---|---|
+| 1 | 128 | 67.4 | 2,424 | 328 | 190 |
+| 4 | 128 | 194.8 | 5,503 | 892 | 478 |
+| 1 | 512 | 109.1 | not recorded | 328 | 190 |
+| 4 | 512 | 198.9 | not recorded | 892 | 478 |
+
+The structure held: 22 `attend`, 22 `slot_mapping` and 23 `validate_request` calls per step.
+
+**The result is inconclusive for its stated question, for two reasons found afterwards.**
+
+1. **GPU busy time is inflated.** Profiled GPU-busy time (90, 301, 119 and 287 ms) exceeds the
+   plain wall time in every case (67, 195, 109 and 199 ms), which is impossible if it were
+   accurate. The 72 to 100 percent busy fractions are therefore not usable.
+2. **Labeled CPU time includes waiting.** `validate_request` and `slot_mapping` are the first
+   calls to sync, so their CPU time includes waiting for GPU work queued earlier. The
+   roughly 40 ms of "bookkeeping" overstates the cost of validation itself.
+
+What the data does support:
+
+- A single-request step issues about 2,400 kernel launches, 330 stream syncs and 490 host
+  copies. Only about 155 matrix multiplications are weight reads, so most launches are small
+  operations around them.
+- Step time scales with the number of requests (67 to 195 ms for one to four at context 128),
+  as expected from a per-request Python loop. Context scaling is unclear: one request rose from
+  67 to 109 ms at 512 tokens, but four requests did not rise (195 to 199 ms). Single runs of
+  eight steps on a T4 with slow stretches cannot separate this from noise.
+
+The data does not say how much of the time is validation, attention math or kernel launch
+overhead. Resolving that needs a counterfactual: remove the syncs and time the step.
+
 ## F2a status
 
 [F2a_paged_decode_kernel.json](F2a_paged_decode_kernel.json) was archived from the complete
