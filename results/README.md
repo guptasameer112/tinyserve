@@ -4,6 +4,56 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F2d status
+
+[F2d_kernel_backend.json](F2d_kernel_backend.json) was archived from the complete
+user-supplied Colab output on December 25, 2026. Its original timestamp
+`2026-12-25T07:04:39Z`, source `528d9bf`, T4 environment, Triton 3.8.0 and test log are preserved:
+all 455 tests passed in 62.44 seconds, with no skips (8 backend, 113 kernel, 19 hoisting and 17
+profiling tests plus the F1 and D2-D5 suites). The default path is unaffected.
+
+`attention_backend="triton"` (needs `hoist_validation=True`) sends requests with exactly one new
+token to the F2a kernel, one launch per layer for all of them, and keeps the PyTorch gather path
+for the rest. The kernel is close to, not bit-identical with, the gather path. The FP32 gate on
+real TinyLlama (four requests, six steps) produced identical tokens for both the hoisted and
+kernel variants. In the FP16 cases, tokens also matched the baseline in every trial; that is
+recorded, not guaranteed.
+
+TinyLlama FP16, pure decode steps, identical prompts, prefix caching off, plain wall time. Five
+trials per case with rotating order after a discarded warmup trial; eight steps per trial.
+Medians in ms per step; each ratio compares neighbouring variants.
+
+| Requests | Context | Baseline | Hoisted | Kernel | Baseline/hoisted | Hoisted/kernel | Baseline/kernel |
+|---|---|---|---|---|---|---|---|
+| 1 | 128 | 67.1 | 41.3 | 31.4 | 1.63 | 1.32 | 2.14 |
+| 4 | 128 | 155.4 | 79.1 | 35.7 | 1.97 | 2.21 | 4.35 |
+| 8 | 128 | 302.2 | 129.7 | 39.1 | 2.33 | 3.32 | 7.73 |
+| 1 | 512 | 65.4 | 39.2 | 31.2 | 1.67 | 1.25 | 2.09 |
+| 4 | 512 | 153.8 | 79.2 | 33.5 | 1.94 | 2.36 | 4.59 |
+
+Per-trial hoisted/kernel ratios ranged 1.17 to 1.38 (one request, 128), 2.12 to 2.37 (four,
+128), 2.73 to 3.50 (eight, 128), 0.97 to 1.32 (one, 512) and 2.28 to 2.90 (four, 512). One of
+the five trials at one request and 512 tokens showed the kernel marginally slower (0.97).
+
+Profiled counts per decode step, four requests at context 128:
+
+| Variant | Kernel launches | Stream syncs | `item` calls | Host copies |
+|---|---|---|---|---|
+| Baseline | 5,503 | 892 | 478 | 708 |
+| Hoisted | 2,611 | 64 | 38 | 48 |
+| Kernel | 1,175 | 64 | 38 | 49 |
+
+What this shows: with the kernel, step time barely grows with the number of requests (31.4, 35.7
+and 39.1 ms for one, four and eight requests at context 128), so the per-request Python loop and
+its gather chain were most of the remaining cost. The written prediction was a further gain of
+roughly 10 to 40 percent; that held for one request but was far too low for four and eight.
+
+Limits: one model, one T4 with slow stretches, pure decode only, eight steps per trial. Prefill,
+mixed steps with prefix caching at the real model, HTTP serving, outputs over long runs and a
+long-context sweep were not measured. The kernel handles one-token requests only and does not use
+tensor cores. These step times are not a controlled comparison with the Hugging Face numbers in
+E2, which included prefill and a different output length.
+
 ## F2c status
 
 [F2c_hoisted_validation.json](F2c_hoisted_validation.json) was archived from the complete

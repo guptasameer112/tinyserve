@@ -1,7 +1,7 @@
 # How to use this study guide
 
 This is the core TinyServe curriculum: 22 chapters from tokens to a small
-inference server and direct benchmarks, followed by stretch chapters (currently 23).
+inference server and direct benchmarks, followed by stretch chapters (currently 23 and 24).
 Read in numeric order. Each chapter
 connects concepts, source code, tests, recorded examples and interview questions.
 The [masterplan](../../MASTERPLAN.md) defines the full roadmap.
@@ -21,7 +21,7 @@ do not add them into a unique-test total.
 | C: generation | [12 Sampling](12-sampling.md), [13 Generation](13-generation-loop.md), [14 KV cache](14-contiguous-kv-cache.md), [15 Cache timing](15-cache-speed-curve.md) |
 | D: batching and paging | [16 Flattening](16-flattened-batching.md), [17 Paging](17-paged-kv-cache.md), [18 Block manager](18-block-manager.md), [19 Scheduler](19-continuous-batching.md), [20 Engine](20-engine-loop.md) |
 | E: serving | [21 Streaming server](21-streaming-server.md), [22 HF comparison](22-engine-vs-hf.md) |
-| F: stretch | [23 Prefix cache](23-prefix-cache.md) |
+| F: stretch | [23 Prefix cache](23-prefix-cache.md), [24 Decode speed](24-decode-speed.md) |
 
 Use the [core-review checklist](../CORE_REVIEW.md) after E2 and H. Pause there
 before Parts F/G. This review is a user-requested learning checkpoint, not a
