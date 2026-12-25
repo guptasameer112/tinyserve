@@ -8,16 +8,27 @@ from tinyserve.models.gqa import grouped_query_attention
 from tinyserve.engine.block_manager import BlockAllocator, _positive_integer
 from tinyserve.engine.prefix_allocator import PrefixBlockAllocator
 from tinyserve.engine.prefix_index import PrefixIndex
+from tinyserve.kernels import paged_decode
+from tinyserve.kernels.paged_decode import paged_decode_attention
 from tinyserve.weights import head_dim
+
+ATTENTION_BACKENDS = ("gather", "triton")
 
 
 class _ForwardPlan:
-    """Per-forward index tensors shared by every layer. Valid only for these exact tensors."""
-    __slots__ = ("positions", "sequence_ids", "groups", "slots", "prefix_slots", "visible")
+    """Per-forward index tensors shared by every layer. Valid only for these exact tensors.
 
-    def __init__(self, positions, sequence_ids, groups, slots, prefix_slots, visible):
+    gather_ids lists the requests the PyTorch gather path handles. kernel is None, or
+    (rows, all_rows, tables, lengths) for the requests with exactly one new token, which
+    the Triton kernel handles in one launch per layer.
+    """
+    __slots__ = ("positions", "sequence_ids", "groups", "slots", "prefix_slots", "visible",
+                 "gather_ids", "kernel")
+
+    def __init__(self, positions, sequence_ids, groups, slots, prefix_slots, visible, gather_ids, kernel):
         self.positions, self.sequence_ids, self.groups = positions, sequence_ids, groups
         self.slots, self.prefix_slots, self.visible = slots, prefix_slots, visible
+        self.gather_ids, self.kernel = gather_ids, kernel
 
 
 class PagedKVCache:
@@ -61,6 +72,7 @@ class PagedKVCache:
         self.key = weight.new_empty(shape)
         self.value = weight.new_empty(shape)
         self.hoist_validation = False
+        self.attention_backend = "gather"
         self._plan = None
 
     @property
@@ -143,17 +155,46 @@ class PagedKVCache:
         groups = self.validate_request(model, positions, sequence_ids)
         if not self.hoist_validation:
             return groups
+        kernel_ids, kernel = [], None
+        if self.attention_backend == "triton":
+            kernel_ids, kernel = self._kernel_batch(groups, positions, sequence_ids)
         slots = torch.empty_like(positions)
         prefix_slots, visible = {}, {}
         for request_id, indices in groups.items():
             request_positions = positions[indices]
             slots[indices] = self._request_slots(request_id, request_positions)
+            if request_id in kernel_ids:
+                continue  # the kernel reads these requests' blocks directly
             key_positions = torch.arange(self._lengths[request_id] + indices.numel(),
                                          device=positions.device, dtype=positions.dtype)
             prefix_slots[request_id] = self._request_slots(request_id, key_positions).long()
             visible[request_id] = key_positions[None, :] <= request_positions[:, None]
-        self._plan = _ForwardPlan(positions, sequence_ids, groups, slots.long(), prefix_slots, visible)
+        gather_ids = [request_id for request_id in groups if request_id not in kernel_ids]
+        self._plan = _ForwardPlan(positions, sequence_ids, groups, slots.long(), prefix_slots, visible,
+                                  gather_ids, kernel)
         return groups
+
+    def _kernel_batch(self, groups, positions, sequence_ids):
+        """Pick requests with exactly one new token and build the kernel's table and lengths once."""
+        owners = sequence_ids.tolist()
+        rows_by_owner = {}
+        for row, request_id in enumerate(owners):
+            rows_by_owner.setdefault(request_id, []).append(row)
+        single = sorted((rows[0], request_id) for request_id, rows in rows_by_owner.items() if len(rows) == 1)
+        if not single:
+            return set(), None
+        needed = [-(-(self._lengths[request_id] + 1) // self.block_size) for _, request_id in single]
+        width = max(needed)
+        tables = [list(self._tables[request_id][:count]) + [self._tables[request_id][0]] * (width - count)
+                  for (_, request_id), count in zip(single, needed)]
+        device = positions.device
+        rows = torch.tensor([row for row, _ in single], dtype=torch.long, device=device)
+        return {request_id for _, request_id in single}, (
+            rows, len(single) == len(owners),
+            torch.tensor(tables, dtype=torch.int32, device=device),
+            torch.tensor([self._lengths[request_id] + 1 for _, request_id in single],
+                         dtype=torch.int32, device=device),
+        )
 
     def attend(self, layer_index, query, key, value, positions, sequence_ids):
         """Append post-RoPE K/V, gather each logical prefix, and scatter request outputs."""
@@ -179,8 +220,24 @@ class PagedKVCache:
         layer_value = self.value[layer_index].reshape_as(layer_key)
         layer_key.index_copy_(0, slots, key)
         layer_value.index_copy_(0, slots, value)
-        output = torch.empty_like(query)
-        for request_id, indices in groups.items():
+        kernel = plan.kernel if hoisted else None
+        output = None
+        if kernel is not None:
+            rows, all_rows, tables, lengths = kernel
+            queries = query if all_rows else query[rows]
+            if queries.stride(-1) != 1:
+                queries = queries.contiguous()
+            kernel_output = paged_decode_attention(
+                queries, self.key[layer_index], self.value[layer_index], tables, lengths, validate=False,
+            )
+            if all_rows:
+                output = kernel_output
+        if output is None:
+            output = torch.empty_like(query)
+            if kernel is not None:
+                output[rows] = kernel_output
+        for request_id in (plan.gather_ids if hoisted else groups):
+            indices = groups[request_id]
             if hoisted:
                 prefix_slots, visible = plan.prefix_slots[request_id], plan.visible[request_id]
             else:
@@ -214,11 +271,21 @@ class ManagedPagedKVCache(PagedKVCache):
 
     F2c (opt-in hoist_validation=True): prepare_forward builds each forward's index
     tensors once, so layers skip repeated validation. Outputs are unchanged.
+
+    F2d (opt-in attention_backend="triton"): requests with exactly one new token attend
+    through the Triton decode kernel, which reads blocks in place; other requests keep the
+    gather path. Needs hoist_validation=True, CUDA, Triton, a power-of-two head_dim and a
+    power-of-two block_size up to 32. Results match the gather path closely, not bit for bit.
     """
-    def __init__(self, model, num_blocks, block_size, prefix_caching=False, hoist_validation=False):
+    def __init__(self, model, num_blocks, block_size, prefix_caching=False, hoist_validation=False,
+                 attention_backend="gather"):
         block_size = _positive_integer("block_size", block_size)
         if not isinstance(hoist_validation, bool):
             raise ValueError("hoist_validation must be a bool")
+        if attention_backend not in ATTENTION_BACKENDS:
+            raise ValueError("attention_backend must be one of %s" % (ATTENTION_BACKENDS,))
+        if attention_backend == "triton" and not hoist_validation:
+            raise ValueError("the triton backend reuses the per-forward plan; set hoist_validation=True")
         if prefix_caching:
             weight, config = model.get_input_embeddings().weight, model.config
             salt = repr((str(weight.dtype), config.num_hidden_layers,
@@ -229,7 +296,23 @@ class ManagedPagedKVCache(PagedKVCache):
         self.num_blocks = self._allocator.num_blocks
         self.block_size = block_size
         self._initialize_storage(model, {})
+        if attention_backend == "triton":
+            self._require_kernel_support()
         self.hoist_validation = hoist_validation
+        self.attention_backend = attention_backend
+
+    def _require_kernel_support(self):
+        if paged_decode.triton is None:
+            raise ValueError("the triton backend needs Triton installed")
+        if not self.key.is_cuda:
+            raise ValueError("the triton backend needs a CUDA model")
+        if self.key.dtype not in (torch.float16, torch.float32):
+            raise ValueError("the triton backend supports float16 and float32 only")
+        dimension = self.key.shape[-1]
+        if (not paged_decode._power_of_two(dimension) or not paged_decode._power_of_two(self.block_size)
+                or not 2 <= self.block_size <= paged_decode.MAX_BLOCK_SIZE):
+            raise ValueError("the triton backend needs a power-of-two head_dim and a power-of-two "
+                             "block_size from 2 to %d" % paged_decode.MAX_BLOCK_SIZE)
 
     @property
     def prefix_caching(self):
