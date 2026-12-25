@@ -55,13 +55,15 @@ def causal_mask(positions, sequence_ids=None):
     return allowed
 
 
-def reference_attention(query, key, value, allowed_mask):
+def reference_attention(query, key, value, allowed_mask, check_visible=True):
     """Return output (Nq, H, D) and weights (H, Nq, Nk).
 
     query (Nq, H, D), key/value (Nk, H, D), allowed_mask (Nq, Nk).
     True means allowed, unlike torch.nn.MultiheadAttention's boolean mask.
     FP16/BF16 math runs in FP32 for a stable reference; output retains the
     input dtype and attention weights retain the computation dtype.
+    check_visible=False skips the one check that waits for the GPU (every query sees a key),
+    for callers that build the mask so that it always holds.
     """
     if query.ndim != 3 or key.ndim != 3 or value.ndim != 3:
         raise ValueError("query, key and value must have shape (tokens, heads, head_dim)")
@@ -77,7 +79,7 @@ def reference_attention(query, key, value, allowed_mask):
         raise ValueError("allowed_mask must be a boolean (query_tokens, key_tokens) tensor")
     if allowed_mask.device != query.device:
         raise ValueError("allowed_mask must be on the query device")
-    if not bool(allowed_mask.any(dim=-1).all()):
+    if check_visible and not bool(allowed_mask.any(dim=-1).all()):
         raise ValueError("every query must have at least one visible key")
 
     compute_dtype = torch.float32 if query.dtype in (torch.float16, torch.bfloat16) else query.dtype

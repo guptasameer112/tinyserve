@@ -19,6 +19,7 @@ def fake_events():
         row("tinyserve::slot_mapping", 44, cpu_total=6000.0),
         row("aten::item", 100, self_cpu=500.0),
         row("cudaStreamSynchronize", 80),
+        row("cudaLaunchKernel", 600),
         row("aten::add", 10, self_cpu=2000.0),
         row("void kernel_a", 10, device=True, self_device=3000.0),
         row("void kernel_b", 10, device=True, self_device=1000.0),
@@ -37,6 +38,7 @@ def test_summary_counts_gpu_rows_once_and_divides_by_steps():
     assert summary["sync_calls_per_step"]["cudaStreamSynchronize"] == 40
     assert summary["sync_calls_per_step"]["cudaMemcpyAsync"] == 0
     assert summary["device_to_host_copies_per_step"] == 20
+    assert summary["kernel_launches_per_step"] == 300
 
 
 def test_top_cpu_ops_skip_labels_and_gpu_rows_and_sort_by_self_time():

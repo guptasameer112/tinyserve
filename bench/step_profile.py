@@ -9,6 +9,7 @@ from tinyserve.engine.block_manager import _positive_integer
 from tinyserve.engine.engine import InferenceEngine
 from tinyserve.engine.memory import plan_kv_memory
 from tinyserve.paged_cache import PagedKVCache
+from tinyserve.roofline import summarize
 
 LABELED_METHODS = ("validate_request", "slot_mapping", "attend")
 # Calls that wait for the GPU, or copy a result back to the CPU, and so stall the Python thread.
@@ -40,6 +41,8 @@ def summarize_events(events, steps, top=12):
         result["sync_calls_per_step"][name] = sum(r["count"] for r in events if r["name"] == name) / steps
     result["device_to_host_copies_per_step"] = sum(
         r["count"] for r in events if r["device"] and r["name"].startswith("Memcpy DtoH")) / steps
+    result["kernel_launches_per_step"] = sum(
+        r["count"] for r in events if r["name"] == "cudaLaunchKernel") / steps
     cpu_rows = [row for row in events if not row["device"] and row["name"] not in labels]
     cpu_rows.sort(key=lambda row: row["self_cpu_us"], reverse=True)
     result["top_cpu_ops"] = [
@@ -94,13 +97,7 @@ def _sync(device):
         torch.cuda.synchronize(device)
 
 
-@torch.no_grad()
-def profile_decode_steps(model, prompts, steps=8, warmup_steps=3, block_size=16, max_batch_tokens=128):
-    """Run every request into pure decode, then time `steps` steps twice: plain, then profiled.
-
-    The profiler slows execution, so use its numbers as proportions. The plain run gives
-    the real wall time. All requests stay active, so each step is one decode row per request.
-    """
+def _check_run_settings(prompts, steps, warmup_steps, block_size, max_batch_tokens):
     steps = _positive_integer("steps", steps)
     warmup_steps = _positive_integer("warmup_steps", warmup_steps)
     block_size = _positive_integer("block_size", block_size)
@@ -111,16 +108,22 @@ def profile_decode_steps(model, prompts, steps=8, warmup_steps=3, block_size=16,
         raise ValueError("prompts must be nonempty int64 (tokens,) tensors on one device")
     if max_batch_tokens < len(prompts):
         raise ValueError("max_batch_tokens must allow one decode row per request")
-    device = prompts[0].device
+    return steps, warmup_steps, block_size, max_batch_tokens
+
+
+def _decode_ready_engine(model, prompts, measured_steps, warmup_steps, block_size, max_batch_tokens, options):
+    """Engine whose requests have all finished prefill and warmup and are in pure decode.
+
+    The caller disables EOS first and closes the engine. Budgets enough output tokens that no
+    request can finish during the measured steps.
+    """
     # Requests that start early keep decoding while later ones prefill, so budget for those steps too.
     prefill_steps = -(-sum(p.numel() for p in prompts) // max_batch_tokens) + len(prompts)
-    new_tokens = prefill_steps + warmup_steps + 2 * steps + 4
+    new_tokens = prefill_steps + warmup_steps + measured_steps + 4
     blocks = sum(-(-(p.numel() + new_tokens - 1) // block_size) for p in prompts)
     unit = plan_kv_memory(model, 10**9, block_size).bytes_per_block
-    engine = InferenceEngine(model, blocks * unit, block_size, max_batch_tokens)
-    eos = model.config.eos_token_id
+    engine = InferenceEngine(model, blocks * unit, block_size, max_batch_tokens, **options)
     try:
-        model.config.eos_token_id = None
         for owner, prompt in enumerate(prompts):
             engine.add_request(owner, prompt, max_new_tokens=new_tokens)
         started = set()
@@ -128,6 +131,29 @@ def profile_decode_steps(model, prompts, steps=8, warmup_steps=3, block_size=16,
             started.update(output.request_id for output in engine.step())
         for _ in range(warmup_steps):
             engine.step()
+    except BaseException:
+        engine.close()
+        raise
+    return engine
+
+
+@torch.no_grad()
+def profile_decode_steps(model, prompts, steps=8, warmup_steps=3, block_size=16, max_batch_tokens=128,
+                         **engine_options):
+    """Run every request into pure decode, then time `steps` steps twice: plain, then profiled.
+
+    The profiler slows execution, so use its numbers as proportions. The plain run gives
+    the real wall time. All requests stay active, so each step is one decode row per request.
+    """
+    steps, warmup_steps, block_size, max_batch_tokens = _check_run_settings(
+        prompts, steps, warmup_steps, block_size, max_batch_tokens)
+    device = prompts[0].device
+    eos = model.config.eos_token_id
+    engine = None
+    try:
+        model.config.eos_token_id = None
+        engine = _decode_ready_engine(model, prompts, 2 * steps, warmup_steps, block_size,
+                                      max_batch_tokens, engine_options)
 
         _sync(device)
         begin = time.perf_counter()
@@ -159,8 +185,80 @@ def profile_decode_steps(model, prompts, steps=8, warmup_steps=3, block_size=16,
             "warmup_steps": warmup_steps, "block_size": block_size, "max_batch_tokens": max_batch_tokens,
             "dtype": str(model.get_input_embeddings().weight.dtype), "device": str(device),
             "wall_ms_per_step_unprofiled": wall_ms, "wall_ms_per_step_profiled": profiled_ms,
-            "profile": summary,
+            "engine_options": dict(engine_options), "profile": summary,
         }
     finally:
         model.config.eos_token_id = eos
-        engine.close()
+        if engine is not None:
+            engine.close()
+
+
+@torch.no_grad()
+def time_variants(model, prompts, variants, trials=3, steps=8, warmup_steps=3, block_size=16,
+                  max_batch_tokens=128):
+    """Plain wall time per decode step for engine variants, with rotating order and token checks.
+
+    variants maps a name to InferenceEngine keyword options, e.g. {"baseline": {}, "hoisted":
+    {"hoist_validation": True}}. Every step is timed on its own with the GPU synchronized before
+    and after. One warmup trial per variant is discarded. Generated tokens must match the
+    first variant's; a mismatch is recorded, never hidden.
+    """
+    trials = _positive_integer("trials", trials)
+    steps, warmup_steps, block_size, max_batch_tokens = _check_run_settings(
+        prompts, steps, warmup_steps, block_size, max_batch_tokens)
+    if (not isinstance(variants, dict) or len(variants) < 2
+            or any(not isinstance(name, str) or not isinstance(options, dict)
+                   for name, options in variants.items())):
+        raise ValueError("variants must map at least two names to option dictionaries")
+    device = prompts[0].device
+    names = list(variants)
+    eos = model.config.eos_token_id
+    records = []
+    try:
+        model.config.eos_token_id = None
+        for trial in range(-1, trials):
+            shift = (trial + 1) % len(names)
+            order = names[shift:] + names[:shift]
+            pair = {"trial": trial, "order": order}
+            for name in order:
+                engine = _decode_ready_engine(model, prompts, steps, warmup_steps, block_size,
+                                              max_batch_tokens, variants[name])
+                try:
+                    step_ms = []
+                    for _ in range(steps):
+                        _sync(device)
+                        begin = time.perf_counter()
+                        updates = engine.step()
+                        _sync(device)
+                        step_ms.append((time.perf_counter() - begin) * 1e3)
+                        if len(updates) != len(prompts):
+                            raise RuntimeError("every step must decode exactly one token per request")
+                    pair[name] = {
+                        "step_ms": step_ms, "mean_step_ms": sum(step_ms) / steps,
+                        "generated_token_ids": [list(engine.get_output(i).generated_tokens)
+                                                for i in range(len(prompts))],
+                    }
+                finally:
+                    engine.close()
+            if trial >= 0:
+                records.append(pair)
+    finally:
+        model.config.eos_token_id = eos
+    base = names[0]
+    return {
+        "requests": len(prompts), "prompt_tokens": [p.numel() for p in prompts], "steps": steps,
+        "trials": trials, "warmup_steps": warmup_steps, "block_size": block_size,
+        "max_batch_tokens": max_batch_tokens, "dtype": str(model.get_input_embeddings().weight.dtype),
+        "device": str(device), "variants": {name: dict(variants[name]) for name in names},
+        "baseline": base, "warmup_trials_discarded": 1,
+        "mean_step_ms": {name: summarize([pair[name]["mean_step_ms"] for pair in records]) for name in names},
+        "pooled_step_ms": {name: summarize([ms for pair in records for ms in pair[name]["step_ms"]])
+                           for name in names},
+        "baseline_over_variant_step_time": {
+            name: summarize([pair[base]["mean_step_ms"] / pair[name]["mean_step_ms"] for pair in records])
+            for name in names[1:]},
+        "tokens_equal_to_baseline": {
+            name: all(pair[name]["generated_token_ids"] == pair[base]["generated_token_ids"]
+                      for pair in records) for name in names[1:]},
+        "trial_records": records,
+    }

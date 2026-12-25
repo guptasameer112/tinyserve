@@ -23,7 +23,7 @@ def expand_kv_heads(tensor, query_heads):
     return torch.repeat_interleave(tensor, repeats, dim=1)
 
 
-def grouped_query_attention(query, key, value, allowed_mask):
+def grouped_query_attention(query, key, value, allowed_mask, check_visible=True):
     """Q (Nq, Hq, D), K/V (Nk, Hkv, D) -> B4 output and attention weights.
 
     Supports MHA (Hkv=Hq), GQA (1<Hkv<Hq) and MQA (Hkv=1).
@@ -35,4 +35,5 @@ def grouped_query_attention(query, key, value, allowed_mask):
         raise ValueError("key and value shapes must match before head expansion")
     return reference_attention(
         query, expand_kv_heads(key, query.shape[1]), expand_kv_heads(value, query.shape[1]), allowed_mask,
+        check_visible=check_visible,
     )

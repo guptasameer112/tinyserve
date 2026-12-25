@@ -45,17 +45,19 @@ class InferenceEngine:
     Forward failures before cache commit retain the D4 plan for retry.
     """
     def __init__(self, model, kv_budget_bytes, block_size=16, max_batch_tokens=128,
-                 prefix_caching=False):
+                 prefix_caching=False, hoist_validation=False):
         if model.training:
             raise ValueError("engine requires a model in eval mode")
         max_batch_tokens = _positive_integer("max_batch_tokens", max_batch_tokens)
         self.model = model
         self.memory_budget = plan_kv_memory(model, kv_budget_bytes, block_size)
-        # The flag is passed only when enabled, so models with the older factory signature still work.
-        self.cache = (model.new_managed_paged_cache(self.memory_budget.num_blocks, block_size,
-                                                    prefix_caching=True)
-                      if prefix_caching else
-                      model.new_managed_paged_cache(self.memory_budget.num_blocks, block_size))
+        # Flags are passed only when enabled, so models with the older factory signature still work.
+        cache_options = {}
+        if prefix_caching:
+            cache_options["prefix_caching"] = True
+        if hoist_validation:
+            cache_options["hoist_validation"] = True
+        self.cache = model.new_managed_paged_cache(self.memory_budget.num_blocks, block_size, **cache_options)
         self.scheduler = Scheduler(
             self.cache, max_batch_tokens,
             (lambda owner, limit: self._requests[owner].ids[:limit].tolist()) if prefix_caching else None,
@@ -73,7 +75,7 @@ class InferenceEngine:
 
     @classmethod
     def from_available_memory(cls, model, reserve_bytes, block_size=16, max_batch_tokens=128,
-                              prefix_caching=False):
+                              prefix_caching=False, hoist_validation=False):
         """CUDA only: sample driver free bytes AFTER loading weights, minus explicit headroom.
 
         Headroom covers activations, logits, gather temporaries and other users.
@@ -86,7 +88,8 @@ class InferenceEngine:
         free_bytes, _ = torch.cuda.mem_get_info(device)
         if reserve_bytes >= free_bytes:
             raise ValueError("workspace reserve leaves no free memory for KV blocks")
-        return cls(model, free_bytes - reserve_bytes, block_size, max_batch_tokens, prefix_caching)
+        return cls(model, free_bytes - reserve_bytes, block_size, max_batch_tokens, prefix_caching,
+                   hoist_validation)
 
     def _check_model(self):
         if self._closed:

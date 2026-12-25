@@ -11,6 +11,15 @@ from tinyserve.engine.prefix_index import PrefixIndex
 from tinyserve.weights import head_dim
 
 
+class _ForwardPlan:
+    """Per-forward index tensors shared by every layer. Valid only for these exact tensors."""
+    __slots__ = ("positions", "sequence_ids", "groups", "slots", "prefix_slots", "visible")
+
+    def __init__(self, positions, sequence_ids, groups, slots, prefix_slots, visible):
+        self.positions, self.sequence_ids, self.groups = positions, sequence_ids, groups
+        self.slots, self.prefix_slots, self.visible = slots, prefix_slots, visible
+
+
 class PagedKVCache:
     """Shared K/V pool (layers, physical_blocks, block_size, KV_heads, head_dim).
 
@@ -51,6 +60,8 @@ class PagedKVCache:
                  config.num_key_value_heads, head_dim(config))
         self.key = weight.new_empty(shape)
         self.value = weight.new_empty(shape)
+        self.hoist_validation = False
+        self._plan = None
 
     @property
     def lengths(self):
@@ -64,6 +75,7 @@ class PagedKVCache:
         if (isinstance(request_id, bool) or not isinstance(request_id, Integral)
                 or request_id not in self.block_tables):
             raise ValueError("unknown request ID")
+        self._plan = None
         self._lengths[request_id] = 0
 
     def _validate_layout(self, positions, sequence_ids):
@@ -119,9 +131,35 @@ class PagedKVCache:
                 raise ValueError("paged positions must append consecutively from each request length")
         return groups
 
+    def prepare_forward(self, model, positions, sequence_ids):
+        """Validate one forward. With hoist_validation, also build what every layer reuses.
+
+        Validation is the same as validate_request. The extra work is the append slots, each
+        request's gather indices and its visibility mask: they depend on positions, tables and
+        committed lengths, which cannot change until commit, so they are built once per forward
+        instead of once per layer. Layers then reach no GPU-to-CPU sync.
+        """
+        self._plan = None
+        groups = self.validate_request(model, positions, sequence_ids)
+        if not self.hoist_validation:
+            return groups
+        slots = torch.empty_like(positions)
+        prefix_slots, visible = {}, {}
+        for request_id, indices in groups.items():
+            request_positions = positions[indices]
+            slots[indices] = self._request_slots(request_id, request_positions)
+            key_positions = torch.arange(self._lengths[request_id] + indices.numel(),
+                                         device=positions.device, dtype=positions.dtype)
+            prefix_slots[request_id] = self._request_slots(request_id, key_positions).long()
+            visible[request_id] = key_positions[None, :] <= request_positions[:, None]
+        self._plan = _ForwardPlan(positions, sequence_ids, groups, slots.long(), prefix_slots, visible)
+        return groups
+
     def attend(self, layer_index, query, key, value, positions, sequence_ids):
         """Append post-RoPE K/V, gather each logical prefix, and scatter request outputs."""
-        groups = self.validate_request(self.model, positions, sequence_ids)
+        plan = self._plan
+        hoisted = plan is not None and plan.positions is positions and plan.sequence_ids is sequence_ids
+        groups = plan.groups if hoisted else self.validate_request(self.model, positions, sequence_ids)
         if (isinstance(layer_index, bool) or not isinstance(layer_index, Integral)
                 or not 0 <= layer_index < self.key.shape[0]):
             raise ValueError("paged layer index is out of range")
@@ -136,25 +174,30 @@ class PagedKVCache:
                 or query.shape[1] % self.key.shape[-2] != 0
                 or query.device != key.device or query.dtype != key.dtype):
             raise ValueError("paged query must match token count, GQA heads, head_dim, device and dtype")
-        slots = self.slot_mapping(positions, sequence_ids).long()
+        slots = plan.slots if hoisted else self.slot_mapping(positions, sequence_ids).long()
         layer_key = self.key[layer_index].reshape(-1, *self.key.shape[-2:])
         layer_value = self.value[layer_index].reshape_as(layer_key)
         layer_key.index_copy_(0, slots, key)
         layer_value.index_copy_(0, slots, value)
         output = torch.empty_like(query)
         for request_id, indices in groups.items():
-            end = self._lengths[request_id] + indices.numel()
-            key_positions = torch.arange(end, device=positions.device, dtype=positions.dtype)
-            prefix_slots = self._request_slots(request_id, key_positions).long()
-            visible = key_positions[None, :] <= positions[indices, None]
+            if hoisted:
+                prefix_slots, visible = plan.prefix_slots[request_id], plan.visible[request_id]
+            else:
+                end = self._lengths[request_id] + indices.numel()
+                key_positions = torch.arange(end, device=positions.device, dtype=positions.dtype)
+                prefix_slots = self._request_slots(request_id, key_positions).long()
+                visible = key_positions[None, :] <= positions[indices, None]
             request_output, _ = grouped_query_attention(
                 query[indices], layer_key[prefix_slots], layer_value[prefix_slots], visible,
+                check_visible=not hoisted,  # a request's own position is always visible by construction
             )
             output[indices] = request_output
         return output
 
     def commit(self, sequence_ids):
         """Called by the model only after all layers and logits have succeeded."""
+        self._plan = None
         for request_id in sequence_ids.unique().tolist():
             self._lengths[request_id] += int((sequence_ids == request_id).sum().item())
 
@@ -168,9 +211,14 @@ class ManagedPagedKVCache(PagedKVCache):
     F1b (opt-in prefix_caching=True): finished full blocks stay cached and indexed so a
     new request can claim them with admit_with_prefix. Shared blocks are full and never
     written. num_free_blocks then counts free plus cached blocks.
+
+    F2c (opt-in hoist_validation=True): prepare_forward builds each forward's index
+    tensors once, so layers skip repeated validation. Outputs are unchanged.
     """
-    def __init__(self, model, num_blocks, block_size, prefix_caching=False):
+    def __init__(self, model, num_blocks, block_size, prefix_caching=False, hoist_validation=False):
         block_size = _positive_integer("block_size", block_size)
+        if not isinstance(hoist_validation, bool):
+            raise ValueError("hoist_validation must be a bool")
         if prefix_caching:
             weight, config = model.get_input_embeddings().weight, model.config
             salt = repr((str(weight.dtype), config.num_hidden_layers,
@@ -181,6 +229,7 @@ class ManagedPagedKVCache(PagedKVCache):
         self.num_blocks = self._allocator.num_blocks
         self.block_size = block_size
         self._initialize_storage(model, {})
+        self.hoist_validation = hoist_validation
 
     @property
     def prefix_caching(self):
@@ -238,6 +287,7 @@ class ManagedPagedKVCache(PagedKVCache):
         required = (total_tokens + self.block_size - 1) // self.block_size
         extra = required - len(current)
         added = self._allocator.allocate(extra) if extra > 0 else ()
+        self._plan = None
         self._tables[request_id] = current + added
         self._lengths.setdefault(request_id, 0)
         return self._tables[request_id]
@@ -258,6 +308,7 @@ class ManagedPagedKVCache(PagedKVCache):
         blocks = self._allocator.index.match(token_ids)
         for block in blocks:  # claim before any allocation so none can be evicted
             self._allocator.retain(block)
+        self._plan = None
         self._tables[request_id] = blocks
         self._lengths[request_id] = len(blocks) * self.block_size
         return self._lengths[request_id]
@@ -285,5 +336,6 @@ class ManagedPagedKVCache(PagedKVCache):
         if (isinstance(request_id, bool) or not isinstance(request_id, Integral)
                 or request_id not in self._tables):
             raise ValueError("unknown request ID")
+        self._plan = None
         self._allocator.release_many(self._tables.pop(request_id))
         del self._lengths[request_id]
