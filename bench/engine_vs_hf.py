@@ -69,11 +69,11 @@ def _finish(device, start, baseline, times, tokens):
     return record
 
 
-def _measure_tinyserve(model, input_ids, new_tokens, block_size, max_batch_tokens):
+def _measure_tinyserve(model, input_ids, new_tokens, block_size, max_batch_tokens, engine_options=None):
     batch, prompt = input_ids.shape
     blocks = batch * ((prompt + new_tokens - 1 + block_size - 1) // block_size)
     unit = plan_kv_memory(model, 10**9, block_size).bytes_per_block
-    engine = InferenceEngine(model, blocks * unit, block_size, max_batch_tokens)
+    engine = InferenceEngine(model, blocks * unit, block_size, max_batch_tokens, **(engine_options or {}))
     times, tokens = [[] for _ in range(batch)], [[] for _ in range(batch)]
     try:
         start, baseline = _start(input_ids.device)
@@ -188,13 +188,19 @@ def _summaries(records):
 
 
 @torch.no_grad()
-def run_case(model, reference, input_ids, new_tokens, trials=3, block_size=16, max_batch_tokens=128):
+def run_case(model, reference, input_ids, new_tokens, trials=3, block_size=16, max_batch_tokens=128,
+             engine_options=None):
     """Simultaneous equal-length requests; no HTTP, padding, EOS or pool pressure.
 
     Includes admission/generate overhead and per-token synchronization. Engine
     pool setup is outside timing; HF DynamicCache allocation is inside generate.
     Never share these models with concurrent work while this benchmark runs.
+    engine_options passes InferenceEngine keywords, such as hoist_validation; leave it unset
+    for the default engine.
     """
+    if engine_options is not None and not isinstance(engine_options, dict):
+        raise ValueError("engine_options must be a dict of InferenceEngine keywords or None")
+    extra = {"engine_options": engine_options} if engine_options else {}
     new_tokens = _positive_integer("new_tokens", new_tokens)
     trials = _positive_integer("trials", trials)
     block_size = _positive_integer("block_size", block_size)
@@ -220,7 +226,7 @@ def run_case(model, reference, input_ids, new_tokens, trials=3, block_size=16, m
             pair = {"trial": trial, "order": list(order)}
             for mode in order:
                 pair[mode] = (
-                    _measure_tinyserve(model, input_ids, new_tokens, block_size, max_batch_tokens)
+                    _measure_tinyserve(model, input_ids, new_tokens, block_size, max_batch_tokens, **extra)
                     if mode == "tinyserve" else _measure_hf(reference, input_ids, new_tokens)
                 )
             if trial >= 0:
@@ -240,6 +246,7 @@ def run_case(model, reference, input_ids, new_tokens, trials=3, block_size=16, m
         "hf_attention_implementation": getattr(reference.config, "_attn_implementation", None),
         "hf_cache": "dynamic", "tinyserve_attention": "PyTorch paged gather",
         "block_size": block_size, "max_batch_tokens": max_batch_tokens,
+        "tinyserve_engine_options": dict(engine_options or {}),
         "eos_disabled_for_benchmark": True, "original_eos_token_id": eos,
         "warmup_runs_per_mode": 1,
         "timing": "synchronized perf_counter; common start before admission/generate; token IDs ready; no HTTP or text decoding",
