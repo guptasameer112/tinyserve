@@ -4,6 +4,25 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F2a status
+
+[F2a_paged_decode_kernel.json](F2a_paged_decode_kernel.json) was archived from the complete
+user-supplied Colab output on December 24, 2026. Its original timestamp
+`2026-12-24T13:29:31Z`, source `6d7ea80`, T4 environment and test log are preserved: all 113
+kernel tests passed in 48.29 seconds, with no skips, on Triton 3.8.0 at compute capability 7.5.
+
+The tests compare the Triton decode kernel with an independent float64 oracle on random paged
+layouts: 40 FP32 and 40 FP16 fuzz cases with scrambled and shared block tables, block sizes 2
+to 32, head dimensions 16 to 64 and group sizes 1 to 8. Unused blocks and unused tail slots are
+poisoned with NaN. Further cases cover length 1, huge scores, identical keys, a strided query,
+a match against the production gather path, and input validation. In the demo, the kernel
+matched a naive gather within 2.4e-7 with finite output.
+
+This validates the standalone kernel only. It does not read the engine's cache, has no
+backend flag and makes no speed claim. The kernel does not use tensor cores. The memory-traffic
+figures in the notebook (512 KiB read against 4,608 KiB of temporary writes for 512 positions)
+are arithmetic, not measurements.
+
 ## F1d status
 
 [F1d_prefix_cache_timing.json](F1d_prefix_cache_timing.json) was archived from the complete
