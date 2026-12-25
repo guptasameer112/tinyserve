@@ -1,0 +1,2961 @@
+{
+  "name": "F2c_hoisted_validation",
+  "timestamp_utc": "2026-12-25T05:56:24Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "225e950",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "test_run": {
+      "returncode": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /content/tinyserve\nconfigfile: pyproject.toml\nplugins: langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0\ncollecting ... collected 334 items\n\ntests/test_f2_hoist.py::test_hoisted_forward_matches_the_default_path_exactly PASSED [  0%]\ntests/test_f2_hoist.py::test_default_validates_every_layer_and_hoisting_validates_once_per_forward PASSED [  0%]\ntests/test_f2_hoist.py::test_plan_lifecycle_and_stale_plans_are_never_used PASSED [  0%]\ntests/test_f2_hoist.py::test_validation_errors_are_still_raised_and_leave_no_plan PASSED [  1%]\ntests/test_f2_hoist.py::test_flag_must_be_a_bool[yes] PASSED             [  1%]\ntests/test_f2_hoist.py::test_flag_must_be_a_bool[1] PASSED               [  1%]\ntests/test_f2_hoist.py::test_flag_must_be_a_bool[None] PASSED            [  2%]\ntests/test_f2_hoist.py::test_reference_attention_visibility_check_can_be_skipped_only_on_request PASSED [  2%]\ntests/test_f2_hoist.py::test_engine_flag_reaches_the_cache PASSED        [  2%]\ntests/test_f2_hoist.py::test_preemption_and_replay_match_generate[False] PASSED [  2%]\ntests/test_f2_hoist.py::test_preemption_and_replay_match_generate[True] PASSED [  3%]\ntests/test_f2_hoist.py::test_shared_prefix_workloads_with_hoisting_and_prefix_caching_match_generate PASSED [  3%]\ntests/test_f2_hoist.py::test_failure_in_a_later_layer_retries_without_stale_plan_effects PASSED [  3%]\ntests/test_f2_hoist.py::test_time_variants_reports_matching_tokens_alternating_order_and_restores_eos PASSED [  4%]\ntests/test_f2_hoist.py::test_time_variants_rejects_bad_variants[variants0] PASSED [  4%]\ntests/test_f2_hoist.py::test_time_variants_rejects_bad_variants[variants1] PASSED [  4%]\ntests/test_f2_hoist.py::test_time_variants_rejects_bad_variants[variants2] PASSED [  5%]\ntests/test_f2_hoist.py::test_time_variants_rejects_bad_variants[variants3] PASSED [  5%]\ntests/test_f2_hoist.py::test_time_variants_rejects_bad_variants[variants4] PASSED [  5%]\ntests/test_f2_profile.py::test_summary_counts_gpu_rows_once_and_divides_by_steps PASSED [  5%]\ntests/test_f2_profile.py::test_top_cpu_ops_skip_labels_and_gpu_rows_and_sort_by_self_time PASSED [  6%]\ntests/test_f2_profile.py::test_no_gpu_rows_means_unknown_gpu_time_not_zero PASSED [  6%]\ntests/test_f2_profile.py::test_invalid_step_counts[0] PASSED             [  6%]\ntests/test_f2_profile.py::test_invalid_step_counts[-1] PASSED            [  7%]\ntests/test_f2_profile.py::test_invalid_step_counts[True] PASSED          [  7%]\ntests/test_f2_profile.py::test_invalid_step_counts[1.5] PASSED           [  7%]\ntests/test_f2_profile.py::test_decode_step_calls_cache_methods_once_per_layer_and_restores_everything PASSED [  8%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs0] PASSED [  8%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs1] PASSED [  8%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs2] PASSED [  8%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs3] PASSED [  9%]\ntests/test_f2_profile.py::test_invalid_settings_are_rejected[kwargs4] PASSED [  9%]\ntests/test_f2_profile.py::test_invalid_prompts_are_rejected[prompts0] PASSED [  9%]\ntests/test_f2_profile.py::test_invalid_prompts_are_rejected[prompts1] PASSED [ 10%]\ntests/test_f2_profile.py::test_invalid_prompts_are_rejected[prompts2] PASSED [ 10%]\ntests/test_f2_profile.py::test_invalid_prompts_are_rejected[prompts3] PASSED [ 10%]\ntests/test_f1_prefix_engine.py::test_second_request_processes_only_unshared_rows PASSED [ 11%]\ntests/test_f1_prefix_engine.py::test_exact_repeat_still_runs_the_last_block PASSED [ 11%]\ntests/test_f1_prefix_engine.py::test_prefix_caching_is_off_by_default PASSED [ 11%]\ntests/test_f1_prefix_engine.py::test_forward_failure_retries_without_readmitting_the_prefix PASSED [ 11%]\ntests/test_f1_prefix_engine.py::test_close_releases_every_lease_with_prefix_caching PASSED [ 12%]\ntests/test_f1_prefix_engine.py::test_scheduler_rejects_prefix_lookup_without_a_prefix_cache PASSED [ 12%]\ntests/test_f1_prefix_engine.py::test_shared_prefix_workloads_match_generate PASSED [ 12%]\ntests/test_f1_prefix_scheduler.py::test_claiming_cached_hit_blocks_is_not_counted_as_free_capacity PASSED [ 13%]\ntests/test_f1_prefix_scheduler.py::test_preempting_a_request_with_shared_blocks_frees_only_unshared_ones PASSED [ 13%]\ntests/test_f1_prefix_allocator.py::test_released_indexed_blocks_are_cached_tail_first PASSED [ 13%]\ntests/test_f1_prefix_allocator.py::test_cached_block_is_revived_by_retain_without_recomputation PASSED [ 14%]\ntests/test_f1_prefix_allocator.py::test_allocation_uses_empty_blocks_first_then_evicts_oldest_cached PASSED [ 14%]\ntests/test_f1_prefix_allocator.py::test_exhaustion_is_atomic_and_never_evicts_live_blocks PASSED [ 14%]\ntests/test_f1_prefix_allocator.py::test_default_allocator_release_many_keeps_in_order_release PASSED [ 14%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[0] PASSED [ 15%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[1] PASSED [ 15%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[2] PASSED [ 15%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[3] PASSED [ 16%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[4] PASSED [ 16%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[5] PASSED [ 16%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[6] PASSED [ 17%]\ntests/test_f1_prefix_allocator.py::test_randomized_trace_never_serves_a_stale_block[7] PASSED [ 17%]\ntests/test_f1_prefix_allocator.py::test_prefix_lifecycle_reuse_growth_sharing_and_eviction PASSED [ 17%]\ntests/test_f1_prefix_allocator.py::test_only_committed_full_blocks_are_indexed PASSED [ 17%]\ntests/test_f1_prefix_allocator.py::test_prefix_methods_are_rejected_when_disabled PASSED [ 18%]\ntests/test_f1_prefix_allocator.py::test_reset_is_rejected_with_prefix_caching PASSED [ 18%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[-1] PASSED [ 18%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[True] PASSED [ 19%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[1.5] PASSED [ 19%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[0] PASSED [ 19%]\ntests/test_f1_prefix_allocator.py::test_invalid_admission_ids_do_not_mutate[None] PASSED [ 20%]\ntests/test_f1_prefix_allocator.py::test_invalid_prefix_calls_do_not_mutate PASSED [ 20%]\ntests/test_f1_prefix_index.py::test_chain_digests_depend_on_every_earlier_token PASSED [ 20%]\ntests/test_f1_prefix_index.py::test_partial_block_has_no_digest_and_salt_and_block_size_separate_chains PASSED [ 20%]\ntests/test_f1_prefix_index.py::test_match_shares_full_blocks_but_never_the_final_token PASSED [ 21%]\ntests/test_f1_prefix_index.py::test_match_stops_at_first_divergence_and_is_read_only PASSED [ 21%]\ntests/test_f1_prefix_index.py::test_register_keeps_first_duplicate_and_is_idempotent PASSED [ 21%]\ntests/test_f1_prefix_index.py::test_register_indexes_only_full_blocks_and_only_given_blocks PASSED [ 22%]\ntests/test_f1_prefix_index.py::test_block_cannot_be_reindexed_for_other_content_until_forgotten PASSED [ 22%]\ntests/test_f1_prefix_index.py::test_forgetting_a_middle_block_makes_later_blocks_unreachable PASSED [ 22%]\ntests/test_f1_prefix_index.py::test_hash_collision_is_a_miss_and_never_served PASSED [ 23%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[0] PASSED         [ 23%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[-1] PASSED        [ 23%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[True] PASSED      [ 23%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[1.5] PASSED       [ 24%]\ntests/test_f1_prefix_index.py::test_invalid_block_size[4] PASSED         [ 24%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens0] PASSED [ 24%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens1] PASSED [ 25%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens2] PASSED [ 25%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[abc] PASSED [ 25%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[None] PASSED [ 26%]\ntests/test_f1_prefix_index.py::test_invalid_tokens_are_rejected[tokens5] PASSED [ 26%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks0] PASSED [ 26%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks1] PASSED [ 26%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[blocks2] PASSED [ 27%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[ab] PASSED [ 27%]\ntests/test_f1_prefix_index.py::test_invalid_blocks_do_not_mutate[None] PASSED [ 27%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[0] PASSED [ 28%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[1] PASSED [ 28%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[2] PASSED [ 28%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[3] PASSED [ 29%]\ntests/test_f1_prefix_index.py::test_randomized_trace_matches_naive_reference[4] PASSED [ 29%]\ntests/test_d2_paged_cache.py::test_hand_slot_mapping_and_pool_cost PASSED [ 29%]\ntests/test_d2_paged_cache.py::test_tables_and_committed_lengths_cannot_be_changed_by_callers PASSED [ 29%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[0-2-tables0] PASSED [ 30%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-0-tables1] PASSED [ 30%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[True-2-tables2] PASSED [ 30%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-1.5-tables3] PASSED [ 31%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables4] PASSED [ 31%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables5] PASSED [ 31%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables6] PASSED [ 32%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables7] PASSED [ 32%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables8] PASSED [ 32%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables9] PASSED [ 32%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables10] PASSED [ 33%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables11] PASSED [ 33%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables12] PASSED [ 33%]\ntests/test_d2_paged_cache.py::test_invalid_pool_tables_raise[3-2-tables13] PASSED [ 34%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions0-owners0] PASSED [ 34%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions1-owners1] PASSED [ 34%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions2-owners2] PASSED [ 35%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions3-owners3] PASSED [ 35%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions4-None] PASSED [ 35%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions5-owners5] PASSED [ 35%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions6-owners6] PASSED [ 36%]\ntests/test_d2_paged_cache.py::test_invalid_slot_layouts_raise[positions7-owners7] PASSED [ 36%]\ntests/test_d2_paged_cache.py::test_gather_uses_logical_order_and_hides_unwritten_slots PASSED [ 36%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[4-1] PASSED [ 37%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[4-2] PASSED [ 37%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[4-3] PASSED [ 37%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[4-4] PASSED [ 38%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[2-1] PASSED [ 38%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[2-2] PASSED [ 38%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[2-3] PASSED [ 38%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[2-4] PASSED [ 39%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[1-1] PASSED [ 39%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[1-2] PASSED [ 39%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[1-3] PASSED [ 40%]\ntests/test_d2_paged_cache.py::test_scrambled_blocks_prefill_and_decode_match_contiguous_and_hf[1-4] PASSED [ 40%]\ntests/test_d2_paged_cache.py::test_mixed_decode_new_prefill_and_paused_request PASSED [ 40%]\ntests/test_d2_paged_cache.py::test_interleaved_input_order_is_scattered_back_correctly PASSED [ 41%]\ntests/test_d2_paged_cache.py::test_other_request_storage_cannot_affect_active_decode PASSED [ 41%]\ntests/test_d2_paged_cache.py::test_failed_later_layer_preserves_all_lengths_and_can_retry PASSED [ 41%]\ntests/test_d2_paged_cache.py::test_reset_one_request_reuses_blocks_and_leaves_other_length PASSED [ 41%]\ntests/test_d2_paged_cache.py::test_nonappend_positions_raise_before_writes[positions0] PASSED [ 42%]\ntests/test_d2_paged_cache.py::test_nonappend_positions_raise_before_writes[positions1] PASSED [ 42%]\ntests/test_d2_paged_cache.py::test_nonappend_positions_raise_before_writes[positions2] PASSED [ 42%]\ntests/test_d2_paged_cache.py::test_pool_capacity_and_model_context_are_separate_limits PASSED [ 43%]\ntests/test_d2_paged_cache.py::test_cache_model_dtype_eval_grad_and_backend_boundaries PASSED [ 43%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[layer] PASSED [ 43%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[key_shape] PASSED [ 44%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[key_dtype] PASSED [ 44%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[query_heads] PASSED [ 44%]\ntests/test_d2_paged_cache.py::test_invalid_attention_inputs_raise_before_pool_writes[query_dtype] PASSED [ 44%]\ntests/test_d2_paged_cache.py::test_cuda_fp16_paged_against_same_rounded_weights_in_fp32 PASSED [ 45%]\ntests/test_d3_block_manager.py::test_reference_lifetime_and_reuse PASSED [ 45%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[0] PASSED [ 45%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[-1] PASSED [ 46%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[True] PASSED [ 46%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[1.5] PASSED [ 46%]\ntests/test_d3_block_manager.py::test_invalid_sizes_do_not_mutate[None] PASSED [ 47%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[-1] PASSED [ 47%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[3] PASSED [ 47%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[True] PASSED [ 47%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[0.5] PASSED [ 48%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[None] PASSED [ 48%]\ntests/test_d3_block_manager.py::test_invalid_reference_operations_are_atomic[2] PASSED [ 48%]\ntests/test_d3_block_manager.py::test_exhaustion_is_atomic_and_live_blocks_are_never_evicted PASSED [ 49%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[0] PASSED [ 49%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[1] PASSED [ 49%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[2] PASSED [ 50%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[3] PASSED [ 50%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[4] PASSED [ 50%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[5] PASSED [ 50%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[6] PASSED [ 51%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[7] PASSED [ 51%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[8] PASSED [ 51%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[9] PASSED [ 52%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[10] PASSED [ 52%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[11] PASSED [ 52%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[12] PASSED [ 52%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[13] PASSED [ 53%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[14] PASSED [ 53%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[15] PASSED [ 53%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[16] PASSED [ 54%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[17] PASSED [ 54%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[18] PASSED [ 54%]\ntests/test_d3_block_manager.py::test_randomized_allocator_properties_against_reference[19] PASSED [ 55%]\ntests/test_d3_block_manager.py::test_managed_growth_rounding_reset_release_and_read_only_views PASSED [ 55%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[-1-1] PASSED [ 55%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[True-1] PASSED [ 55%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1.5-1] PASSED [ 56%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[None-1] PASSED [ 56%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1-0] PASSED [ 56%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1--1] PASSED [ 57%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1-True] PASSED [ 57%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1-1.5] PASSED [ 57%]\ntests/test_d3_block_manager.py::test_invalid_reservations_do_not_mutate[1-33] PASSED [ 58%]\ntests/test_d3_block_manager.py::test_failed_admission_and_growth_leave_tables_and_lengths_unchanged PASSED [ 58%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[0] PASSED [ 58%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[1] PASSED [ 58%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[2] PASSED [ 59%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[3] PASSED [ 59%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[4] PASSED [ 59%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[5] PASSED [ 60%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[6] PASSED [ 60%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[7] PASSED [ 60%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[8] PASSED [ 61%]\ntests/test_d3_block_manager.py::test_randomized_request_tables_are_disjoint_and_conserve_blocks[9] PASSED [ 61%]\ntests/test_d3_block_manager.py::test_managed_model_mixed_growth_reuse_and_failure_retry[cpu] PASSED [ 61%]\ntests/test_d3_block_manager.py::test_managed_model_mixed_growth_reuse_and_failure_retry[cuda] PASSED [ 61%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[0] PASSED         [ 62%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[-1] PASSED        [ 62%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[True] PASSED      [ 62%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[1.5] PASSED       [ 63%]\ntests/test_d4_scheduler.py::test_invalid_batch_budgets[None] PASSED      [ 63%]\ntests/test_d4_scheduler.py::test_scheduler_requires_exclusive_empty_pool_and_detects_external_changes PASSED [ 63%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[-1-1-0] PASSED [ 64%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[True-1-0] PASSED [ 64%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[1.5-1-0] PASSED [ 64%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[None-1-0] PASSED [ 64%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-0-0] PASSED [ 65%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0--1-0] PASSED [ 65%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-True-0] PASSED [ 65%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1.5-0] PASSED [ 66%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1--1] PASSED [ 66%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1-True] PASSED [ 66%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1-1.5] PASSED [ 67%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-1-None] PASSED [ 67%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-10-1] PASSED [ 67%]\ntests/test_d4_scheduler.py::test_invalid_admission_is_atomic[0-33-0] PASSED [ 67%]\ntests/test_d4_scheduler.py::test_empty_scheduler_read_only_states_and_unique_lifetime_ids PASSED [ 68%]\ntests/test_d4_scheduler.py::test_continuous_admission_chunked_prefill_and_mixed_decode PASSED [ 68%]\ntests/test_d4_scheduler.py::test_newest_victim_recomputes_without_losing_logical_progress PASSED [ 68%]\ntests/test_d4_scheduler.py::test_lower_priority_request_waits_without_unnecessary_eviction PASSED [ 69%]\ntests/test_d4_scheduler.py::test_victim_selection_prefers_newest_resident_request PASSED [ 69%]\ntests/test_d4_scheduler.py::test_partial_recomputation_and_repeated_preemption_preserve_progress PASSED [ 69%]\ntests/test_d4_scheduler.py::test_incomplete_forward_preserves_pending_plan_and_rejects_lifecycle_changes PASSED [ 70%]\ntests/test_d4_scheduler.py::test_completion_validates_entire_batch_before_updating_any_request PASSED [ 70%]\ntests/test_d4_scheduler.py::test_cancel_waiting_running_and_preempted_requests PASSED [ 70%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[0] PASSED [ 70%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[1] PASSED [ 71%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[2] PASSED [ 71%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[3] PASSED [ 71%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[4] PASSED [ 72%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[5] PASSED [ 72%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[6] PASSED [ 72%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[7] PASSED [ 73%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[8] PASSED [ 73%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[9] PASSED [ 73%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[10] PASSED [ 73%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[11] PASSED [ 74%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[12] PASSED [ 74%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[13] PASSED [ 74%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[14] PASSED [ 75%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[15] PASSED [ 75%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[16] PASSED [ 75%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[17] PASSED [ 76%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[18] PASSED [ 76%]\ntests/test_d4_scheduler.py::test_randomized_budget_ownership_progress_and_termination[19] PASSED [ 76%]\ntests/test_d4_scheduler.py::test_model_preemption_recompute_parity_and_failed_forward_retry[cpu] PASSED [ 76%]\ntests/test_d4_scheduler.py::test_model_preemption_recompute_parity_and_failed_forward_retry[cuda] PASSED [ 77%]\ntests/test_d5_engine.py::test_tinyllama_memory_uses_kv_heads_and_dtype[dtype0-45056] PASSED [ 77%]\ntests/test_d5_engine.py::test_tinyllama_memory_uses_kv_heads_and_dtype[dtype1-22528] PASSED [ 77%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[0-2] PASSED [ 78%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[-1-2] PASSED [ 78%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[True-2] PASSED [ 78%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1.5-2] PASSED [ 79%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[None-2] PASSED [ 79%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1-2] PASSED [ 79%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-0] PASSED [ 79%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000--1] PASSED [ 80%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-True] PASSED [ 80%]\ntests/test_d5_engine.py::test_invalid_memory_budgets_do_not_allocate[1000-1.5] PASSED [ 80%]\ntests/test_d5_engine.py::test_actual_storage_matches_budget_and_reuses_one_fixed_pool PASSED [ 81%]\ntests/test_d5_engine.py::test_three_outputs_need_prompt_and_two_decode_forwards PASSED [ 81%]\ntests/test_d5_engine.py::test_chunked_prefill_only_samples_its_last_row PASSED [ 81%]\ntests/test_d5_engine.py::test_continuous_arrival_mixes_prefill_decode_and_routes_each_request PASSED [ 82%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[2] PASSED [ 82%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[eos1] PASSED [ 82%]\ntests/test_d5_engine.py::test_eos_is_included_and_releases_blocks_early[eos2] PASSED [ 82%]\ntests/test_d5_engine.py::test_eos_at_final_budget_and_prompt_eos_semantics PASSED [ 83%]\ntests/test_d5_engine.py::test_zero_budget_clones_prompt_and_does_not_register_scheduler_work PASSED [ 83%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs0] PASSED [ 83%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs1] PASSED [ 84%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs2] PASSED [ 84%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs3] PASSED [ 84%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs4] PASSED [ 85%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs5] PASSED [ 85%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs6] PASSED [ 85%]\ntests/test_d5_engine.py::test_admission_checks_are_atomic_even_for_zero_output_requests[kwargs7] PASSED [ 85%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt0] PASSED [ 86%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt1] PASSED [ 86%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt2] PASSED [ 86%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt3] PASSED [ 87%]\ntests/test_d5_engine.py::test_invalid_prompts_raise_before_reservation[prompt4] PASSED [ 87%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[-1] PASSED       [ 87%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[True] PASSED     [ 88%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[1.5] PASSED      [ 88%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[None] PASSED     [ 88%]\ntests/test_d5_engine.py::test_invalid_request_ids_raise[9223372036854775808] PASSED [ 88%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[True] PASSED [ 89%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[-1] PASSED [ 89%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[64] PASSED [ 89%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[eos3] PASSED [ 90%]\ntests/test_d5_engine.py::test_invalid_eos_raises_before_admission[2] PASSED [ 90%]\ntests/test_d5_engine.py::test_context_and_pool_limits_are_strict_and_exact_boundaries_work PASSED [ 90%]\ntests/test_d5_engine.py::test_cancellation_and_unique_lifetime_ids PASSED [ 91%]\ntests/test_d5_engine.py::test_preempted_request_can_be_cancelled_without_touching_other_blocks PASSED [ 91%]\ntests/test_d5_engine.py::test_preemption_replays_without_duplicate_outputs_or_extra_random_draws[False] PASSED [ 91%]\ntests/test_d5_engine.py::test_preemption_replays_without_duplicate_outputs_or_extra_random_draws[True] PASSED [ 91%]\ntests/test_d5_engine.py::test_forward_failure_keeps_plan_histories_and_rng_for_retry PASSED [ 92%]\ntests/test_d5_engine.py::test_sampling_failure_keeps_committed_logits_and_restores_all_rng[False] PASSED [ 92%]\ntests/test_d5_engine.py::test_sampling_failure_keeps_committed_logits_and_restores_all_rng[True] PASSED [ 92%]\ntests/test_d5_engine.py::test_invalid_logits_raise_without_success_shaped_output PASSED [ 93%]\ntests/test_d5_engine.py::test_model_eval_device_dtype_must_not_change_after_pool_creation PASSED [ 93%]\ntests/test_d5_engine.py::test_close_aborts_a_failed_pending_forward_and_is_idempotent PASSED [ 93%]\ntests/test_d5_engine.py::test_available_memory_requires_cuda_and_explicit_valid_headroom PASSED [ 94%]\ntests/test_d5_engine.py::test_real_model_preemption_generation_matches_hf_and_c2[cpu] PASSED [ 94%]\ntests/test_d5_engine.py::test_real_model_preemption_generation_matches_hf_and_c2[cuda] PASSED [ 94%]\ntests/test_d5_engine.py::test_real_later_layer_failure_retries_without_changing_resident_prefix PASSED [ 94%]\ntests/test_d5_engine.py::test_cuda_available_memory_rounding_and_fp16_reference PASSED [ 95%]\ntests/test_d5_engine.py::test_precision_probe_accepts_baseline_drift_without_relaxing_paging_checks PASSED [ 95%]\ntests/test_d5_engine.py::test_precision_probe_checks_argmax_even_when_logits_are_numerically_close PASSED [ 95%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-0] PASSED [ 96%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-1] PASSED [ 96%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[nan-2] PASSED [ 96%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-0] PASSED [ 97%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-1] PASSED [ 97%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[inf-2] PASSED [ 97%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-0] PASSED [ 97%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-1] PASSED [ 98%]\ntests/test_d5_engine.py::test_precision_probe_rejects_nonfinite_logits_in_any_path[-inf-2] PASSED [ 98%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[None] PASSED [ 98%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid1] PASSED [ 99%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid2] PASSED [ 99%]\ntests/test_d5_engine.py::test_precision_probe_rejects_invalid_score_shapes_and_types[invalid3] PASSED [ 99%]\ntests/test_d5_engine.py::test_precision_probe_rejects_mismatched_shapes_and_invalid_sample_flag PASSED [100%]\n\n============================= 334 passed in 22.84s =============================\n",
+      "stderr": ""
+    },
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "dtype": "float16",
+    "scope": "pure decode steps, identical prompts, prefix caching off, plain wall time, no profiler in the timings",
+    "caveat": "T4 timings show slow stretches; read ranges and per-trial ratios",
+    "timing_cases": [
+      {
+        "requests": 1,
+        "prompt_tokens": [
+          128
+        ],
+        "steps": 8,
+        "trials": 5,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "variants": {
+          "baseline": {},
+          "hoisted": {
+            "hoist_validation": true
+          }
+        },
+        "baseline": "baseline",
+        "warmup_trials_discarded": 1,
+        "mean_step_ms": {
+          "baseline": {
+            "min": 65.89446462498927,
+            "median": 68.77030074998913,
+            "max": 89.79181074998621,
+            "n": 5
+          },
+          "hoisted": {
+            "min": 38.81074312502619,
+            "median": 41.42923987500069,
+            "max": 49.68666799997834,
+            "n": 5
+          }
+        },
+        "pooled_step_ms": {
+          "baseline": {
+            "min": 63.41278799993688,
+            "median": 67.88215950001586,
+            "max": 103.23745700009113,
+            "n": 40
+          },
+          "hoisted": {
+            "min": 37.50731000002361,
+            "median": 40.86961899997732,
+            "max": 56.3216809999858,
+            "n": 40
+          }
+        },
+        "baseline_over_variant_step_time": {
+          "hoisted": {
+            "min": 1.5905303796015682,
+            "median": 1.7417823901393992,
+            "max": 1.8071610426769884,
+            "n": 5
+          }
+        },
+        "tokens_equal_to_baseline": {
+          "hoisted": true
+        },
+        "trial_records": [
+          {
+            "trial": 0,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                39.509009999960654,
+                39.560870999935105,
+                39.483588000052805,
+                38.68602199997895,
+                38.77125899998646,
+                41.66457700000592,
+                38.91731099997742,
+                39.26909599999817
+              ],
+              "mean_step_ms": 39.482716749986935,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                76.94439199997305,
+                77.54775499995503,
+                66.3099289999991,
+                66.18931000002704,
+                65.95718599999145,
+                66.2774109999873,
+                65.31278299996757,
+                65.62364000001253
+              ],
+              "mean_step_ms": 68.77030074998913,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "baseline",
+              "hoisted"
+            ],
+            "baseline": {
+              "step_ms": [
+                98.50580800002717,
+                96.00527500003864,
+                88.50515099993572,
+                90.00641999989512,
+                85.18443499997375,
+                83.3112830000573,
+                87.34641699993517,
+                89.46969700002683
+              ],
+              "mean_step_ms": 89.79181074998621,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "hoisted": {
+              "step_ms": [
+                56.3216809999858,
+                49.92293899999822,
+                52.00943600004848,
+                47.446635999904174,
+                48.114370999996936,
+                47.3474460000034,
+                48.2156139999006,
+                48.115220999989106
+              ],
+              "mean_step_ms": 49.68666799997834,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 2,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                50.813338000011754,
+                48.30139299997427,
+                49.109688999919854,
+                47.04403200003071,
+                47.43416100006925,
+                49.3970839999065,
+                47.78408599997874,
+                47.39672600010181
+              ],
+              "mean_step_ms": 48.41006362499911,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                78.97192999996605,
+                92.0523449999564,
+                103.23745700009113,
+                99.88501700001962,
+                96.50374499994996,
+                65.45855499996378,
+                68.08519000003344,
+                70.50822400003653
+              ],
+              "mean_step_ms": 84.33780787500211,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 3,
+            "order": [
+              "baseline",
+              "hoisted"
+            ],
+            "baseline": {
+              "step_ms": [
+                64.51183000001492,
+                64.5315600000913,
+                63.85241299994959,
+                63.74859200002447,
+                78.07972700004484,
+                67.77507600008903,
+                63.41278799993688,
+                63.8614490000009
+              ],
+              "mean_step_ms": 66.221679375019,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "hoisted": {
+              "step_ms": [
+                39.18174199998248,
+                42.142729000033796,
+                37.72402200002034,
+                37.91664200002742,
+                37.79613800008974,
+                37.50731000002361,
+                38.59187600005498,
+                39.62548599997717
+              ],
+              "mean_step_ms": 38.81074312502619,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 4,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                40.18832700000985,
+                39.456885000049624,
+                40.04722900003799,
+                52.60726500000601,
+                41.35900699998274,
+                40.3802309999719,
+                38.48852999999508,
+                38.90644499995233
+              ],
+              "mean_step_ms": 41.42923987500069,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                67.98924299994269,
+                65.68571299999348,
+                65.45975899996392,
+                63.94664499998726,
+                65.64269099999365,
+                64.5832299999256,
+                65.70304100000612,
+                68.14539500010142
+              ],
+              "mean_step_ms": 65.89446462498927,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "requests": 4,
+        "prompt_tokens": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "steps": 8,
+        "trials": 5,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "variants": {
+          "baseline": {},
+          "hoisted": {
+            "hoist_validation": true
+          }
+        },
+        "baseline": "baseline",
+        "warmup_trials_discarded": 1,
+        "mean_step_ms": {
+          "baseline": {
+            "min": 152.47329099997842,
+            "median": 170.02762062499244,
+            "max": 199.01810999998304,
+            "n": 5
+          },
+          "hoisted": {
+            "min": 75.38457712496438,
+            "median": 76.93984074998639,
+            "max": 88.55558537497643,
+            "n": 5
+          }
+        },
+        "pooled_step_ms": {
+          "baseline": {
+            "min": 147.66639399999804,
+            "median": 160.57629199997336,
+            "max": 242.6608189999797,
+            "n": 40
+          },
+          "hoisted": {
+            "min": 73.32051099990622,
+            "median": 76.45294700000704,
+            "max": 98.34854099995027,
+            "n": 40
+          }
+        },
+        "baseline_over_variant_step_time": {
+          "hoisted": {
+            "min": 1.7613107783042619,
+            "median": 2.2098774700807073,
+            "max": 2.6078759808084997,
+            "n": 5
+          }
+        },
+        "tokens_equal_to_baseline": {
+          "hoisted": true
+        },
+        "trial_records": [
+          {
+            "trial": 0,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                75.13219399993432,
+                74.4695009999532,
+                86.34978800000681,
+                85.93831900009263,
+                98.34854099995027,
+                96.71558900004129,
+                94.2028349999191,
+                97.28791599991382
+              ],
+              "mean_step_ms": 88.55558537497643,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                150.94051200003378,
+                164.901906999944,
+                168.41713400003755,
+                158.35103399990658,
+                151.303041999995,
+                152.09522099996775,
+                151.21260700004768,
+                150.56979899998169
+              ],
+              "mean_step_ms": 155.97390699998925,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "baseline",
+              "hoisted"
+            ],
+            "baseline": {
+              "step_ms": [
+                185.83297099996798,
+                185.00855199999933,
+                187.00080899998284,
+                191.58391999997093,
+                222.89496600001257,
+                225.1963749999959,
+                235.47673699999905,
+                159.15054999993572
+              ],
+              "mean_step_ms": 199.01810999998304,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "hoisted": {
+              "step_ms": [
+                75.20465800007514,
+                75.69432299999335,
+                76.49143600008301,
+                75.60295500002212,
+                77.4243609999985,
+                75.60327299995606,
+                77.30119400002877,
+                77.19183200003954
+              ],
+              "mean_step_ms": 76.31425400002456,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 2,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                74.61479000005511,
+                75.925409999968,
+                74.92593199992825,
+                76.16590099996756,
+                73.55935099997168,
+                73.99036200001774,
+                73.32051099990622,
+                80.57435999990048
+              ],
+              "mean_step_ms": 75.38457712496438,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                149.53379599990058,
+                161.35276299996804,
+                149.1757559999769,
+                149.38747299993338,
+                148.65328799999133,
+                147.66639399999804,
+                154.21703700008038,
+                159.7998209999787
+              ],
+              "mean_step_ms": 152.47329099997842,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 3,
+            "order": [
+              "baseline",
+              "hoisted"
+            ],
+            "baseline": {
+              "step_ms": [
+                150.59930199993232,
+                152.142734999984,
+                153.61860699999852,
+                242.6608189999797,
+                207.05944299993462,
+                152.3032960000137,
+                150.40291900004377,
+                151.4338440000529
+              ],
+              "mean_step_ms": 170.02762062499244,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "hoisted": {
+              "step_ms": [
+                76.76241199999367,
+                76.805381999975,
+                77.04092200003743,
+                76.41445799993107,
+                74.69160400000874,
+                74.76715400002831,
+                76.52100699999664,
+                82.51578699992024
+              ],
+              "mean_step_ms": 76.93984074998639,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 4,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                78.12819399998716,
+                77.66264700001102,
+                75.52439999994931,
+                75.2591460000076,
+                75.70818800002144,
+                89.55964500000846,
+                76.94810099997085,
+                75.44490299994777
+              ],
+              "mean_step_ms": 78.02940299998795,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                202.95492299999296,
+                187.36881099994207,
+                188.24428699997497,
+                183.5588540000117,
+                185.6699730000173,
+                217.8503190000356,
+                202.12377100006051,
+                222.19135699992876
+              ],
+              "mean_step_ms": 198.7452868749955,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "requests": 1,
+        "prompt_tokens": [
+          512
+        ],
+        "steps": 8,
+        "trials": 5,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "variants": {
+          "baseline": {},
+          "hoisted": {
+            "hoist_validation": true
+          }
+        },
+        "baseline": "baseline",
+        "warmup_trials_discarded": 1,
+        "mean_step_ms": {
+          "baseline": {
+            "min": 63.54637600001922,
+            "median": 64.483862000003,
+            "max": 67.48457800001972,
+            "n": 5
+          },
+          "hoisted": {
+            "min": 37.95464325003195,
+            "median": 40.056290374977266,
+            "max": 41.53756012499343,
+            "n": 5
+          }
+        },
+        "pooled_step_ms": {
+          "baseline": {
+            "min": 62.23411999997097,
+            "median": 64.26908000003095,
+            "max": 73.87441900004887,
+            "n": 40
+          },
+          "hoisted": {
+            "min": 37.67538500005685,
+            "median": 39.30995699994355,
+            "max": 52.95630900002379,
+            "n": 40
+          }
+        },
+        "baseline_over_variant_step_time": {
+          "hoisted": {
+            "min": 1.5524229590269705,
+            "median": 1.6093429602297662,
+            "max": 1.778032204266942,
+            "n": 5
+          }
+        },
+        "tokens_equal_to_baseline": {
+          "hoisted": true
+        },
+        "trial_records": [
+          {
+            "trial": 0,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                38.28076900003907,
+                37.67538500005685,
+                38.09094999996887,
+                37.93371799997658,
+                37.83212899998034,
+                38.13602400009586,
+                37.690810000071906,
+                37.99736100006612
+              ],
+              "mean_step_ms": 37.95464325003195,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                65.83338600000843,
+                69.58206900003461,
+                67.17119799998272,
+                65.34528399993178,
+                64.83343600007174,
+                65.76053500009493,
+                67.4762969999847,
+                73.87441900004887
+              ],
+              "mean_step_ms": 67.48457800001972,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "baseline",
+              "hoisted"
+            ],
+            "baseline": {
+              "step_ms": [
+                63.56837500004531,
+                68.46187900009681,
+                65.42954500002907,
+                66.06901600002857,
+                63.14335399997617,
+                64.2355029999635,
+                62.23411999997097,
+                62.729103999913605
+              ],
+              "mean_step_ms": 64.483862000003,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "hoisted": {
+              "step_ms": [
+                38.03461600000446,
+                39.75444399998196,
+                52.95630900002379,
+                39.371146000007684,
+                39.59936599994762,
+                39.31769799999074,
+                39.2360920000101,
+                44.0308099999811
+              ],
+              "mean_step_ms": 41.53756012499343,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 2,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                39.26789900003769,
+                39.134316999934526,
+                39.09534799993253,
+                40.41497999992316,
+                42.526937999923575,
+                39.0771309999991,
+                41.53024600009303,
+                39.40346399997452
+              ],
+              "mean_step_ms": 40.056290374977266,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                63.13315399995645,
+                64.56371100000524,
+                63.41814899997189,
+                62.5598120000177,
+                63.32012800010034,
+                63.73212200003309,
+                62.94871700004023,
+                64.69521500002884
+              ],
+              "mean_step_ms": 63.54637600001922,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 3,
+            "order": [
+              "baseline",
+              "hoisted"
+            ],
+            "baseline": {
+              "step_ms": [
+                64.20142800004669,
+                63.58876700005567,
+                66.34295100002419,
+                63.403545999904054,
+                64.12934599995879,
+                65.66051799995876,
+                64.3026570000984,
+                67.36751500000082
+              ],
+              "mean_step_ms": 64.87459100000592,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "hoisted": {
+              "step_ms": [
+                39.901144000054956,
+                39.3963660000054,
+                45.92727599992941,
+                41.380377999985285,
+                39.54040599990094,
+                38.65108800005146,
+                38.85186200000135,
+                38.84130400001595
+              ],
+              "mean_step_ms": 40.31122799999309,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 4,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                39.61252199997034,
+                39.72444999999425,
+                39.47148000008838,
+                39.365851000070506,
+                39.30221599989636,
+                38.42393800005084,
+                40.50313300001562,
+                38.76888400009193
+              ],
+              "mean_step_ms": 39.39655925002228,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                63.30493799998749,
+                63.94359400007943,
+                64.06767900000432,
+                64.3466310000349,
+                64.67535599995244,
+                64.13581000003887,
+                63.218854999945506,
+                64.67284300003939
+              ],
+              "mean_step_ms": 64.0457132500103,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "requests": 4,
+        "prompt_tokens": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "steps": 8,
+        "trials": 5,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "variants": {
+          "baseline": {},
+          "hoisted": {
+            "hoist_validation": true
+          }
+        },
+        "baseline": "baseline",
+        "warmup_trials_discarded": 1,
+        "mean_step_ms": {
+          "baseline": {
+            "min": 154.8184684999825,
+            "median": 156.74161937498354,
+            "max": 202.46986687499202,
+            "n": 5
+          },
+          "hoisted": {
+            "min": 74.86817024997094,
+            "median": 78.82102674996361,
+            "max": 80.28880875001221,
+            "n": 5
+          }
+        },
+        "pooled_step_ms": {
+          "baseline": {
+            "min": 148.8432369999373,
+            "median": 160.45996799999784,
+            "max": 252.82818899995618,
+            "n": 40
+          },
+          "hoisted": {
+            "min": 73.89477799995348,
+            "median": 76.49142900004335,
+            "max": 90.99535799998648,
+            "n": 40
+          }
+        },
+        "baseline_over_variant_step_time": {
+          "hoisted": {
+            "min": 1.9282695921174562,
+            "median": 2.089521771771694,
+            "max": 2.568729122462053,
+            "n": 5
+          }
+        },
+        "tokens_equal_to_baseline": {
+          "hoisted": true
+        },
+        "trial_records": [
+          {
+            "trial": 0,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                75.61466299989661,
+                74.60763799997494,
+                75.71755599997232,
+                74.75196299992604,
+                74.27977400004693,
+                75.91270099999292,
+                74.16628900000433,
+                73.89477799995348
+              ],
+              "mean_step_ms": 74.86817024997094,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                161.66037899995445,
+                151.6578840000875,
+                151.45985800006656,
+                156.7647690000058,
+                154.8489530000552,
+                153.49115499998334,
+                163.77649100002145,
+                157.84988500001873
+              ],
+              "mean_step_ms": 156.43867175002413,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "baseline",
+              "hoisted"
+            ],
+            "baseline": {
+              "step_ms": [
+                186.2697980000121,
+                209.31143400002838,
+                187.82092799995098,
+                195.9783280000238,
+                216.87293299999055,
+                214.36081199999535,
+                252.82818899995618,
+                156.31651299997884
+              ],
+              "mean_step_ms": 202.46986687499202,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "hoisted": {
+              "step_ms": [
+                76.31066799990549,
+                80.91477200002828,
+                76.73061200000575,
+                75.90064699991217,
+                78.08797899997444,
+                75.84822299997995,
+                86.03504699999576,
+                80.74026599990702
+              ],
+              "mean_step_ms": 78.82102674996361,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 2,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                76.37818899991089,
+                75.590428000055,
+                78.16179799999645,
+                75.64665199993215,
+                74.0462280000429,
+                75.29074600006425,
+                74.38095899999553,
+                75.52590000000237
+              ],
+              "mean_step_ms": 75.62761249999994,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                148.8432369999373,
+                149.22149500000614,
+                152.58038199999646,
+                164.35688700005358,
+                152.0919590000176,
+                176.04822099997364,
+                155.69192199995996,
+                155.09885199992368
+              ],
+              "mean_step_ms": 156.74161937498354,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 3,
+            "order": [
+              "baseline",
+              "hoisted"
+            ],
+            "baseline": {
+              "step_ms": [
+                222.0164760000216,
+                205.965079000066,
+                192.47691600003236,
+                191.88839999992524,
+                192.64831199996024,
+                197.00323100005335,
+                201.9644709999966,
+                190.91764799998145
+              ],
+              "mean_step_ms": 199.3600666250046,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "hoisted": {
+              "step_ms": [
+                76.27623500002301,
+                77.34940499994991,
+                83.24010100000123,
+                86.60842599999796,
+                77.7536709999822,
+                77.27135499999349,
+                77.50393499998154,
+                77.39229000003434
+              ],
+              "mean_step_ms": 79.17442724999546,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          },
+          {
+            "trial": 4,
+            "order": [
+              "hoisted",
+              "baseline"
+            ],
+            "hoisted": {
+              "step_ms": [
+                83.90880299998571,
+                76.44129600009819,
+                76.60320800005138,
+                83.07933399999001,
+                90.99535799998648,
+                76.54156199998852,
+                77.29227400000127,
+                77.4486349999961
+              ],
+              "mean_step_ms": 80.28880875001221,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            },
+            "baseline": {
+              "step_ms": [
+                152.6222139999618,
+                150.44178899995586,
+                151.6325100000131,
+                159.25865099995917,
+                149.80822899997293,
+                164.50065899994115,
+                159.25955700004124,
+                151.02413900001466
+              ],
+              "mean_step_ms": 154.8184684999825,
+              "generated_token_ids": [
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204,
+                  975,
+                  278,
+                  17366,
+                  11203
+                ],
+                [
+                  975,
+                  278,
+                  17366,
+                  11203,
+                  29889,
+                  450,
+                  4996,
+                  17354,
+                  1701,
+                  29916,
+                  432,
+                  17204
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "sync_and_launch_profiles_4_requests_context_128": {
+      "baseline": {
+        "requests": 4,
+        "prompt_tokens": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "steps": 8,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "wall_ms_per_step_unprofiled": 154.05321087500568,
+        "wall_ms_per_step_profiled": 344.82850287500355,
+        "engine_options": {},
+        "profile": {
+          "gpu_busy_ms_per_step": 318.36931187499835,
+          "label_cpu_ms_per_step": {
+            "validate_request": 58.89927274999996,
+            "slot_mapping": 70.85806037499974,
+            "attend": 281.0217895000002
+          },
+          "label_calls_per_step": {
+            "validate_request": 23.0,
+            "slot_mapping": 22.0,
+            "attend": 22.0
+          },
+          "sync_calls_per_step": {
+            "cudaStreamSynchronize": 892.0,
+            "cudaDeviceSynchronize": 0.25,
+            "cudaMemcpyAsync": 1344.0,
+            "cudaMemcpy": 0.0,
+            "aten::item": 478.0,
+            "aten::_local_scalar_dense": 478.0,
+            "aten::nonzero": 180.0,
+            "aten::unique": 0.0,
+            "aten::_unique2": 46.0,
+            "aten::equal": 93.0
+          },
+          "device_to_host_copies_per_step": 708.0,
+          "kernel_launches_per_step": 5503.0,
+          "top_cpu_ops": [
+            {
+              "name": "cudaLaunchKernel",
+              "calls_per_step": 5503.0,
+              "self_cpu_ms_per_step": 52.55210349999765
+            },
+            {
+              "name": "aten::index",
+              "calls_per_step": 888.0,
+              "self_cpu_ms_per_step": 19.361346625001836
+            },
+            {
+              "name": "cudaMemcpyAsync",
+              "calls_per_step": 1344.0,
+              "self_cpu_ms_per_step": 15.137963249996913
+            },
+            {
+              "name": "aten::bmm",
+              "calls_per_step": 176.0,
+              "self_cpu_ms_per_step": 13.445423500000894
+            },
+            {
+              "name": "aten::copy_",
+              "calls_per_step": 1397.0,
+              "self_cpu_ms_per_step": 13.287010874996879
+            },
+            {
+              "name": "aten::nonzero",
+              "calls_per_step": 180.0,
+              "self_cpu_ms_per_step": 10.333306875002199
+            },
+            {
+              "name": "cudaStreamSynchronize",
+              "calls_per_step": 892.0,
+              "self_cpu_ms_per_step": 7.428455124999835
+            },
+            {
+              "name": "aten::empty_strided",
+              "calls_per_step": 817.0,
+              "self_cpu_ms_per_step": 6.8921512500002
+            },
+            {
+              "name": "aten::mul",
+              "calls_per_step": 424.0,
+              "self_cpu_ms_per_step": 6.349084625000729
+            },
+            {
+              "name": "aten::any",
+              "calls_per_step": 328.0,
+              "self_cpu_ms_per_step": 6.119852375000417
+            },
+            {
+              "name": "aten::empty",
+              "calls_per_step": 911.0,
+              "self_cpu_ms_per_step": 5.845237124999458
+            },
+            {
+              "name": "aten::mm",
+              "calls_per_step": 155.0,
+              "self_cpu_ms_per_step": 5.662442625000517
+            }
+          ],
+          "gpu_busy_fraction_of_profiled_step": 0.9232685500780764
+        }
+      },
+      "hoisted": {
+        "requests": 4,
+        "prompt_tokens": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "steps": 8,
+        "warmup_steps": 3,
+        "block_size": 16,
+        "max_batch_tokens": 128,
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "wall_ms_per_step_unprofiled": 97.22215550000612,
+        "wall_ms_per_step_profiled": 141.6845272500069,
+        "engine_options": {
+          "hoist_validation": true
+        },
+        "profile": {
+          "gpu_busy_ms_per_step": 111.71199474999969,
+          "label_cpu_ms_per_step": {
+            "validate_request": 2.264059625000009,
+            "slot_mapping": 0.0,
+            "attend": 84.8749017499998
+          },
+          "label_calls_per_step": {
+            "validate_request": 1.0,
+            "slot_mapping": 0.0,
+            "attend": 22.0
+          },
+          "sync_calls_per_step": {
+            "cudaStreamSynchronize": 64.0,
+            "cudaDeviceSynchronize": 0.25,
+            "cudaMemcpyAsync": 164.0,
+            "cudaMemcpy": 0.0,
+            "aten::item": 38.0,
+            "aten::_local_scalar_dense": 38.0,
+            "aten::nonzero": 4.0,
+            "aten::unique": 0.0,
+            "aten::_unique2": 2.0,
+            "aten::equal": 5.0
+          },
+          "device_to_host_copies_per_step": 48.0,
+          "kernel_launches_per_step": 2611.0,
+          "top_cpu_ops": [
+            {
+              "name": "cudaLaunchKernel",
+              "calls_per_step": 2611.0,
+              "self_cpu_ms_per_step": 21.676627999999695
+            },
+            {
+              "name": "aten::bmm",
+              "calls_per_step": 176.0,
+              "self_cpu_ms_per_step": 11.912321624999938
+            },
+            {
+              "name": "aten::copy_",
+              "calls_per_step": 833.0,
+              "self_cpu_ms_per_step": 6.795444875000889
+            },
+            {
+              "name": "aten::index",
+              "calls_per_step": 284.0,
+              "self_cpu_ms_per_step": 4.973551875000345
+            },
+            {
+              "name": "aten::mm",
+              "calls_per_step": 155.0,
+              "self_cpu_ms_per_step": 4.833084375000177
+            },
+            {
+              "name": "aten::empty_strided",
+              "calls_per_step": 584.0,
+              "self_cpu_ms_per_step": 4.491494624999999
+            },
+            {
+              "name": "aten::mul",
+              "calls_per_step": 256.0,
+              "self_cpu_ms_per_step": 3.1838569999997306
+            },
+            {
+              "name": "aten::matmul",
+              "calls_per_step": 331.0,
+              "self_cpu_ms_per_step": 2.7979837500003426
+            },
+            {
+              "name": "aten::_to_copy",
+              "calls_per_step": 553.0,
+              "self_cpu_ms_per_step": 2.562399249999582
+            },
+            {
+              "name": "aten::empty",
+              "calls_per_step": 351.0,
+              "self_cpu_ms_per_step": 2.3795136249997624
+            },
+            {
+              "name": "aten::div",
+              "calls_per_step": 118.0,
+              "self_cpu_ms_per_step": 2.2006227499999147
+            },
+            {
+              "name": "cudaMemcpyAsync",
+              "calls_per_step": 164.0,
+              "self_cpu_ms_per_step": 2.193232374999576
+            }
+          ],
+          "gpu_busy_fraction_of_profiled_step": 0.7884558527190502
+        }
+      }
+    },
+    "verdict": null
+  }
+}

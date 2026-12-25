@@ -4,6 +4,50 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F2c status
+
+[F2c_hoisted_validation.json](F2c_hoisted_validation.json) was archived from the complete
+user-supplied Colab output on December 25, 2026. Its original timestamp
+`2026-12-25T05:56:24Z`, source `225e950`, T4 environment and test log are preserved: all 334
+tests passed in 22.84 seconds, with no skips (19 new hoisting tests plus the F2b, F1 and D2-D5
+suites). The D2-D5 suites ran unchanged, so the default path (`hoist_validation=False`) is
+unaffected.
+
+`hoist_validation=True` validates once per forward in `prepare_forward` and builds each
+request's slots, gather indices and visibility mask once, instead of on every layer. Outputs are
+meant to be bit-identical to the default path; the tests check logits and cached K/V with exact
+equality, and the real-model cases below produced identical tokens in every trial.
+
+TinyLlama FP16, pure decode steps, identical prompts, prefix caching off, plain wall time with no
+profiler. Five trials per case with alternating order after a discarded warmup trial; eight
+steps per trial. Ratio is baseline over hoisted step time, so above 1 means hoisting is faster.
+
+| Requests | Context | Baseline ms/step (median) | Hoisted ms/step (median) | Per-trial ratios |
+|---|---|---|---|---|
+| 1 | 128 | 68.8 | 41.4 | 1.74, 1.81, 1.74, 1.71, 1.59 |
+| 4 | 128 | 170.0 | 76.9 | 1.76, 2.61, 2.02, 2.21, 2.55 |
+| 1 | 512 | 64.5 | 40.1 | 1.78, 1.55, 1.59, 1.61, 1.63 |
+| 4 | 512 | 156.7 | 78.8 | 2.09, 2.57, 2.07, 2.52, 1.93 |
+
+Profiled counts per decode step, four requests at context 128:
+
+| Variant | Stream syncs | Host copies | `item` calls | Kernel launches | `validate_request` calls |
+|---|---|---|---|---|---|
+| Baseline | 892 | 708 | 478 | 5,503 | 23 |
+| Hoisted | 64 | 48 | 38 | 2,611 | 1 |
+
+What this shows: the per-layer checks were a large share of the decode step. Removing them
+alone made steps about 1.6 to 1.8 times faster for one request and about 1.9 to 2.6 times
+faster for four. The change removed waits, repeated index-building kernels, small host-to-device
+copies and the per-call mask check together, and kernel launches fell by more than half, so the
+gain should not be credited to the waits alone. Step time after hoisting is about 40 ms for one
+request and about 77 ms for four, with little difference between 128 and 512 tokens of context,
+which points at per-request overhead and launch count rather than attention reads.
+
+Limits: one model, one T4 with slow stretches (ratios ranged widely for four requests), pure
+decode only, eight steps per trial. Prefill, prefix caching with hoisting at the real model,
+HTTP serving and a long-context sweep were not timed. Hoisting remains opt-in.
+
 ## F2b status
 
 [F2b_decode_step_profile.json](F2b_decode_step_profile.json) was archived from the complete
