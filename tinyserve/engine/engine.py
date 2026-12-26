@@ -45,7 +45,8 @@ class InferenceEngine:
     Forward failures before cache commit retain the D4 plan for retry.
     """
     def __init__(self, model, kv_budget_bytes, block_size=16, max_batch_tokens=128,
-                 prefix_caching=False, hoist_validation=False, attention_backend="gather"):
+                 prefix_caching=False, hoist_validation=False, attention_backend="gather",
+                 *, prefill_backend="reference"):
         if model.training:
             raise ValueError("engine requires a model in eval mode")
         max_batch_tokens = _positive_integer("max_batch_tokens", max_batch_tokens)
@@ -59,6 +60,8 @@ class InferenceEngine:
             cache_options["hoist_validation"] = True
         if attention_backend != "gather":
             cache_options["attention_backend"] = attention_backend
+        if prefill_backend != "reference":
+            cache_options["prefill_backend"] = prefill_backend
         self.cache = model.new_managed_paged_cache(self.memory_budget.num_blocks, block_size, **cache_options)
         self.scheduler = Scheduler(
             self.cache, max_batch_tokens,
@@ -77,7 +80,8 @@ class InferenceEngine:
 
     @classmethod
     def from_available_memory(cls, model, reserve_bytes, block_size=16, max_batch_tokens=128,
-                              prefix_caching=False, hoist_validation=False, attention_backend="gather"):
+                              prefix_caching=False, hoist_validation=False, attention_backend="gather",
+                              *, prefill_backend="reference"):
         """CUDA only: sample driver free bytes AFTER loading weights, minus explicit headroom.
 
         Headroom covers activations, logits, gather temporaries and other users.
@@ -91,7 +95,7 @@ class InferenceEngine:
         if reserve_bytes >= free_bytes:
             raise ValueError("workspace reserve leaves no free memory for KV blocks")
         return cls(model, free_bytes - reserve_bytes, block_size, max_batch_tokens, prefix_caching,
-                   hoist_validation, attention_backend)
+                   hoist_validation, attention_backend, prefill_backend=prefill_backend)
 
     def _check_model(self):
         if self._closed:

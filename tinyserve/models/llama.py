@@ -151,9 +151,10 @@ class LlamaForCausalLM(nn.Module):
         return PagedKVCache(self, num_blocks, block_size, block_tables)
 
     def new_managed_paged_cache(self, num_blocks, block_size, prefix_caching=False, hoist_validation=False,
-                                attention_backend="gather"):
+                                attention_backend="gather", *, prefill_backend="reference"):
         return ManagedPagedKVCache(self, num_blocks, block_size, prefix_caching=prefix_caching,
-                                   hoist_validation=hoist_validation, attention_backend=attention_backend)
+                                   hoist_validation=hoist_validation, attention_backend=attention_backend,
+                                   prefill_backend=prefill_backend)
 
     def forward(self, input_ids, positions, attention_metadata):
         cache = attention_metadata.cache

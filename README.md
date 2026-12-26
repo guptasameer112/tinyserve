@@ -191,6 +191,16 @@ matching FP32 and measured FP16 continuations, no preemption and full block rele
 HF was faster in all four FP16 cases; TinyServe median output throughput was
 14.36-24.68 tokens/s versus HF's 38.23-130.26 tokens/s across those cases.
 See the [E2 guide](docs/guide/22-engine-vs-hf.md) for per-case ranges and limitations.
+
+The experimental `prefill_backend="sdpa"` option on `InferenceEngine` uses PyTorch
+scaled dot-product attention for gathered multi-token chunks. It requires
+`hoist_validation=True` and a CUDA FP16 model. PyTorch selects the SDPA kernel;
+this option does not force the efficient backend for every shape. Single-token
+requests still follow `attention_backend`, and the default prefill path stays
+unchanged. See the [E2e experiment](results/E2e_prefill_sdpa.json) for the
+notebook-only ablation and [E2f](notebooks/E2f_prefill_backend.ipynb) for
+the integration checks and benchmark.
+
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
 rebuild adds the F1, F2 and F4 chapters for a total of 25 chapters and 74 pages.

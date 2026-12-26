@@ -4,7 +4,7 @@ from types import MappingProxyType
 
 import torch
 
-from tinyserve.models.gqa import grouped_query_attention
+from tinyserve.models.gqa import gathered_sdpa, grouped_query_attention
 from tinyserve.engine.block_manager import BlockAllocator, _positive_integer
 from tinyserve.engine.prefix_allocator import PrefixBlockAllocator
 from tinyserve.engine.prefix_index import PrefixIndex
@@ -13,6 +13,7 @@ from tinyserve.kernels.paged_decode import paged_decode_attention
 from tinyserve.weights import head_dim
 
 ATTENTION_BACKENDS = ("gather", "triton")
+PREFILL_BACKENDS = ("reference", "sdpa")
 
 
 class _ForwardPlan:
@@ -73,6 +74,7 @@ class PagedKVCache:
         self.value = weight.new_empty(shape)
         self.hoist_validation = False
         self.attention_backend = "gather"
+        self.prefill_backend = "reference"
         self._plan = None
 
     @property
@@ -245,10 +247,14 @@ class PagedKVCache:
                 key_positions = torch.arange(end, device=positions.device, dtype=positions.dtype)
                 prefix_slots = self._request_slots(request_id, key_positions).long()
                 visible = key_positions[None, :] <= positions[indices, None]
-            request_output, _ = grouped_query_attention(
-                query[indices], layer_key[prefix_slots], layer_value[prefix_slots], visible,
-                check_visible=not hoisted,  # a request's own position is always visible by construction
-            )
+            request_query, request_key, request_value = query[indices], layer_key[prefix_slots], layer_value[prefix_slots]
+            if self.prefill_backend == "sdpa" and hoisted and indices.numel() > 1:
+                request_output = gathered_sdpa(request_query, request_key, request_value, visible)
+            else:
+                request_output, _ = grouped_query_attention(
+                    request_query, request_key, request_value, visible,
+                    check_visible=not hoisted,  # a request's own position is always visible by construction
+                )
             output[indices] = request_output
         return output
 
@@ -276,9 +282,13 @@ class ManagedPagedKVCache(PagedKVCache):
     through the Triton decode kernel, which reads blocks in place; other requests keep the
     gather path. Needs hoist_validation=True, CUDA, Triton, a power-of-two head_dim and a
     power-of-two block_size up to 32. Results match the gather path closely, not bit for bit.
+
+    E2f (opt-in prefill_backend="sdpa"): gathered multi-token chunks in a hoisted
+    forward use PyTorch SDPA. Requires a CUDA FP16 model. PyTorch selects its own
+    SDPA kernel; one-token routing and cache storage do not change.
     """
     def __init__(self, model, num_blocks, block_size, prefix_caching=False, hoist_validation=False,
-                 attention_backend="gather"):
+                 attention_backend="gather", *, prefill_backend="reference"):
         block_size = _positive_integer("block_size", block_size)
         if not isinstance(hoist_validation, bool):
             raise ValueError("hoist_validation must be a bool")
@@ -286,6 +296,14 @@ class ManagedPagedKVCache(PagedKVCache):
             raise ValueError("attention_backend must be one of %s" % (ATTENTION_BACKENDS,))
         if attention_backend == "triton" and not hoist_validation:
             raise ValueError("the triton backend reuses the per-forward plan; set hoist_validation=True")
+        if prefill_backend not in PREFILL_BACKENDS:
+            raise ValueError("prefill_backend must be one of %s" % (PREFILL_BACKENDS,))
+        if prefill_backend == "sdpa":
+            if not hoist_validation:
+                raise ValueError("the sdpa prefill backend needs hoist_validation=True")
+            weight = model.get_input_embeddings().weight
+            if not weight.is_cuda or weight.dtype != torch.float16:
+                raise ValueError("the sdpa prefill backend needs a CUDA float16 model")
         if prefix_caching:
             weight, config = model.get_input_embeddings().weight, model.config
             salt = repr((str(weight.dtype), config.num_hidden_layers,
@@ -300,6 +318,7 @@ class ManagedPagedKVCache(PagedKVCache):
             self._require_kernel_support()
         self.hoist_validation = hoist_validation
         self.attention_backend = attention_backend
+        self.prefill_backend = prefill_backend
 
     def _require_kernel_support(self):
         if paged_decode.triton is None:

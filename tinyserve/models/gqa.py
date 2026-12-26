@@ -1,5 +1,6 @@
 """B5: grouped-query attention using B4's readable attention core."""
 import torch
+from torch.nn.functional import scaled_dot_product_attention
 
 from tinyserve.models.attention import reference_attention
 
@@ -37,3 +38,13 @@ def grouped_query_attention(query, key, value, allowed_mask, check_visible=True)
         query, expand_kv_heads(key, query.shape[1]), expand_kv_heads(value, query.shape[1]), allowed_mask,
         check_visible=check_visible,
     )
+
+
+def gathered_sdpa(query, key, value, allowed_mask):
+    """Return attention output for validated, gathered K/V and a cache-built visibility mask."""
+    q = query.transpose(0, 1).unsqueeze(0)
+    k = expand_kv_heads(key, query.shape[1]).transpose(0, 1).unsqueeze(0)
+    v = expand_kv_heads(value, query.shape[1]).transpose(0, 1).unsqueeze(0)
+    return scaled_dot_product_attention(
+        q, k, v, attn_mask=allowed_mask, dropout_p=0.0,
+    ).squeeze(0).transpose(0, 1).contiguous()
