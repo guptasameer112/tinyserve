@@ -4,6 +4,39 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## E2d status
+
+[E2d_prefill_profile.json](E2d_prefill_profile.json) preserves the Colab T4 run at
+`2026-12-26T06:52:39Z`, source `e2702a8`, with Triton 3.8.0. All 59 tests passed in
+20.20 seconds with no skips. The FP32 first-token check passed, and generated token IDs
+matched HF in all recorded FP16 trials. No engine behavior changed.
+
+One 512-token prompt fit in one forward. Warmup was excluded and five FP16 trials used
+alternating backend order. Times below are medians in ms.
+
+| Measurement | TinyServe | HF Transformers |
+|---|---:|---:|
+| Plain TTFT, 16-token output budget | 98.24 | 49.19 |
+| Plain TTFT before the probe, 1-token budget | 104.14 | 59.78 |
+| TTFT with the forward timer, 1-token budget | 104.06 | 60.41 |
+| Synchronized model forward | 102.84 | 58.16 |
+| Time outside the forward, subtracted within each trial | 1.21 | 2.20 |
+| Plain TTFT after the probe, 1-token budget | 103.20 | 60.30 |
+
+Both predictions held: the original gap reproduced, and the one-token comparison located it
+inside the model forward. The timer shifted median TTFT by at most 1.05% versus the surrounding
+plain one-token runs. Across paired trials, the median TTFT gap was 43.70 ms and the median
+forward gap was 44.57 ms. Time outside the forward was slightly lower for TinyServe, so request
+work outside the forward does not explain its higher TTFT in this case.
+
+TinyServe projected 512 rows into vocabulary scores; HF projected one. The median CUDA stream
+spans around the projections were 2.07 and 0.53 ms. Those spans exclude TinyServe's subsequent
+FP32 conversion. The projection is extra work, but its observed span alone cannot explain
+the forward gap. A separate trace recorded 1,612 versus 971 `cudaLaunchKernel` calls and 26
+versus 8 `cudaStreamSynchronize` calls. HF called scaled dot-product attention (SDPA) with its
+efficient CUDA backend; TinyServe's multi-token prefill still used the paged gather path.
+These are leads for a controlled comparison, not a timing breakdown or proof of the cause.
+
 ## F4 status
 
 [F4_ablation.json](F4_ablation.json) preserves the user-supplied Colab CPU run on December 26,
