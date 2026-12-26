@@ -4,6 +4,24 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F4 status
+
+[F4_ablation.json](F4_ablation.json) preserves the user-supplied Colab CPU run on December 26,
+2026 at `2026-12-26T06:21:26Z`, source `a08065f`: 10 tests passed in 0.09 seconds, with no
+skips. F4 builds four tables from archived A3, F2d, E2b, E2c, and F1d results. It records the
+timestamp and git SHA for each input. It does not run TinyLlama or take new GPU measurements.
+
+- At 128 tokens of context, the Triton decode step reached 29%, 26%, and 23% weight-only MBU
+  at one, four, and eight requests. At one request the step was 22.2 ms above the 9.13 ms
+  weight-only reference, against 58.0 ms for the baseline. The gap is not a timing breakdown.
+- The corresponding kernel steps were 1.02x, 1.10x, and 1.22x the HF A3 steps. A3 ran in a
+  separate session; these ratios are not a controlled comparison.
+- The notebook reproduced the expected numbers from the archives, including a rough prefill
+  fit of 31.3 ms plus 0.123 ms per row. This fit uses TTFT from single-forward cases and is
+  descriptive, not a cost model for other prompt shapes.
+
+See [chapter 25](../docs/guide/25-ablation-mbu.md) for how to read the tables.
+
 ## E2c status
 
 [E2c_prefill_budget.json](E2c_prefill_budget.json) was archived from the complete user-supplied
