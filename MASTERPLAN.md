@@ -93,7 +93,7 @@ Parts A to E and H make a project that can be explained end to end. Part F is wh
 - [ ] F3
 - [x] F4 (10 tests passed, no skips, on Colab CPU on 2026-12-26 at source a08065f; four ablation and cost tables built from A3, F2d, E2b, E2c and F1d archives, with no new GPU measurements; 9.13 ms weight-only reference and Triton decode MBU of 29%, 26% and 23% at one, four and eight requests with 128-token starting contexts; A3 HF comparison is cross-session; chapter 25 written)
 - [ ] G1 G2 G3 G4
-- [x] H (README, short blog and original 22-chapter/65-page PDF verified locally on 2026-11-11; refreshed with F1, F2 and F4 on 2026-12-26 to 25 chapters/74 pages; contents, bookmarks, internal/source-file links, hashes and sampled layout checked; static checks passed; CI and distribution builds excluded)
+- [x] H (README, short blog and original 22-chapter/65-page PDF verified locally on 2026-11-11; refreshed on 2026-12-26 with F1, F2, F4 and E2d-E2f to 26 chapters/76 pages; contents, bookmarks, internal/source-file links, hashes and new-page layout checked; static checks passed; CI and distribution builds excluded)
 
 Recorded B3-C2 JSON results are archived in `results/` from the original
 saved notebook outputs, with their original timestamps and environment metadata.

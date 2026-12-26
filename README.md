@@ -15,7 +15,7 @@ It is not a production server or a claim of vLLM feature/performance parity.
 - [Read the short project story](docs/blog.md).
 - [Read the 25-chapter guide in order](docs/guide/README.md).
 - [Inspect complete runtime evidence](results/README.md), including exact source/environment.
-- [Read the compiled 25-chapter PDF](docs/tinyserve-study-guide.pdf).
+- [Read the compiled 26-chapter PDF](docs/tinyserve-study-guide.pdf).
 - [Inspect its build manifest](docs/tinyserve-study-guide.manifest.json).
 - [Pause for the full core review](docs/CORE_REVIEW.md) before Parts F/G.
 
@@ -203,8 +203,9 @@ the integration checks and benchmark.
 
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
-rebuild adds the F1, F2 and F4 chapters for a total of 25 chapters and 74 pages.
-It passed local structure, link-target, hash, sampled-layout and static checks.
+refresh adds [prefill profiling and SDPA](docs/guide/26-prefill-sdpa.md) alongside
+F1, F2 and F4. The PDF has 26 chapters and 76 pages. The build checks cover
+document structure, source links, hashes and the layout of the new pages.
 No runtime tests were run for the rebuild.
 **Pause for the
 [full core-project review](docs/CORE_REVIEW.md)** before stretch work.
