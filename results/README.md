@@ -4,6 +4,29 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## E2f status
+
+[E2f_prefill_backend.json](E2f_prefill_backend.json) preserves the Colab T4 run at
+`2026-12-26T08:41:58Z`, source `6bd9c2a`. All 106 tests passed in 21.10 seconds
+with no skips. The tests covered continued prefill and mixed prefill/decode routing,
+with tolerance-based comparisons of logits and committed K/V.
+
+The benchmark used one 512-token FP16 TinyLlama prompt and four greedy outputs.
+Both configurations kept validation hoisting and Triton decode enabled. SDPA won all
+12 alternating trial pairs, and every measured run produced `[975, 278, 17366, 11203]`.
+
+| Row budget | Prompt forwards | Reference median TTFT | SDPA median TTFT | Median paired reduction |
+|---:|---:|---:|---:|---:|
+| 512 | 1 | 97.07 ms | 58.53 ms | 39.4% |
+| 128 | 4 | 171.83 ms | 148.52 ms | 13.8% |
+
+Both predictions held: the full-prefill reduction exceeded 25%, and the chunked
+reduction was smaller. A separate trace confirmed that PyTorch selected efficient
+CUDA SDPA without forcing it: 22 of 22 calls at budget 512 and 88 of 88 at budget 128.
+The chunked run still needed four forwards; this benchmark did not time the overhead
+of each forward separately. Mixed batches were tested, not timed. E2f did not rerun
+Hugging Face or establish dispatch and speed for other shapes or GPUs. SDPA stays opt-in.
+
 ## E2e status
 
 [E2e_prefill_sdpa.json](E2e_prefill_sdpa.json) preserves the Colab T4 run at
