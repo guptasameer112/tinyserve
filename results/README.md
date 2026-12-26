@@ -4,6 +4,57 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## E2c status
+
+[E2c_prefill_budget.json](E2c_prefill_budget.json) was archived from the complete user-supplied
+Colab output on December 26, 2026. Its original timestamp `2026-12-26T05:44:48Z`, source `f44597f`,
+T4 environment, Triton 3.8.0 and test log are preserved: 186 tests passed in 19.99 seconds, with no
+skips. No library code changed; the notebook calls E2's `run_case` with different
+`max_batch_tokens` values. The file is stored compactly (about 400 KB) because it keeps every raw
+trial of fifteen runs.
+
+It tests whether the per-forward row budget explains the time-to-first-token gap left by E2b:
+with a 128-row budget, eight 128-token prompts need eight sequential prefill steps. TinyServe ran
+with hoisting plus the Triton kernel at budgets 128, 512 and 1024 against HF, with E2's boundaries,
+simultaneous arrival, 16 fixed outputs and three trials. Exact FP32 greedy parity with HF held at
+budgets 64 and 512 (four 64-token prompts), and FP16 tokens matched HF in every case (recorded, not
+guaranteed).
+
+Medians. TTFT is the median over requests and trials, with the worst request's TTFT in brackets.
+
+| Requests | Prompt | Budget | TTFT ms (worst) | Tokens/s | HF tokens/s | Ratio | Max inter-token ms |
+|---|---|---|---|---|---|---|---|
+| 1 | 128 | 128 / 512 / 1024 | 54 / 45 / 43 | 25.9 / 30.4 / 31.5 | 32.1 / 39.4 / 38.4 | 0.76 / 0.77 / 0.80 | 51 / 44 / 49 |
+| 4 | 128 | 128 / 512 / 1024 | 204 (345) / 85 (86) / 85 (89) | 65.2 / 106.1 / 107.6 | 117.6 / 141.1 / 144.3 | 0.56 / 0.75 / 0.75 | 91 / 50 / 45 |
+| 8 | 128 | 128 / 512 / 1024 | 330 (727) / 133 (239) / 158 (178) | 119.8 / 159.3 / 173.2 | 256.0 / 251.2 / 247.9 | 0.47 / 0.63 / 0.70 | 106 / 95 / 63 |
+| 1 | 512 | 128 / 512 / 1024 | 171 / 102 / 104 | 24.5 / 27.4 / 27.8 | 38.0 / 36.0 / 37.1 | 0.65 / 0.75 / 0.75 | 44 / 51 / 53 |
+| 4 | 512 | 128 / 512 / 1024 | 529 (841) / 406 (517) / 331 (510) | 48.3 / 61.8 / 61.0 | 101.2 / 101.2 / 97.5 | 0.48 / 0.61 / 0.63 | 71 / 123 / 230 |
+
+What this shows:
+
+- Raising the budget so that the prompts fit in fewer prefill steps cut time to first token by up to
+  2.4 times (204 to 85 ms at four requests, 171 to 102 ms for one 512-token prompt) and raised
+  throughput by 1.1 to 1.8 times. The worst request's TTFT fell most (727 to 178 ms at eight requests).
+- The step cost is not purely fixed. One 128-row step took about 44 ms, one 512-row step about 85 ms
+  and one 1,024-row step about 158 ms, roughly 30 ms plus 0.1 ms per row, so returns diminish past
+  about 512 rows. At four requests with 512-token prompts, going from 512 to 1024 left the worst TTFT
+  unchanged (517 to 510 ms).
+- The head-of-line trade-off is visible: at four requests with 512-token prompts the largest
+  inter-token gap rose from 71 to 123 to 230 ms as the budget grew, because a decoding request waits
+  behind a large prefill step. This workload (everything arrives at once) is the best case for large
+  budgets; mixed arrivals were not tested.
+- A single prompt of 512 tokens took 102 ms in one TinyServe step against about 51 ms for HF, so a
+  gap in prefill step cost remains once the step count is fixed. Its cause was not tested.
+
+Predictions written before the run: the guess of 130 to 170 ms for eight 128-token prompts at budget
+1024 held (158 ms); TTFT falling, and falling more than throughput, held; the control not changing
+held only roughly, since TTFT moved from 54 to 45 ms. Run-to-run noise is large: the control moved
+about 15 to 20 percent, and the budget-128 rows here are slower than the same configuration in E2b
+(for example 65 against 85 tokens per second at four requests), so differences below about 20
+percent should not be trusted.
+
+Limits: one T4 with slow stretches, three trials, simultaneous arrival, direct calls with no HTTP.
+
 ## E2b status
 
 [E2b_engine_vs_hf_backends.json](E2b_engine_vs_hf_backends.json) was archived from the complete
