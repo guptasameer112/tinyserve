@@ -4,6 +4,32 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## E2e status
+
+[E2e_prefill_sdpa.json](E2e_prefill_sdpa.json) preserves the Colab T4 run at
+`2026-12-26T08:23:43Z`, source `83e3287`. Both variants ran the same FP16 TinyServe engine
+on one 512-token prompt with one greedy output. The notebook kept the paged K/V gather,
+head expansion, causal mask, scheduler, and vocabulary projection. It swapped only the
+attention implementation for the multi-token call, with no permanent engine changes.
+
+| Measurement | Reference median | Efficient SDPA median | Median paired saving |
+|---|---:|---:|---:|
+| Plain TTFT before the probe | 105.00 ms | 70.19 ms | 34.58 ms (33.0%) |
+| Synchronized model forward | 103.61 ms | 68.78 ms | 35.46 ms |
+| Plain TTFT after the probe | 105.31 ms | 71.09 ms | 34.68 ms (32.9%) |
+
+Efficient SDPA won all 12 plain trial pairs. The forward timer shifted median TTFT by less
+than 0.7% versus either neighboring plain pass. A separate trace confirmed 22 efficient
+CUDA attention calls, one per layer. Both synthetic attention checks passed with maximum
+absolute error below 0.001, including a chunk that attends to a cached prefix. The
+single-query fallback and patch restoration checks passed, and all measured runs produced
+the same greedy token ID (`975`).
+
+The predicted speedup held: changing the attention implementation alone saved about 35 ms
+on this workload. E2e did not rerun Hugging Face, so it cannot say how much of the earlier
+E2d gap remains. It did not measure mixed batches, longer generation, or broader model
+correctness.
+
 ## E2d status
 
 [E2d_prefill_profile.json](E2d_prefill_profile.json) preserves the Colab T4 run at
