@@ -13,9 +13,9 @@ This is a learning project: **HF was faster in every measured E2 workload**.
 It is not a production server or a claim of vLLM feature/performance parity.
 
 - [Read the short project story](docs/blog.md).
-- [Read the 22-chapter guide in order](docs/guide/README.md).
+- [Read the 25-chapter guide in order](docs/guide/README.md).
 - [Inspect complete runtime evidence](results/README.md), including exact source/environment.
-- [Read the compiled 22-chapter PDF](docs/tinyserve-study-guide.pdf).
+- [Read the compiled 25-chapter PDF](docs/tinyserve-study-guide.pdf).
 - [Inspect its build manifest](docs/tinyserve-study-guide.manifest.json).
 - [Pause for the full core review](docs/CORE_REVIEW.md) before Parts F/G.
 
@@ -192,9 +192,10 @@ HF was faster in all four FP16 cases; TinyServe median output throughput was
 14.36-24.68 tokens/s versus HF's 38.23-130.26 tokens/s across those cases.
 See the [E2 guide](docs/guide/22-engine-vs-hf.md) for per-case ranges and limitations.
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
-and [local PDF build instructions](docs/guide/README.md). The 22-chapter,
-65-page PDF passed local structure, link-target, hash and sampled-layout checks
-on November 11, 2026. Local static checks also passed; no runtime tests were run.
+and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
+rebuild adds the F1, F2 and F4 chapters for a total of 25 chapters and 74 pages.
+It passed local structure, link-target, hash, sampled-layout and static checks.
+No runtime tests were run for the rebuild.
 **Pause for the
 [full core-project review](docs/CORE_REVIEW.md)** before stretch work.
 

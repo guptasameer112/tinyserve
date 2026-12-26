@@ -1,12 +1,12 @@
 {
-  "source_commit": "940ca91dfdc5955e34643ffdc9c10689ef584e66",
-  "chapter_count": 22,
+  "source_commit": "fc99a1908419df6e6d8bcb219c05d1a529f7cbe9",
+  "chapter_count": 25,
   "tools": {
     "pandoc": "3.13",
     "typst": "0.15.1"
   },
   "sources": {
-    "docs/guide/README.md": "6df4b4481f14b1f612c93efb1358936ee98a0c4cea55d7a5846164c34bba29ee",
+    "docs/guide/README.md": "6ce6468a50379194905a961fa00d6203357458928bb5f20f698937db1450189e",
     "docs/guide/01-tokens-tensors-logits.md": "a1e7dcc5a26a24fd96d73c501f032faaccf6e87b91a0723f9e18fc8df33f9821",
     "docs/guide/02-gpu-roofline.md": "21aef07381aa94d7822eb9e51ee1f6580d870a35be0cf0a1af0f499a211a7ffd",
     "docs/guide/03-hf-baseline.md": "13c43f9bb67327ac7254ae4411f265c7f06aec3c4f26ce21eecdfc753647f47c",
@@ -29,9 +29,12 @@
     "docs/guide/20-engine-loop.md": "52a5aecf70c30b601372028dd9991f9bd201f4cef567f0d1c04c7792e1147b6e",
     "docs/guide/21-streaming-server.md": "ebe0f7fc1785a9fa69348e3028e5da9e62219b23946b2ccf96535b5ccd27bfff",
     "docs/guide/22-engine-vs-hf.md": "abf81288c1d7e38334e18bf9f1ac844be366c45f75150ad5ca522b6a7f8906d7",
+    "docs/guide/23-prefix-cache.md": "95107eaab052f63a7883202999477ac1823cdd27fadb68910d38e04d0555ad50",
+    "docs/guide/24-decode-speed.md": "2caf1132c54eb21c1f7ab6125ecbe1e3c3689f34983344e591364e82002cc9d9",
+    "docs/guide/25-ablation-mbu.md": "4477b0f44addda353ffe4b12937ee8f95b878640f9a453a6befefbdb5f50f751",
     "docs/CORE_REVIEW.md": "dae2a5149b44ebccd216743c24d8b481d561c88d4aa2b41fefac59456612076b",
     "docs/guide/pdf.typ": "e47ebb9b54f714d9a020553998ce7e0c56c95007ef9f8c8466ea0f4e93c7dcae",
     "docs/guide/img/A2_roofline.png": "958e52e4f9528780f67d6189b055abc1a9e7b137b35a42cbf534f2ae4786e0b9"
   },
-  "pdf_sha256": "4d6feef1836a5f27c9daa555e54fba93b62eade95c46df77e2eacbda23f9ca9f"
+  "pdf_sha256": "a0a2a383bc2b7fb2441c2d1216326dd23868d4fe70326d351f13982bdb030a8e"
 }
