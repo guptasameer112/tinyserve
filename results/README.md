@@ -4,6 +4,59 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## E2b status
+
+[E2b_engine_vs_hf_backends.json](E2b_engine_vs_hf_backends.json) was archived from the complete
+user-supplied Colab output on December 26, 2026. Its original timestamp
+`2026-12-26T05:02:48Z`, source `3133157`, T4 environment, Triton 3.8.0 and test log are preserved:
+154 tests passed in 21.85 seconds, with no skips (E2 harness tests unchanged, 8 new option tests,
+backend, hoisting and D5). The file is large (about 940 KB) because it keeps every raw trial of
+fifteen runs.
+
+It repeats E2's comparison, with E2's boundaries, 16 fixed outputs and three trials per run, for
+three TinyServe configurations against Hugging Face cached greedy `generate()` with SDPA:
+`default` (as E2 measured it), `hoisted` (`hoist_validation=True`) and `kernel`
+(`hoist_validation=True` plus `attention_backend="triton"`). Prompts arrive together, so each run has
+prefill steps then decode steps, and prefill chunks use the gather path in every configuration.
+Exact FP32 greedy parity with HF held for all three configurations, and FP16 tokens matched HF in
+every case and trial (recorded, not guaranteed). No request was preempted.
+
+Output throughput medians in tokens per second. HF was re-measured in each run, so the HF column
+shows its own spread. Ratio is HF total time over TinyServe total time; below 1 means TinyServe is
+slower.
+
+| Requests | Prompt | TinyServe default | hoisted | kernel | HF (three runs) | Ratio default | hoisted | kernel |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 32 | 14.9 | 24.2 | 32.0 | 31.3 / 40.4 / 39.9 | 0.49 | 0.61 | 0.80 |
+| 4 | 32 | 25.5 | 44.6 | 111.2 | 157.0 / 119.8 / 151.7 | 0.16 | 0.34 | 0.73 |
+| 1 | 128 | 13.2 | 24.4 | 30.4 | 39.3 / 40.0 / 38.0 | 0.38 | 0.61 | 0.85 |
+| 4 | 128 | 23.3 | 43.6 | 85.0 | 137.0 / 147.2 / 144.9 | 0.16 | 0.30 | 0.58 |
+| 8 | 128 | 24.5 | 53.7 | 90.8 | 238.9 / 248.2 / 254.4 | 0.11 | 0.21 | 0.38 |
+
+Median time to first token in ms, TinyServe `default` / `kernel` against HF's median in the kernel
+run: 67.2 / 41.5 vs 28.3 (1, 32); 168.1 / 77.9 vs 28.4 (4, 32); 68.7 / 43.8 vs 28.6 (1, 128);
+433.5 / 170.6 vs 48.1 (4, 128); 772.9 / 354.4 vs 102.1 (8, 128).
+
+What this shows: HF is still faster in every case, but the throughput gap narrowed from roughly
+2 to 9 times to roughly 1.2 to 2.6 times. TinyServe's throughput rose 2.1 times to 4.4 times from
+`default` to `kernel`, and its `default` numbers reproduce E2's recorded ones. The gap is smallest at
+one request (HF about 1.2 to 1.3 times faster) and largest at eight (about 2.6 times faster), because
+HF's throughput grows with batch size faster than TinyServe's. Time to first token improved less than
+throughput and stays 1.5 times (one request) to 3.5 times (four to eight) slower than HF, which fits
+the kernel not touching prefill.
+
+Predictions written before the run: the narrowing to roughly 1.2 to 2 times held except at eight
+requests, and TTFT improving less than throughput held. The prediction that the gap would be
+smallest at four and eight requests was wrong; it is smallest at one.
+
+Limits: one T4 with slow stretches (HF's own throughput varied by up to about 30 percent between its
+three runs of the same workload, for example 119.8 to 157.0 tokens per second at four requests and 32
+tokens, so single ratios carry that uncertainty), three trials per run, direct calls without HTTP.
+The pool is allocated before TinyServe's timer and HF's cache inside its own, as in E2. A suggested
+but untested explanation for the TTFT gap is that the 128-row forward budget makes eight prompts take
+eight sequential prefill steps with a fixed cost each; the data are consistent with it and do not
+test it.
+
 ## F2d status
 
 [F2d_kernel_backend.json](F2d_kernel_backend.json) was archived from the complete
