@@ -201,6 +201,11 @@ unchanged. See the [E2e experiment](results/E2e_prefill_sdpa.json) for the
 notebook-only ablation and [E2f](notebooks/E2f_prefill_backend.ipynb) for
 the integration checks and benchmark.
 
+[G2: Prompt-lookup speculative decoding](notebooks/G2_prompt_lookup.ipynb)
+is a standalone greedy experiment with the contiguous KV cache. It compares
+one-token decode with prompt-sourced drafts on a repeated prompt and an
+ordinary question. It does not change the engine. Colab validation is pending.
+
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
 refresh adds [prefill profiling and SDPA](docs/guide/26-prefill-sdpa.md) alongside
