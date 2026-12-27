@@ -209,6 +209,10 @@ the cached greedy baseline on both prompts. Lookup cut median paired completion
 time by 70.97% on the repeated prompt but gave no reliable gain on the ordinary
 question. It does not change the engine. See the [G2 results](results/README.md#g2-status).
 
+[G3: KV cache visualizer](notebooks/G3_kv_visualizer.ipynb) shows request block
+tables and physical block states over time. It uses the real scheduler and
+allocator with scripted model work. Colab validation is pending.
+
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
 refresh adds [prefill profiling and SDPA](docs/guide/26-prefill-sdpa.md) alongside
