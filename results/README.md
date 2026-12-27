@@ -4,6 +4,32 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## G2 status
+
+[G2_prompt_lookup.json](G2_prompt_lookup.json) preserves the Colab T4 run at
+`2026-12-27T06:20:05Z`, source `f599c7e`. All 57 tests passed in 13.80 seconds
+with no skips. Both modes matched TinyServe's existing cached greedy loop
+for all 32 generated tokens in every measured run.
+
+Both modes used the same FP16 TinyLlama model and contiguous KV cache. Each
+prompt had six alternating trial pairs. Completion time includes prefill and
+decode; the last column is the median of the percentage reductions within each pair.
+
+| Prompt | Greedy median | Lookup median | Total forwards, greedy to lookup | Decode rows, greedy to lookup | Median paired reduction |
+|---|---:|---:|---:|---:|---:|
+| Repeated sentence (128 tokens) | 1,368.35 ms | 383.05 ms | 32 to 9 | 31 to 31 | 70.97% |
+| Ordinary question (19 tokens) | 1,286.16 ms | 1,393.83 ms | 32 to 32 | 31 to 37 | -1.66% |
+
+The predictions held on these two prompts. The repeated prompt accepted all 23
+draft tokens and won all six pairs, with paired reductions of 69.30% to 77.98%.
+It processed the same number of decode rows in fewer forwards. The ordinary
+question accepted none of its six draft tokens and won only one pair. Its paired
+reductions ranged from -21.15% to 6.95%, so this run shows no reliable speedup there.
+It did more row work without saving a forward.
+
+This is a single-request, greedy-only experiment, not a serving-engine benchmark.
+It does not establish gains for general prompts, paged KV, Triton decode, or batching.
+
 ## E2f status
 
 [E2f_prefill_backend.json](E2f_prefill_backend.json) preserves the Colab T4 run at
