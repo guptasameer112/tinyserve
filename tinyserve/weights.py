@@ -1,4 +1,4 @@
-"""Lesson B1: the weight tour. What tensors a Llama checkpoint holds, their shapes, and what they cost.
+"""Lesson B1: the weight tour. What tensors a native checkpoint holds, their shapes, and what they cost.
 
 Pure Python (duck-typed on tensors), so the spec can be tested anywhere. `expected_shapes` is also
 the target our own model must match in B8 when it loads the Hugging Face weights.
@@ -10,7 +10,7 @@ def head_dim(config):
 
 
 def expected_shapes(config):
-    """Every parameter name -> shape for a Llama-architecture model (the HF state_dict names)."""
+    """Every unique parameter name -> shape for native Llama or Qwen2."""
     hidden, inter, dim = config.hidden_size, config.intermediate_size, head_dim(config)
     q_out = config.num_attention_heads * dim
     kv_out = config.num_key_value_heads * dim
@@ -20,6 +20,10 @@ def expected_shapes(config):
         shapes[prefix + "self_attn.q_proj.weight"] = (q_out, hidden)
         shapes[prefix + "self_attn.k_proj.weight"] = (kv_out, hidden)
         shapes[prefix + "self_attn.v_proj.weight"] = (kv_out, hidden)
+        if getattr(config, "model_type", None) == "qwen2":
+            shapes[prefix + "self_attn.q_proj.bias"] = (q_out,)
+            shapes[prefix + "self_attn.k_proj.bias"] = (kv_out,)
+            shapes[prefix + "self_attn.v_proj.bias"] = (kv_out,)
         shapes[prefix + "self_attn.o_proj.weight"] = (hidden, q_out)
         shapes[prefix + "mlp.gate_proj.weight"] = (inter, hidden)
         shapes[prefix + "mlp.up_proj.weight"] = (inter, hidden)

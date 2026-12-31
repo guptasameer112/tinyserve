@@ -1,6 +1,7 @@
 # tinyserve
 
 A small vLLM-style inference engine built from scratch for TinyLlama-1.1B-Chat (FP16 on a Colab T4).
+TinyLlama remains the default. Native Qwen2.5-0.5B-Instruct support is implemented and awaiting Colab validation.
 
 See [MASTERPLAN.md](MASTERPLAN.md) for the roadmap and process rules.
 
@@ -45,6 +46,26 @@ publication, public deployment or authentication/TLS setup.
 The E1 app must stay on `127.0.0.1`. It implements a finite text-only Chat
 Completions subset with a default 32-admission lifetime quota, not an unrestricted
 OpenAI-compatible production API.
+
+### Select a native checkpoint
+
+In Colab, use the same generator or engine with either model:
+
+```python
+from tinyserve.models.loader import load_native_model
+
+tokenizer, model = load_native_model()  # TinyLlama-1.1B-Chat
+# To load Qwen instead:
+# tokenizer, model = load_native_model("Qwen/Qwen2.5-0.5B-Instruct")
+```
+
+The loader selects a native decoder by `model_type` (`llama` or `qwen2`), not
+by the checkpoint name. Transformers reads the weights and tokenizer; it does
+not run inference. Unsupported architectures do not fall back to Hugging Face.
+Qwen2 support is limited to full causal attention and default RoPE. The loader
+uses the checkpoint stop IDs but keeps TinyServe's sampling defaults.
+`tinyserve.basics.load_model` remains the Hugging Face reference loader.
+See the [G1 notebook](notebooks/G1_native_qwen2.ipynb) for the validation procedure.
 
 ## Layout
 

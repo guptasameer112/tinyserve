@@ -1,1 +1,1 @@
-"""Our own implementation of the Llama building blocks (written lesson by lesson in Part B)."""
+"""Native decoder models and the building blocks introduced in Part B."""

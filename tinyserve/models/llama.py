@@ -1,4 +1,4 @@
-"""Flattened-token Llama with reference, contiguous-cache and paged-gather attention."""
+"""Flattened-token Llama and shared decoder math for compatible architectures."""
 import torch
 from torch import nn
 
@@ -24,11 +24,12 @@ class SelfAttention(nn.Module):
                 or self.query_heads % self.kv_heads != 0 or self.head_dim % 2 != 0
                 or self.query_heads * self.head_dim != hidden):
             raise ValueError("attention requires valid GQA heads, an even head_dim, and Hq * D == hidden_size")
-        if getattr(config, "attention_bias", False):
+        qkv_bias = getattr(config, "model_type", None) == "qwen2"
+        if not qkv_bias and getattr(config, "attention_bias", False):
             raise ValueError("this Llama attention supports bias-free projections only")
-        self.q_proj = nn.Linear(hidden, self.query_heads * self.head_dim, bias=False, device=device, dtype=dtype)
-        self.k_proj = nn.Linear(hidden, self.kv_heads * self.head_dim, bias=False, device=device, dtype=dtype)
-        self.v_proj = nn.Linear(hidden, self.kv_heads * self.head_dim, bias=False, device=device, dtype=dtype)
+        self.q_proj = nn.Linear(hidden, self.query_heads * self.head_dim, bias=qkv_bias, device=device, dtype=dtype)
+        self.k_proj = nn.Linear(hidden, self.kv_heads * self.head_dim, bias=qkv_bias, device=device, dtype=dtype)
+        self.v_proj = nn.Linear(hidden, self.kv_heads * self.head_dim, bias=qkv_bias, device=device, dtype=dtype)
         self.o_proj = nn.Linear(hidden, hidden, bias=False, device=device, dtype=dtype)
 
     def forward(self, hidden_states, positions, allowed_mask, cache=None, layer_index=0,
@@ -120,28 +121,30 @@ class LlamaModel(nn.Module):
         return self.norm(hidden_states)
 
 
-class LlamaForCausalLM(nn.Module):
+class _DecoderForCausalLM(nn.Module):
     """Full logits (new_tokens, vocab), no HF forward calls; optional C3 cache."""
     def __init__(self, config, device=None, dtype=None):
         super().__init__()
-        if config.model_type != "llama":
-            raise ValueError("only Llama checkpoints are supported")
-        rope_params = (getattr(config, "rope_parameters", None)
-                       or getattr(config, "rope_scaling", None) or {})
-        rope_type = rope_params.get("rope_type", rope_params.get("type", "default"))
-        if rope_type != "default":
-            raise ValueError("only default, unscaled RoPE is supported")
+        self._validate_config(config)
         self.config = config
         self.model = LlamaModel(config, device=device, dtype=dtype)
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False, device=device, dtype=dtype)
         if config.tie_word_embeddings:
             self.lm_head.weight = self.model.embed_tokens.weight
 
+    @staticmethod
+    def _validate_config(config):
+        rope_params = (getattr(config, "rope_parameters", None)
+                       or getattr(config, "rope_scaling", None) or {})
+        rope_type = rope_params.get("rope_type", rope_params.get("type", "default"))
+        if rope_type != "default":
+            raise ValueError("only default, unscaled RoPE is supported")
+
     @classmethod
-    def from_huggingface(cls, reference):
-        """Copy every trained weight strictly; preserve source device/dtype and return eval mode."""
+    def from_huggingface(cls, reference, *, device=None):
+        """Copy weights strictly in source dtype; default to the source device."""
         parameter = next(reference.parameters())
-        ours = cls(reference.config, device=parameter.device, dtype=parameter.dtype)
+        ours = cls(reference.config, device=parameter.device if device is None else device, dtype=parameter.dtype)
         ours.load_state_dict(reference.state_dict(), strict=True)
         return ours.eval()
 
@@ -179,3 +182,12 @@ class LlamaForCausalLM(nn.Module):
         if paged_cache is not None:
             paged_cache.commit(attention_metadata.sequence_ids)
         return logits
+
+
+class LlamaForCausalLM(_DecoderForCausalLM):
+    """Native Llama model."""
+    @staticmethod
+    def _validate_config(config):
+        if config.model_type != "llama":
+            raise ValueError("only Llama checkpoints are supported")
+        _DecoderForCausalLM._validate_config(config)
