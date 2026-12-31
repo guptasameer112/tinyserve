@@ -221,6 +221,10 @@ Colab tests passed. Stored tensor bytes fell 46.875%, but injected outliers
 increased attention error in all three paired seeds. See the
 [G4a results](results/README.md#g4a-status). The serving engine is unchanged.
 
+[G4b: INT8 K versus V](notebooks/G4b_int8_kv_activations.ipynb) uses a real
+TinyLlama decode step to compare quantizing K, V, or both in isolation.
+Colab validation is pending; the serving engine is unchanged.
+
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
 refresh adds [prefill profiling and SDPA](docs/guide/26-prefill-sdpa.md) alongside
