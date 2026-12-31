@@ -201,6 +201,12 @@ unchanged. See the [E2e experiment](results/E2e_prefill_sdpa.json) for the
 notebook-only ablation and [E2f](notebooks/E2f_prefill_backend.ipynb) for
 the integration checks and benchmark.
 
+[F3: CUDA graph decode](notebooks/F3_cuda_graph_decode.ipynb) compares
+normal GPU launches with graph replay for one prepared FP16 TinyLlama decode
+step. It checks logits, token selection, and K/V writes before measuring
+capture cost and replay latency. Colab validation is pending. It does not
+change the serving engine or advance the decode position.
+
 [G2: Prompt-lookup speculative decoding](notebooks/G2_prompt_lookup.ipynb)
 is a standalone greedy experiment with the contiguous KV cache. It compares
 one-token decode with prompt-sourced drafts on a repeated prompt and an

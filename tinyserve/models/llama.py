@@ -107,6 +107,10 @@ class LlamaModel(nn.Module):
                 or attention_metadata.positions.dtype != positions.dtype
                 or not torch.equal(attention_metadata.positions, positions)):
             raise ValueError("explicit positions and attention_metadata.positions must agree")
+        return self._forward_prevalidated(input_ids, attention_metadata)
+
+    def _forward_prevalidated(self, input_ids, attention_metadata):
+        """Run decoder math with already validated inputs and prepared attention metadata."""
         hidden_states = self.embed_tokens(input_ids)
         for decoder in self.layers:
             hidden_states = decoder(hidden_states, attention_metadata)
