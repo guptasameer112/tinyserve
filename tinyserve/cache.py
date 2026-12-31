@@ -24,6 +24,9 @@ class KVCache:
         config = model.config
         shape = (config.num_hidden_layers, self.capacity, config.num_key_value_heads, head_dim(config))
         self.key = weight.new_empty(shape)
+        self._allocate_value_storage(weight, shape)
+
+    def _allocate_value_storage(self, weight, shape):
         self.value = weight.new_empty(shape)
 
     @property
@@ -57,6 +60,12 @@ class KVCache:
 
     def write(self, layer_index, key, value):
         """Write an uncommitted suffix and return the visible K/V prefix."""
+        end = self._validate_write(layer_index, key, value)
+        self.key[layer_index, self.length:end].copy_(key)
+        self.value[layer_index, self.length:end].copy_(value)
+        return self.key[layer_index, :end], self.value[layer_index, :end]
+
+    def _validate_write(self, layer_index, key, value):
         if (isinstance(layer_index, bool) or not isinstance(layer_index, Integral)
                 or not 0 <= layer_index < self.key.shape[0]):
             raise ValueError("cache layer index is out of range")
@@ -71,6 +80,4 @@ class KVCache:
         end = self.length + key.shape[0]
         if end > self.capacity:
             raise ValueError("cache capacity exceeded")
-        self.key[layer_index, self.length:end].copy_(key)
-        self.value[layer_index, self.length:end].copy_(value)
-        return self.key[layer_index, :end], self.value[layer_index, :end]
+        return end
