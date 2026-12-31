@@ -1,0 +1,109 @@
+{
+  "name": "G4a_int8_kv_block",
+  "timestamp_utc": "2026-12-31T04:40:11Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "ab29cb6",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "scope": "CPU synthetic one-block storage and FP32 attention comparison; no model or latency measurements",
+    "quantization": "symmetric INT8 per token and KV head, separate FP32 scales for K and V",
+    "test_run": {
+      "stdout": "........                                                                 [100%]\n8 passed in 1.78s\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    "stored_bytes_reduction_fraction": 0.46875,
+    "trials": [
+      {
+        "seed": 0,
+        "outlier": false,
+        "query_shape": [1, 32, 64],
+        "kv_shape": [16, 4, 64],
+        "storage": {
+          "fp16_kv_bytes": 16384,
+          "int8_kv_bytes": 8192,
+          "scale_bytes": 512,
+          "total_int8_bytes": 8704
+        },
+        "attention_max_abs_error": 0.015327751636505127,
+        "attention_rmse": 0.003105978248640895
+      },
+      {
+        "seed": 1,
+        "outlier": false,
+        "query_shape": [1, 32, 64],
+        "kv_shape": [16, 4, 64],
+        "storage": {
+          "fp16_kv_bytes": 16384,
+          "int8_kv_bytes": 8192,
+          "scale_bytes": 512,
+          "total_int8_bytes": 8704
+        },
+        "attention_max_abs_error": 0.01336681842803955,
+        "attention_rmse": 0.002946143038570881
+      },
+      {
+        "seed": 2,
+        "outlier": false,
+        "query_shape": [1, 32, 64],
+        "kv_shape": [16, 4, 64],
+        "storage": {
+          "fp16_kv_bytes": 16384,
+          "int8_kv_bytes": 8192,
+          "scale_bytes": 512,
+          "total_int8_bytes": 8704
+        },
+        "attention_max_abs_error": 0.009687867015600204,
+        "attention_rmse": 0.002754738088697195
+      },
+      {
+        "seed": 0,
+        "outlier": true,
+        "query_shape": [1, 32, 64],
+        "kv_shape": [16, 4, 64],
+        "storage": {
+          "fp16_kv_bytes": 16384,
+          "int8_kv_bytes": 8192,
+          "scale_bytes": 512,
+          "total_int8_bytes": 8704
+        },
+        "attention_max_abs_error": 0.5527744293212891,
+        "attention_rmse": 0.014519931748509407
+      },
+      {
+        "seed": 1,
+        "outlier": true,
+        "query_shape": [1, 32, 64],
+        "kv_shape": [16, 4, 64],
+        "storage": {
+          "fp16_kv_bytes": 16384,
+          "int8_kv_bytes": 8192,
+          "scale_bytes": 512,
+          "total_int8_bytes": 8704
+        },
+        "attention_max_abs_error": 0.6946191787719727,
+        "attention_rmse": 0.021974006667733192
+      },
+      {
+        "seed": 2,
+        "outlier": true,
+        "query_shape": [1, 32, 64],
+        "kv_shape": [16, 4, 64],
+        "storage": {
+          "fp16_kv_bytes": 16384,
+          "int8_kv_bytes": 8192,
+          "scale_bytes": 512,
+          "total_int8_bytes": 8704
+        },
+        "attention_max_abs_error": 0.8398895263671875,
+        "attention_rmse": 0.03439663350582123
+      }
+    ]
+  }
+}

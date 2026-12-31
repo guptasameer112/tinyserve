@@ -95,7 +95,7 @@ Parts A to E and H make a project that can be explained end to end. Part F is wh
 - [ ] G1
 - [x] G2 (57 tests passed, no skips, on a Colab T4 on 2026-12-27 at source f599c7e; standalone greedy prompt lookup with contiguous KV, no engine integration. All 32 generated tokens matched the cached greedy baseline on both prompts. The repeated prompt accepted 23 of 23 drafts, cut total forwards from 32 to 9 at the same 31 decode rows, and cut median paired completion time by 70.97%. The ordinary question accepted 0 of 6 drafts, saved no forwards, and showed no reliable speedup. [Run details](results/README.md#g2-status))
 - [x] G3 (5 targeted Colab tests passed with no skips on 2026-12-31 at source c3fac9b; CPU metadata trace recorded 10 snapshots of growth, sharing, release and eviction without a model forward. [Run details](results/README.md#g3-status))
-- [ ] G4
+- [ ] G4 (G4a complete: 8 targeted Colab tests passed without skips on 2026-12-31 at source `ab29cb6`. The CPU prototype cut stored tensor bytes by 46.875% for one synthetic block; injected outliers increased attention error in all three pairs. Paged integration, real-model validation and decode timing remain open. [Run details](results/README.md#g4a-status))
 - [x] H (README, short blog and original 22-chapter/65-page PDF verified locally on 2026-11-11; refreshed through E2f on 2026-12-26 and with the G3 timeline on 2026-12-31 to 27 chapters/77 pages; bookmarks, links, hashes and new-page layout checked; CI and distribution builds excluded)
 
 Recorded B3-C2 JSON results are archived in `results/` from the original

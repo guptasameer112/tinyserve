@@ -4,6 +4,28 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## G4a status
+
+[G4a_int8_kv_block.json](G4a_int8_kv_block.json) preserves the Colab run at
+`2026-12-31T04:40:11Z`, source `ab29cb6`. All eight targeted tests passed in
+1.78 seconds with no skips. Colab reported a T4, but the experiment used CPU
+tensors. The 16-token block with four KV heads and head dimension 64 used
+**16,384 bytes with FP16** or **8,704 bytes with INT8** (8,192 code bytes and
+512 scale bytes), a **46.875% reduction** in stored tensor bytes in every trial.
+
+Each of three seeds ran both with and without an injected value of `32` in
+the same component of the first key and first value vector. Each INT8 output
+was compared with the FP16 storage reference for that same input.
+
+| Input | Attention max absolute error | Attention RMSE |
+|---|---:|---:|
+| Without injected outliers | 0.00969-0.01533 | 0.00275-0.00311 |
+| With injected outliers | 0.55277-0.83989 | 0.01452-0.03440 |
+
+Both errors increased in all three pairs. The experiment changed K and V
+together, so it does not isolate their contributions to attention error.
+It did not measure real-model quality, decode latency, or peak memory.
+
 ## G3 status
 
 [G3_kv_visualizer.json](G3_kv_visualizer.json) preserves the Colab run at

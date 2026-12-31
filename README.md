@@ -216,9 +216,10 @@ See the [G3 results](results/README.md#g3-status) and the
 [worked timeline](docs/guide/27-kv-cache-timeline.md).
 
 [G4a: INT8 KV block prototype](notebooks/G4a_int8_kv_block.ipynb) compares
-FP16 storage with INT8 codes and per-vector FP32 scales. It checks storage and
-attention error on CPU, without changing the engine or timing decode.
-Colab validation is pending.
+FP16 storage with INT8 codes and per-vector FP32 scales. All eight targeted
+Colab tests passed. Stored tensor bytes fell 46.875%, but injected outliers
+increased attention error in all three paired seeds. See the
+[G4a results](results/README.md#g4a-status). The serving engine is unchanged.
 
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
