@@ -83,6 +83,9 @@ Request 2 starts in step 1, before request 0 finishes. That changing
 membership is continuous batching. Request 1's prompt is chunked because
 step 0 has only one token of budget left.
 
+The [G3 cache timeline](27-kv-cache-timeline.md) follows a mixed batch one level
+lower: it shows each request's block table beside the physical block owners.
+
 ## What if there are not enough blocks?
 
 First, reject any request whose complete finite workload cannot fit in the
