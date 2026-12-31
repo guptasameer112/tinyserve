@@ -234,6 +234,12 @@ matched all 32 greedy outputs with 23.4375% less allocated KV tensor storage.
 See the [G4c results](results/README.md#g4c-status). The serving engine does
 not enable this cache.
 
+[G4d: INT8 values in paged decode](notebooks/G4d_int8_paged_decode.ipynb)
+compares FP16 and INT8-V versions of the same Triton attention kernel on
+synthetic TinyLlama-shaped inputs. It checks correctness before paired T4
+timing. Runtime validation is pending; the serving engine still uses its
+existing cache paths.
+
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
 refresh adds [prefill profiling and SDPA](docs/guide/26-prefill-sdpa.md) alongside

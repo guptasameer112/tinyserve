@@ -19,10 +19,11 @@ def _power_of_two(value):
 if triton is not None:
     @triton.jit
     def _paged_decode_kernel(
-        out_ptr, query_ptr, key_ptr, value_ptr, table_ptr, length_ptr, scale,
+        out_ptr, query_ptr, key_ptr, value_ptr, value_scale_ptr, table_ptr, length_ptr, scale,
         stride_qr, stride_qh, stride_or, stride_oh,
         stride_kb, stride_ks, stride_kh, stride_tr,
         BLOCK_SIZE: tl.constexpr, HEAD_DIM: tl.constexpr, GROUP: tl.constexpr, GROUP_PAD: tl.constexpr,
+        INT8_VALUES: tl.constexpr,
     ):
         """One program = one request and one KV head, serving its GROUP query heads together."""
         row = tl.program_id(0)
@@ -54,6 +55,11 @@ if triton is not None:
             weights = tl.exp(scores - new_max[:, None])
             rescale = tl.exp(running_max - new_max)
             values = tl.load(value_ptr + offsets, mask=valid[:, None], other=0.0).to(tl.float32)
+            if INT8_VALUES:
+                # Packed FP32 scale per physical slot and KV head.
+                scale_offset = (physical * BLOCK_SIZE + slot) * tl.num_programs(1) + kv_head
+                value_scale = tl.load(value_scale_ptr + scale_offset, mask=valid, other=0.0)
+                values = (values * value_scale[:, None]).to(tl.float16).to(tl.float32)
             accumulator = accumulator * rescale[:, None] + tl.sum(weights[:, :, None] * values[None, :, :], axis=1)
             running_sum = running_sum * rescale + tl.sum(weights, axis=1)
             running_max = new_max
@@ -108,11 +114,20 @@ def paged_decode_attention(query, key_pool, value_pool, block_tables, lengths, v
             raise ValueError("block table entries must be valid physical block IDs")
 
     output = torch.empty_like(query)
+    _launch_paged_decode(output, query, key_pool, value_pool, block_tables, lengths)
+    return output
+
+
+def _launch_paged_decode(output, query, key_pool, value_pool, block_tables, lengths, value_scales=None):
+    """Launch with prevalidated inputs; experimental codes share K strides and scales are packed."""
+    rows, query_heads, head_dim = query.shape
+    _, block_size, kv_heads, _ = key_pool.shape
     group = query_heads // kv_heads
     _paged_decode_kernel[(rows, kv_heads)](
-        output, query, key_pool, value_pool, block_tables, lengths, 1.0 / math.sqrt(head_dim),
+        output, query, key_pool, value_pool, value_pool if value_scales is None else value_scales,
+        block_tables, lengths, 1.0 / math.sqrt(head_dim),
         query.stride(0), query.stride(1), output.stride(0), output.stride(1),
         key_pool.stride(0), key_pool.stride(1), key_pool.stride(2), block_tables.stride(0),
         BLOCK_SIZE=block_size, HEAD_DIM=head_dim, GROUP=group, GROUP_PAD=max(2, 1 << (group - 1).bit_length()),
+        INT8_VALUES=value_scales is not None,
     )
-    return output
