@@ -223,7 +223,9 @@ increased attention error in all three paired seeds. See the
 
 [G4b: INT8 K versus V](notebooks/G4b_int8_kv_activations.ipynb) uses a real
 TinyLlama decode step to compare quantizing K, V, or both in isolation.
-Colab validation is pending; the serving engine is unchanged.
+All 11 targeted Colab tests passed. K-only caused more output error in 20 of
+22 layers for each of two prompts; V-only left the attention weights unchanged.
+See the [G4b results](results/README.md#g4b-status). The serving engine is unchanged.
 
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026

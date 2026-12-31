@@ -1,0 +1,1221 @@
+{
+  "name": "G4b_int8_kv_activations",
+  "timestamp_utc": "2026-12-31T05:07:37Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "d41a6c2",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "model_revision": null,
+    "scope": "FP16 TinyLlama, one baseline cached decode per prompt, isolated FP32 attention replay per layer",
+    "quantization": "same G4a symmetric INT8 scales, applied only to historical K, V, or both",
+    "test_run": {
+      "stdout": "...........                                                              [100%]\n11 passed in 5.15s\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    "cases": {
+      "ordinary": {
+        "prompt_token_ids": [
+          1,
+          894,
+          29901,
+          3750,
+          947,
+          278,
+          17549,
+          1735,
+          8267,
+          975,
+          278,
+          3236,
+          310,
+          263,
+          4098,
+          29973,
+          13,
+          22550,
+          29901
+        ],
+        "history_tokens": 19,
+        "decode_input_id": 450,
+        "query_shape": [
+          1,
+          32,
+          64
+        ],
+        "visible_kv_shape": [
+          20,
+          4,
+          64
+        ],
+        "layers": [
+          {
+            "layer": 0,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.00034600403159856796,
+                "output_rmse": 3.6748071579495445e-05,
+                "output_relative_rmse": 0.0056793285270383825,
+                "weights_max_abs_error": 0.005316212773323059
+              },
+              "v_only": {
+                "output_max_abs_error": 0.00028460007160902023,
+                "output_rmse": 5.2086641517234966e-05,
+                "output_relative_rmse": 0.00804986864158372,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.00038297101855278015,
+                "output_rmse": 6.298170774243772e-05,
+                "output_relative_rmse": 0.009733675648514992,
+                "weights_max_abs_error": 0.005316212773323059
+              }
+            }
+          },
+          {
+            "layer": 1,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0005507422611117363,
+                "output_rmse": 4.994936170987785e-05,
+                "output_relative_rmse": 0.007907918155500451,
+                "weights_max_abs_error": 0.003147706389427185
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0002355128526687622,
+                "output_rmse": 5.943242649664171e-05,
+                "output_relative_rmse": 0.009409264671850565,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0005459114909172058,
+                "output_rmse": 7.788148650433868e-05,
+                "output_relative_rmse": 0.012330095921590692,
+                "weights_max_abs_error": 0.003147706389427185
+              }
+            }
+          },
+          {
+            "layer": 2,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0007233396172523499,
+                "output_rmse": 7.163613918237388e-05,
+                "output_relative_rmse": 0.008506462647137603,
+                "weights_max_abs_error": 0.0061513930559158325
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0003418903797864914,
+                "output_rmse": 6.341492553474382e-05,
+                "output_relative_rmse": 0.007530231269987811,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0007828772068023682,
+                "output_rmse": 9.744476119522005e-05,
+                "output_relative_rmse": 0.011571118024048078,
+                "weights_max_abs_error": 0.0061513930559158325
+              }
+            }
+          },
+          {
+            "layer": 3,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0011444091796875,
+                "output_rmse": 0.0001714458194328472,
+                "output_relative_rmse": 0.01745961720324107,
+                "weights_max_abs_error": 0.004021346569061279
+              },
+              "v_only": {
+                "output_max_abs_error": 0.000349339097738266,
+                "output_rmse": 6.688754365313798e-05,
+                "output_relative_rmse": 0.0068116616183008655,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.001103019341826439,
+                "output_rmse": 0.00018529080261942,
+                "output_relative_rmse": 0.018869555966533873,
+                "weights_max_abs_error": 0.004021346569061279
+              }
+            }
+          },
+          {
+            "layer": 4,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0009501539170742035,
+                "output_rmse": 0.00013005424989387393,
+                "output_relative_rmse": 0.015877793699761045,
+                "weights_max_abs_error": 0.0022664815187454224
+              },
+              "v_only": {
+                "output_max_abs_error": 0.00032288534566760063,
+                "output_rmse": 6.723857950419188e-05,
+                "output_relative_rmse": 0.008208884330221555,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0009886305779218674,
+                "output_rmse": 0.00014454916527029127,
+                "output_relative_rmse": 0.017647418884866893,
+                "weights_max_abs_error": 0.0022664815187454224
+              }
+            }
+          },
+          {
+            "layer": 5,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.008793830871582031,
+                "output_rmse": 0.0006400644779205322,
+                "output_relative_rmse": 0.03244793469620853,
+                "weights_max_abs_error": 0.01463039219379425
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0006460137665271759,
+                "output_rmse": 0.0001392092672176659,
+                "output_relative_rmse": 0.0070571846549914085,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.00881396234035492,
+                "output_rmse": 0.0006510921521112323,
+                "output_relative_rmse": 0.033006980330413105,
+                "weights_max_abs_error": 0.01463039219379425
+              }
+            }
+          },
+          {
+            "layer": 6,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.00486283004283905,
+                "output_rmse": 0.0004548018623609096,
+                "output_relative_rmse": 0.015143558457188433,
+                "weights_max_abs_error": 0.006782233715057373
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0009619593620300293,
+                "output_rmse": 0.0002481512783560902,
+                "output_relative_rmse": 0.008262704489607831,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.004687413573265076,
+                "output_rmse": 0.0005156387924216688,
+                "output_relative_rmse": 0.017169248505924207,
+                "weights_max_abs_error": 0.006782233715057373
+              }
+            }
+          },
+          {
+            "layer": 7,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0054437220096588135,
+                "output_rmse": 0.0006518259760923684,
+                "output_relative_rmse": 0.01933516442821417,
+                "weights_max_abs_error": 0.01068180799484253
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0009498745203018188,
+                "output_rmse": 0.00022237816301640123,
+                "output_relative_rmse": 0.006596420678020099,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.005377277731895447,
+                "output_rmse": 0.0006878056447021663,
+                "output_relative_rmse": 0.02040243212566555,
+                "weights_max_abs_error": 0.01068180799484253
+              }
+            }
+          },
+          {
+            "layer": 8,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.008696198463439941,
+                "output_rmse": 0.0005633378168568015,
+                "output_relative_rmse": 0.023547382733422315,
+                "weights_max_abs_error": 0.009057864546775818
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0013605058193206787,
+                "output_rmse": 0.00030899414559826255,
+                "output_relative_rmse": 0.01291587958604711,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.00831630825996399,
+                "output_rmse": 0.000635357981082052,
+                "output_relative_rmse": 0.026557807953937897,
+                "weights_max_abs_error": 0.009057864546775818
+              }
+            }
+          },
+          {
+            "layer": 9,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.004476726055145264,
+                "output_rmse": 0.0006019716965965927,
+                "output_relative_rmse": 0.015486398330112082,
+                "weights_max_abs_error": 0.0058652982115745544
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0009938329458236694,
+                "output_rmse": 0.00025086611276492476,
+                "output_relative_rmse": 0.006453812648949101,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0045273154973983765,
+                "output_rmse": 0.0006466421182267368,
+                "output_relative_rmse": 0.01663559512266836,
+                "weights_max_abs_error": 0.0058652982115745544
+              }
+            }
+          },
+          {
+            "layer": 10,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0044629499316215515,
+                "output_rmse": 0.0005363074014894664,
+                "output_relative_rmse": 0.012574742111695536,
+                "weights_max_abs_error": 0.006531894207000732
+              },
+              "v_only": {
+                "output_max_abs_error": 0.000873960554599762,
+                "output_rmse": 0.0002618424186948687,
+                "output_relative_rmse": 0.006139391102651507,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.004638737067580223,
+                "output_rmse": 0.0005895878421142697,
+                "output_relative_rmse": 0.013824002887500002,
+                "weights_max_abs_error": 0.006531894207000732
+              }
+            }
+          },
+          {
+            "layer": 11,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.007469039410352707,
+                "output_rmse": 0.0007042814395390451,
+                "output_relative_rmse": 0.012465591585786594,
+                "weights_max_abs_error": 0.011991441249847412
+              },
+              "v_only": {
+                "output_max_abs_error": 0.001832820475101471,
+                "output_rmse": 0.0004222072602715343,
+                "output_relative_rmse": 0.0074729546678719005,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0073569156229496,
+                "output_rmse": 0.0008050768519751728,
+                "output_relative_rmse": 0.014249643208632213,
+                "weights_max_abs_error": 0.011991441249847412
+              }
+            }
+          },
+          {
+            "layer": 12,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.010313630104064941,
+                "output_rmse": 0.0012883314630016685,
+                "output_relative_rmse": 0.021122627006147806,
+                "weights_max_abs_error": 0.012919366359710693
+              },
+              "v_only": {
+                "output_max_abs_error": 0.001483522355556488,
+                "output_rmse": 0.00038357896846719086,
+                "output_relative_rmse": 0.006288906008286247,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.010360687971115112,
+                "output_rmse": 0.0013386583887040615,
+                "output_relative_rmse": 0.021947753854715955,
+                "weights_max_abs_error": 0.012919366359710693
+              }
+            }
+          },
+          {
+            "layer": 13,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.009035080671310425,
+                "output_rmse": 0.0011964801233261824,
+                "output_relative_rmse": 0.0146853355685979,
+                "weights_max_abs_error": 0.01515871286392212
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0019071418792009354,
+                "output_rmse": 0.00043217430356889963,
+                "output_relative_rmse": 0.005304412959565884,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.009374693036079407,
+                "output_rmse": 0.001274453359656036,
+                "output_relative_rmse": 0.015642362031929563,
+                "weights_max_abs_error": 0.01515871286392212
+              }
+            }
+          },
+          {
+            "layer": 14,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.014662127941846848,
+                "output_rmse": 0.0013624985003843904,
+                "output_relative_rmse": 0.01297751920976215,
+                "weights_max_abs_error": 0.014025330543518066
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0032004714012145996,
+                "output_rmse": 0.0005834305193275213,
+                "output_relative_rmse": 0.0055570562242808616,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.014467015862464905,
+                "output_rmse": 0.001448703114874661,
+                "output_relative_rmse": 0.013798600510183407,
+                "weights_max_abs_error": 0.014025330543518066
+              }
+            }
+          },
+          {
+            "layer": 15,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.015034198760986328,
+                "output_rmse": 0.001559916534461081,
+                "output_relative_rmse": 0.015699337515980082,
+                "weights_max_abs_error": 0.015068113803863525
+              },
+              "v_only": {
+                "output_max_abs_error": 0.004759348928928375,
+                "output_rmse": 0.0006947601796127856,
+                "output_relative_rmse": 0.006992216770221173,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.015217185020446777,
+                "output_rmse": 0.001677091931924224,
+                "output_relative_rmse": 0.016878616068840946,
+                "weights_max_abs_error": 0.015068113803863525
+              }
+            }
+          },
+          {
+            "layer": 16,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.007799457758665085,
+                "output_rmse": 0.001116508967243135,
+                "output_relative_rmse": 0.010285979019335036,
+                "weights_max_abs_error": 0.012105405330657959
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0030981972813606262,
+                "output_rmse": 0.0005973631050437689,
+                "output_relative_rmse": 0.005503282593938179,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.007769882678985596,
+                "output_rmse": 0.0012506191851571202,
+                "output_relative_rmse": 0.011521486237112093,
+                "weights_max_abs_error": 0.012105405330657959
+              }
+            }
+          },
+          {
+            "layer": 17,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.01732652634382248,
+                "output_rmse": 0.001752083539031446,
+                "output_relative_rmse": 0.017107470258250334,
+                "weights_max_abs_error": 0.020330876111984253
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0028231441974639893,
+                "output_rmse": 0.0005592000670731068,
+                "output_relative_rmse": 0.005460069855546464,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0176883265376091,
+                "output_rmse": 0.0018301757518202066,
+                "output_relative_rmse": 0.017869968265864285,
+                "weights_max_abs_error": 0.020330876111984253
+              }
+            }
+          },
+          {
+            "layer": 18,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.013255499303340912,
+                "output_rmse": 0.001768338494002819,
+                "output_relative_rmse": 0.013155997337564082,
+                "weights_max_abs_error": 0.011451482772827148
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0031706690788269043,
+                "output_rmse": 0.000679659191519022,
+                "output_relative_rmse": 0.005056494864755772,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.013314537703990936,
+                "output_rmse": 0.001892626634798944,
+                "output_relative_rmse": 0.014080670105221427,
+                "weights_max_abs_error": 0.011451482772827148
+              }
+            }
+          },
+          {
+            "layer": 19,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.014531314373016357,
+                "output_rmse": 0.0015054862014949322,
+                "output_relative_rmse": 0.013236675703670474,
+                "weights_max_abs_error": 0.01064474880695343
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0049852728843688965,
+                "output_rmse": 0.0007376745343208313,
+                "output_relative_rmse": 0.006485850601596396,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.014747381210327148,
+                "output_rmse": 0.00168304902035743,
+                "output_relative_rmse": 0.014797860022715445,
+                "weights_max_abs_error": 0.01064474880695343
+              }
+            }
+          },
+          {
+            "layer": 20,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.017945051193237305,
+                "output_rmse": 0.001746010733768344,
+                "output_relative_rmse": 0.014592924098367934,
+                "weights_max_abs_error": 0.011957600712776184
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0030369646847248077,
+                "output_rmse": 0.0005156330880708992,
+                "output_relative_rmse": 0.004309592358911605,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.017871618270874023,
+                "output_rmse": 0.0017890231683850288,
+                "output_relative_rmse": 0.014952416271873997,
+                "weights_max_abs_error": 0.011957600712776184
+              }
+            }
+          },
+          {
+            "layer": 21,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.009018480777740479,
+                "output_rmse": 0.000969387183431536,
+                "output_relative_rmse": 0.0070392033031286974,
+                "weights_max_abs_error": 0.007445275783538818
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0030960813164711,
+                "output_rmse": 0.000718320778105408,
+                "output_relative_rmse": 0.005216085048748406,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.008908778429031372,
+                "output_rmse": 0.0011798975756391883,
+                "output_relative_rmse": 0.00856782414059996,
+                "weights_max_abs_error": 0.007445275783538818
+              }
+            }
+          }
+        ]
+      },
+      "repeated": {
+        "prompt_token_ids": [
+          1,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204,
+          975,
+          278,
+          17366,
+          11203,
+          29889,
+          450,
+          4996,
+          17354,
+          1701,
+          29916,
+          432,
+          17204
+        ],
+        "history_tokens": 128,
+        "decode_input_id": 975,
+        "query_shape": [
+          1,
+          32,
+          64
+        ],
+        "visible_kv_shape": [
+          129,
+          4,
+          64
+        ],
+        "layers": [
+          {
+            "layer": 0,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.00016671838238835335,
+                "output_rmse": 1.421479282726068e-05,
+                "output_relative_rmse": 0.002952073886694881,
+                "weights_max_abs_error": 0.003796696662902832
+              },
+              "v_only": {
+                "output_max_abs_error": 0.00014662480680271983,
+                "output_rmse": 3.937817382393405e-05,
+                "output_relative_rmse": 0.008177908750694718,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.00017740484327077866,
+                "output_rmse": 4.178012750344351e-05,
+                "output_relative_rmse": 0.008676737317561493,
+                "weights_max_abs_error": 0.003796696662902832
+              }
+            }
+          },
+          {
+            "layer": 1,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.00044817104935646057,
+                "output_rmse": 4.9059213779401034e-05,
+                "output_relative_rmse": 0.0076551557765316995,
+                "weights_max_abs_error": 0.0039112865924835205
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0003483770415186882,
+                "output_rmse": 4.9495676648803055e-05,
+                "output_relative_rmse": 0.00772326105173991,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.000453900545835495,
+                "output_rmse": 6.66440901113674e-05,
+                "output_relative_rmse": 0.01039908412886029,
+                "weights_max_abs_error": 0.0039112865924835205
+              }
+            }
+          },
+          {
+            "layer": 2,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0007519274950027466,
+                "output_rmse": 0.00010492839646758512,
+                "output_relative_rmse": 0.008350855369467104,
+                "weights_max_abs_error": 0.004204511642456055
+              },
+              "v_only": {
+                "output_max_abs_error": 0.00045661628246307373,
+                "output_rmse": 6.541058974107727e-05,
+                "output_relative_rmse": 0.005205782161438346,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0007582369726151228,
+                "output_rmse": 0.00012256538320798427,
+                "output_relative_rmse": 0.009754516631628693,
+                "weights_max_abs_error": 0.004204511642456055
+              }
+            }
+          },
+          {
+            "layer": 3,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0007150415331125259,
+                "output_rmse": 0.0001062040901160799,
+                "output_relative_rmse": 0.01688850411202333,
+                "weights_max_abs_error": 0.0027986913919448853
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0003414168022572994,
+                "output_rmse": 5.426380812423304e-05,
+                "output_relative_rmse": 0.00862899484980759,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0008433964103460312,
+                "output_rmse": 0.0001197266683448106,
+                "output_relative_rmse": 0.019038855551138933,
+                "weights_max_abs_error": 0.0027986913919448853
+              }
+            }
+          },
+          {
+            "layer": 4,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.005171388387680054,
+                "output_rmse": 0.0003368841134943068,
+                "output_relative_rmse": 0.009136713963096751,
+                "weights_max_abs_error": 0.005903422832489014
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0022772103548049927,
+                "output_rmse": 0.0002584051981102675,
+                "output_relative_rmse": 0.007008268680947352,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.005182921886444092,
+                "output_rmse": 0.00042541761649772525,
+                "output_relative_rmse": 0.011537852101380829,
+                "weights_max_abs_error": 0.005903422832489014
+              }
+            }
+          },
+          {
+            "layer": 5,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.004807531833648682,
+                "output_rmse": 0.0003475606208667159,
+                "output_relative_rmse": 0.022961003249447217,
+                "weights_max_abs_error": 0.009265929460525513
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0007688738405704498,
+                "output_rmse": 0.0001180026592919603,
+                "output_relative_rmse": 0.007795645653669001,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0046415627002716064,
+                "output_rmse": 0.00037808113847859204,
+                "output_relative_rmse": 0.02497728950855664,
+                "weights_max_abs_error": 0.009265929460525513
+              }
+            }
+          },
+          {
+            "layer": 6,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.004588380455970764,
+                "output_rmse": 0.00045644506462849677,
+                "output_relative_rmse": 0.01202873826134199,
+                "weights_max_abs_error": 0.006707906723022461
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0013668090105056763,
+                "output_rmse": 0.00024715944891795516,
+                "output_relative_rmse": 0.006513415414561144,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.004595473408699036,
+                "output_rmse": 0.0005283625796437263,
+                "output_relative_rmse": 0.013923987069056497,
+                "weights_max_abs_error": 0.006707906723022461
+              }
+            }
+          },
+          {
+            "layer": 7,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.004874616861343384,
+                "output_rmse": 0.0004435881564859301,
+                "output_relative_rmse": 0.011854756064130386,
+                "weights_max_abs_error": 0.013032257556915283
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0008024722337722778,
+                "output_rmse": 0.00017725941142998636,
+                "output_relative_rmse": 0.004737202857760397,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0049171894788742065,
+                "output_rmse": 0.00047062450903467834,
+                "output_relative_rmse": 0.012577294210478318,
+                "weights_max_abs_error": 0.013032257556915283
+              }
+            }
+          },
+          {
+            "layer": 8,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.007299602031707764,
+                "output_rmse": 0.00047407503006979823,
+                "output_relative_rmse": 0.008230177187209437,
+                "weights_max_abs_error": 0.010058104991912842
+              },
+              "v_only": {
+                "output_max_abs_error": 0.002339562401175499,
+                "output_rmse": 0.00038740073796361685,
+                "output_relative_rmse": 0.006725468572826614,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.007299602031707764,
+                "output_rmse": 0.0006029262440279126,
+                "output_relative_rmse": 0.010467098042345347,
+                "weights_max_abs_error": 0.010058104991912842
+              }
+            }
+          },
+          {
+            "layer": 9,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.009918957948684692,
+                "output_rmse": 0.0008095222874544561,
+                "output_relative_rmse": 0.013285887717734576,
+                "weights_max_abs_error": 0.012774839997291565
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0012232214212417603,
+                "output_rmse": 0.00027478145784698427,
+                "output_relative_rmse": 0.004509715979964096,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.010256975889205933,
+                "output_rmse": 0.0008366070105694234,
+                "output_relative_rmse": 0.013730402459018498,
+                "weights_max_abs_error": 0.012774839997291565
+              }
+            }
+          },
+          {
+            "layer": 10,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.008072122931480408,
+                "output_rmse": 0.0007442192290909588,
+                "output_relative_rmse": 0.015459144382922504,
+                "weights_max_abs_error": 0.014316588640213013
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0010365992784500122,
+                "output_rmse": 0.0002965410822071135,
+                "output_relative_rmse": 0.00615984003921453,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.008205235004425049,
+                "output_rmse": 0.0008041427936404943,
+                "output_relative_rmse": 0.0167038945856849,
+                "weights_max_abs_error": 0.014316588640213013
+              }
+            }
+          },
+          {
+            "layer": 11,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.007590830326080322,
+                "output_rmse": 0.0007387132500298321,
+                "output_relative_rmse": 0.00791996846200539,
+                "weights_max_abs_error": 0.014944985508918762
+              },
+              "v_only": {
+                "output_max_abs_error": 0.001697838306427002,
+                "output_rmse": 0.0004672200884670019,
+                "output_relative_rmse": 0.005009208059182082,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.007670730352401733,
+                "output_rmse": 0.0008799278293736279,
+                "output_relative_rmse": 0.009433972731907216,
+                "weights_max_abs_error": 0.014944985508918762
+              }
+            }
+          },
+          {
+            "layer": 12,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.006759524345397949,
+                "output_rmse": 0.0010044325608760118,
+                "output_relative_rmse": 0.011807406371809924,
+                "weights_max_abs_error": 0.010820358991622925
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0012717992067337036,
+                "output_rmse": 0.0003371300408616662,
+                "output_relative_rmse": 0.003963064866323017,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.006795376539230347,
+                "output_rmse": 0.0010599060915410519,
+                "output_relative_rmse": 0.012459514382794686,
+                "weights_max_abs_error": 0.010820358991622925
+              }
+            }
+          },
+          {
+            "layer": 13,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.007588297128677368,
+                "output_rmse": 0.0010831913677975535,
+                "output_relative_rmse": 0.011995928872975747,
+                "weights_max_abs_error": 0.015749186277389526
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0012705307453870773,
+                "output_rmse": 0.00039305718382820487,
+                "output_relative_rmse": 0.0043529575293814,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0077161043882369995,
+                "output_rmse": 0.0011360927019268274,
+                "output_relative_rmse": 0.01258179085486231,
+                "weights_max_abs_error": 0.015749186277389526
+              }
+            }
+          },
+          {
+            "layer": 14,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.008209586143493652,
+                "output_rmse": 0.001017103553749621,
+                "output_relative_rmse": 0.008318332028630304,
+                "weights_max_abs_error": 0.00969696044921875
+              },
+              "v_only": {
+                "output_max_abs_error": 0.00356491282582283,
+                "output_rmse": 0.0005465816357173026,
+                "output_relative_rmse": 0.004470191368309408,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.009312331676483154,
+                "output_rmse": 0.0011468157172203064,
+                "output_relative_rmse": 0.009379176659369591,
+                "weights_max_abs_error": 0.00969696044921875
+              }
+            }
+          },
+          {
+            "layer": 15,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.007374286651611328,
+                "output_rmse": 0.0010985778644680977,
+                "output_relative_rmse": 0.009189765789981635,
+                "weights_max_abs_error": 0.01690240204334259
+              },
+              "v_only": {
+                "output_max_abs_error": 0.001664578914642334,
+                "output_rmse": 0.0004116131167393178,
+                "output_relative_rmse": 0.0034432044020385826,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.0074582695960998535,
+                "output_rmse": 0.0011894319904968143,
+                "output_relative_rmse": 0.009949773948039352,
+                "weights_max_abs_error": 0.01690240204334259
+              }
+            }
+          },
+          {
+            "layer": 16,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.022261738777160645,
+                "output_rmse": 0.0013537801569327712,
+                "output_relative_rmse": 0.013717926036143344,
+                "weights_max_abs_error": 0.02192908525466919
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0026027262210845947,
+                "output_rmse": 0.0004513573076110333,
+                "output_relative_rmse": 0.004573627505155132,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.02224200963973999,
+                "output_rmse": 0.001435489160940051,
+                "output_relative_rmse": 0.014545887701646222,
+                "weights_max_abs_error": 0.02192908525466919
+              }
+            }
+          },
+          {
+            "layer": 17,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.012078642845153809,
+                "output_rmse": 0.0017152552027255297,
+                "output_relative_rmse": 0.02267842113257909,
+                "weights_max_abs_error": 0.012379348278045654
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0027091652154922485,
+                "output_rmse": 0.000423568970290944,
+                "output_relative_rmse": 0.005600260224651839,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.011553347110748291,
+                "output_rmse": 0.0017467563739046454,
+                "output_relative_rmse": 0.023094917071512424,
+                "weights_max_abs_error": 0.012379348278045654
+              }
+            }
+          },
+          {
+            "layer": 18,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.011544406414031982,
+                "output_rmse": 0.0011811722069978714,
+                "output_relative_rmse": 0.012263347258701344,
+                "weights_max_abs_error": 0.01579493284225464
+              },
+              "v_only": {
+                "output_max_abs_error": 0.001660674810409546,
+                "output_rmse": 0.000357617624104023,
+                "output_relative_rmse": 0.003712912549276789,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.011463567614555359,
+                "output_rmse": 0.0012545691570267081,
+                "output_relative_rmse": 0.013025380331102274,
+                "weights_max_abs_error": 0.01579493284225464
+              }
+            }
+          },
+          {
+            "layer": 19,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.0075078606605529785,
+                "output_rmse": 0.0010669489856809378,
+                "output_relative_rmse": 0.009343188989997028,
+                "weights_max_abs_error": 0.006817460060119629
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0027612894773483276,
+                "output_rmse": 0.0005680260364897549,
+                "output_relative_rmse": 0.004974159665914706,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.007550656795501709,
+                "output_rmse": 0.0011987191392108798,
+                "output_relative_rmse": 0.01049708993952128,
+                "weights_max_abs_error": 0.006817460060119629
+              }
+            }
+          },
+          {
+            "layer": 20,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.019858628511428833,
+                "output_rmse": 0.0017468035221099854,
+                "output_relative_rmse": 0.017728986490619974,
+                "weights_max_abs_error": 0.020453810691833496
+              },
+              "v_only": {
+                "output_max_abs_error": 0.0015170574188232422,
+                "output_rmse": 0.0003361379785928875,
+                "output_relative_rmse": 0.003411594724894529,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.019022107124328613,
+                "output_rmse": 0.001793030882254243,
+                "output_relative_rmse": 0.018198165899248945,
+                "weights_max_abs_error": 0.020453810691833496
+              }
+            }
+          },
+          {
+            "layer": 21,
+            "modes": {
+              "k_only": {
+                "output_max_abs_error": 0.009023025631904602,
+                "output_rmse": 0.0014505517901852727,
+                "output_relative_rmse": 0.008263689545726158,
+                "weights_max_abs_error": 0.012951746582984924
+              },
+              "v_only": {
+                "output_max_abs_error": 0.002623671665787697,
+                "output_rmse": 0.0006055547273717821,
+                "output_relative_rmse": 0.0034498018642327103,
+                "weights_max_abs_error": 0.0
+              },
+              "k_and_v": {
+                "output_max_abs_error": 0.009593494236469269,
+                "output_rmse": 0.0015745662385597825,
+                "output_relative_rmse": 0.008970190966416927,
+                "weights_max_abs_error": 0.012951746582984924
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

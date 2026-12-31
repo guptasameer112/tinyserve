@@ -4,6 +4,29 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## G4b status
+
+[G4b_int8_kv_activations.json](G4b_int8_kv_activations.json) preserves the Colab
+T4 run at `2026-12-31T05:07:37Z`, source `d41a6c2`. All 11 targeted tests
+passed in 5.15 seconds with no skips. The notebook captured one normal FP16
+TinyLlama decode step per prompt, then replayed attention at each of 22 layers
+with FP32 math. It quantized only historical K, V, or both.
+
+| Prompt | K-only relative RMSE | V-only relative RMSE | K+V relative RMSE | Layers with larger K-only RMSE |
+|---|---:|---:|---:|---:|
+| Ordinary question (19 history tokens) | 0.568%-3.245% | 0.431%-1.292% | 0.857%-3.301% | 20 of 22 |
+| Repeated sentence (128 history tokens) | 0.295%-2.296% | 0.341%-0.863% | 0.868%-2.498% | 20 of 22 |
+
+Ranges are across layers within each prompt. Relative RMSE divides output
+error RMS by the original output RMS for that layer. V-only produced zero
+change in attention weights in every replay. K-only and K+V had the same
+maximum weight error in every replay, as expected when their keys match.
+V-only had larger output RMSE in the other two layers per prompt, with no ties.
+
+This makes V-only a candidate for the next end-to-end experiment, not a
+general recommendation. Quantized outputs did not feed later layers. The run
+did not measure token parity, quality, paged cache behavior, or decode speed.
+
 ## G4a status
 
 [G4a_int8_kv_block.json](G4a_int8_kv_block.json) preserves the Colab run at
