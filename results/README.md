@@ -4,6 +4,36 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F3b status
+
+[F3b_cuda_graph_streaming.json](F3b_cuda_graph_streaming.json) preserves the
+Colab T4 run at `2026-12-31T08:40:47Z`, source `982ef3c`, with Triton 3.8.0
+and Transformers 5.24.1. All 50 tests passed in 22.83 seconds with no skips.
+The tests checked token and K/V parity across a block boundary, graph reuse,
+eager fallback, and retry after a sampling error.
+
+The client sent one loopback HTTP request at a time. Both modes used the
+same 29-token prompt and produced the same 32 greedy token IDs and streamed
+text in every run, with EOS stopping disabled. Every graph request replayed
+31 times; the first output came from eager prefill.
+
+| Client metric | Eager median (ms) | Graph median (ms) | Median paired reduction | Graph faster |
+|---|---:|---:|---:|---:|
+| Completion (`[DONE]`) | 1,198.25 | 553.44 | 53.87% | 8/8 |
+| First nonempty text | 54.28 | 52.91 | 0.82% | 5/8 |
+| Median gap between nonempty text chunks | 36.29 | 16.21 | 55.45% | 8/8 |
+
+The completion and chunk-gap gains held across all eight warm pairs. The
+run did not show a clear first-text improvement. The server buffers text,
+so chunk gaps are not inter-token gaps.
+
+First graph setup, including graph-specific warmup, took 131.13 ms and
+increased PyTorch allocated memory by 8,647,680 bytes (8.25 MiB). This delta
+excludes staging buffers allocated earlier and is not peak GPU memory. The
+warm timings exclude setup but include scheduling, metadata copies,
+sampling, and loopback HTTP. They do not measure concurrent throughput
+or remote network latency. Graph decode remains opt-in.
+
 ## F3 status
 
 [F3_cuda_graph_decode.json](F3_cuda_graph_decode.json) preserves the Colab
@@ -25,7 +55,8 @@ Both timed paths used the same model, Triton kernel, and prepared metadata
 for one request with 129 visible tokens. They repeatedly wrote the same
 cache slot. The comparison did not time prefill, input-buffer updates,
 metadata preparation, or scheduling. It does not establish an end-to-end
-generation or serving speedup. The serving engine is unchanged.
+generation or serving speedup. See [F3b](#f3b-status) for the later opt-in
+serving experiment.
 
 ## G4d status
 

@@ -212,9 +212,11 @@ change the serving engine or advance the decode position.
 tests the opt-in `cuda_graph_decode=True` engine path through the streaming
 HTTP API. It requires CUDA FP16 TinyServe Llama with
 `hoist_validation=True` and `attention_backend="triton"`. Only
-single-row decode steps use the graph; all other steps stay eager. The
-notebook checks token and cache parity, then compares client-observed
-completion latency and text chunk gaps. Colab validation is pending.
+single-row decode steps use the graph; all other steps stay eager. All 50
+Colab T4 tests passed. For one loopback streaming request at a time, the
+median paired completion time fell 53.87% with identical greedy tokens and
+streamed text. Time to first text showed no clear improvement. See the
+[F3b results](results/README.md#f3b-status).
 
 [G2: Prompt-lookup speculative decoding](notebooks/G2_prompt_lookup.ipynb)
 is a standalone greedy experiment with the contiguous KV cache. It compares
