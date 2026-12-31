@@ -1,0 +1,840 @@
+{
+  "name": "G4d_int8_paged_decode",
+  "timestamp_utc": "2026-12-31T05:50:19Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "db79edd",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "scope": "synthetic one-layer Triton paged decode; FP16 keys and either FP16 or INT8 values for all visible positions",
+    "triton_version": "3.8.0",
+    "query_heads": 32,
+    "kv_heads": 4,
+    "head_dim": 64,
+    "timing_method": "CUDA events around warmed CUDA graph replays; same buffers, no cache flush; alternating paired order",
+    "pairs_per_case": 12,
+    "launches_per_replay": 32,
+    "test_run": {
+      "stdout": "........................................................................ [ 58%]\n....................................................                     [100%]\n124 passed in 49.02s\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    "cases": [
+      {
+        "requests": 1,
+        "context_tokens_including_query": 127,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 8,
+        "storage": {
+          "fp16_bytes": 131072,
+          "int8_v_bytes": 100352,
+          "scale_bytes": 2048,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.0029296875,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 106.04699701070786,
+            "median_us": 106.3074991106987,
+            "max_us": 106.45300149917603
+          },
+          "int8_v": {
+            "min_us": 109.95099693536758,
+            "median_us": 110.17849668860435,
+            "max_us": 110.3999987244606
+          }
+        },
+        "paired_latency_reduction_fraction": -0.037054569283117456,
+        "int8_v_faster_pairs": 0,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 106.41899704933167,
+            "int8_v_us": 110.04500091075897
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 106.13200068473816,
+            "int8_v_us": 110.07600277662277
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 106.04699701070786,
+            "int8_v_us": 110.1439967751503
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 106.07200115919113,
+            "int8_v_us": 109.95099693536758
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 106.05300217866898,
+            "int8_v_us": 109.97500270605087
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 106.27900063991547,
+            "int8_v_us": 110.00999808311462
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 106.04900121688843,
+            "int8_v_us": 110.21299660205841
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 106.45300149917603,
+            "int8_v_us": 110.29600352048874
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 106.38699680566788,
+            "int8_v_us": 110.33900082111359
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 106.43800348043442,
+            "int8_v_us": 110.31600087881088
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 106.41299933195114,
+            "int8_v_us": 110.3999987244606
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 106.33599758148193,
+            "int8_v_us": 110.2840006351471
+          }
+        ]
+      },
+      {
+        "requests": 1,
+        "context_tokens_including_query": 511,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 32,
+        "storage": {
+          "fp16_bytes": 524288,
+          "int8_v_bytes": 401408,
+          "scale_bytes": 8192,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.001617431640625,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 257.0579946041107,
+            "median_us": 336.7685079574585,
+            "max_us": 412.418007850647
+          },
+          "int8_v": {
+            "min_us": 348.41498732566833,
+            "median_us": 348.60798716545105,
+            "max_us": 427.5839924812317
+          }
+        },
+        "paired_latency_reduction_fraction": -0.03524693705606219,
+        "int8_v_faster_pairs": 1,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 412.418007850647,
+            "int8_v_us": 427.5839924812317
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 412.3460054397583,
+            "int8_v_us": 427.45599150657654
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 412.2140109539032,
+            "int8_v_us": 383.0060064792633
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 336.70398592948914,
+            "int8_v_us": 348.5350012779236
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 336.5969955921173,
+            "int8_v_us": 348.48999977111816
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 336.7930054664612,
+            "int8_v_us": 348.7519919872284
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 336.7669880390167,
+            "int8_v_us": 348.60798716545105
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 336.7680013179779,
+            "int8_v_us": 348.41498732566833
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 336.7690145969391,
+            "int8_v_us": 348.60798716545105
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 336.89799904823303,
+            "int8_v_us": 348.5420048236847
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 336.6889953613281,
+            "int8_v_us": 348.6439883708954
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 257.0579946041107,
+            "int8_v_us": 348.5429883003235
+          }
+        ]
+      },
+      {
+        "requests": 1,
+        "context_tokens_including_query": 2047,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 128,
+        "storage": {
+          "fp16_bytes": 2097152,
+          "int8_v_bytes": 1605632,
+          "scale_bytes": 32768,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.00103759765625,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 607.4609756469727,
+            "median_us": 607.9235076904297,
+            "max_us": 614.0260100364685
+          },
+          "int8_v": {
+            "min_us": 626.7330050468445,
+            "median_us": 627.5430023670197,
+            "max_us": 633.7050199508667
+          }
+        },
+        "paired_latency_reduction_fraction": -0.03208902974195704,
+        "int8_v_faster_pairs": 0,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 614.0260100364685,
+            "int8_v_us": 633.7050199508667
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 607.6859831809998,
+            "int8_v_us": 630.6939721107483
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 607.8090071678162,
+            "int8_v_us": 626.8159747123718
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 607.4609756469727,
+            "int8_v_us": 626.7330050468445
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 607.5519919395447,
+            "int8_v_us": 627.0719766616821
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 613.5039925575256,
+            "int8_v_us": 630.4500102996826
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 613.2379770278931,
+            "int8_v_us": 633.3439946174622
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 611.5890145301819,
+            "int8_v_us": 633.126974105835
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 607.8720092773438,
+            "int8_v_us": 627.6320219039917
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 607.9750061035156,
+            "int8_v_us": 627.3360252380371
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 607.9919934272766,
+            "int8_v_us": 627.4539828300476
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 607.4910163879395,
+            "int8_v_us": 627.3499727249146
+          }
+        ]
+      },
+      {
+        "requests": 4,
+        "context_tokens_including_query": 127,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 32,
+        "storage": {
+          "fp16_bytes": 524288,
+          "int8_v_bytes": 401408,
+          "scale_bytes": 8192,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.0037841796875,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 39.84500095248222,
+            "median_us": 39.872001856565475,
+            "max_us": 40.03699868917465
+          },
+          "int8_v": {
+            "min_us": 41.02399945259094,
+            "median_us": 41.07300005853176,
+            "max_us": 41.21600091457367
+          }
+        },
+        "paired_latency_reduction_fraction": -0.029775443944336066,
+        "int8_v_faster_pairs": 0,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 39.98100012540817,
+            "int8_v_us": 41.21600091457367
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 39.98100012540817,
+            "int8_v_us": 41.21100157499313
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 40.03699868917465,
+            "int8_v_us": 41.140999644994736
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 39.87700119614601,
+            "int8_v_us": 41.02399945259094
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 39.8700013756752,
+            "int8_v_us": 41.02399945259094
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 39.84500095248222,
+            "int8_v_us": 41.04600101709366
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 39.85999897122383,
+            "int8_v_us": 41.0429984331131
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 39.87099975347519,
+            "int8_v_us": 41.085001081228256
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 39.872001856565475,
+            "int8_v_us": 41.02399945259094
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 39.872001856565475,
+            "int8_v_us": 41.15799814462662
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 39.96400162577629,
+            "int8_v_us": 41.088998317718506
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 39.8700013756752,
+            "int8_v_us": 41.060999035835266
+          }
+        ]
+      },
+      {
+        "requests": 4,
+        "context_tokens_including_query": 511,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 128,
+        "storage": {
+          "fp16_bytes": 2097152,
+          "int8_v_bytes": 1605632,
+          "scale_bytes": 32768,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.0018157958984375,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 153.6639928817749,
+            "median_us": 153.87200564146042,
+            "max_us": 155.38200736045837
+          },
+          "int8_v": {
+            "min_us": 158.22499990463257,
+            "median_us": 158.66000205278397,
+            "max_us": 159.8220020532608
+          }
+        },
+        "paired_latency_reduction_fraction": -0.029796462588727923,
+        "int8_v_faster_pairs": 0,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 153.8189947605133,
+            "int8_v_us": 158.3539992570877
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 153.6639928817749,
+            "int8_v_us": 158.39999914169312
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 153.85699272155762,
+            "int8_v_us": 159.29999947547913
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 153.8580060005188,
+            "int8_v_us": 158.6650013923645
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 153.73800694942474,
+            "int8_v_us": 158.3459973335266
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 153.73000502586365,
+            "int8_v_us": 158.31300616264343
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 153.88600528240204,
+            "int8_v_us": 158.22499990463257
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 155.25299310684204,
+            "int8_v_us": 158.65500271320343
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 155.20000457763672,
+            "int8_v_us": 159.8220020532608
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 155.1630049943924,
+            "int8_v_us": 159.743994474411
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 155.38200736045837,
+            "int8_v_us": 159.72499549388885
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 155.08000552654266,
+            "int8_v_us": 159.743994474411
+          }
+        ]
+      },
+      {
+        "requests": 4,
+        "context_tokens_including_query": 2047,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 512,
+        "storage": {
+          "fp16_bytes": 8388608,
+          "int8_v_bytes": 6422528,
+          "scale_bytes": 131072,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.00087738037109375,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 651.7360210418701,
+            "median_us": 652.0735025405884,
+            "max_us": 654.5090079307556
+          },
+          "int8_v": {
+            "min_us": 662.2080206871033,
+            "median_us": 662.5975072383881,
+            "max_us": 662.975013256073
+          }
+        },
+        "paired_latency_reduction_fraction": -0.016065459389835723,
+        "int8_v_faster_pairs": 0,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 654.5090079307556,
+            "int8_v_us": 662.975013256073
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 652.4329781532288,
+            "int8_v_us": 662.7839803695679
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 652.2060036659241,
+            "int8_v_us": 662.8249883651733
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 652.1790027618408,
+            "int8_v_us": 662.6549959182739
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 652.3330211639404,
+            "int8_v_us": 662.5919938087463
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 651.9680023193359,
+            "int8_v_us": 662.4640226364136
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 651.7360210418701,
+            "int8_v_us": 662.2080206871033
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 651.9569754600525,
+            "int8_v_us": 662.2329950332642
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 651.9349813461304,
+            "int8_v_us": 662.5509858131409
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 651.8610119819641,
+            "int8_v_us": 662.4370217323303
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 651.9129872322083,
+            "int8_v_us": 662.7200245857239
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 652.1890163421631,
+            "int8_v_us": 662.6030206680298
+          }
+        ]
+      },
+      {
+        "requests": 16,
+        "context_tokens_including_query": 127,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 128,
+        "storage": {
+          "fp16_bytes": 2097152,
+          "int8_v_bytes": 1605632,
+          "scale_bytes": 32768,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.0037841796875,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 70.78400254249573,
+            "median_us": 73.5040009021759,
+            "max_us": 75.77600330114365
+          },
+          "int8_v": {
+            "min_us": 72.7040022611618,
+            "median_us": 74.89649951457977,
+            "max_us": 77.65199989080429
+          }
+        },
+        "paired_latency_reduction_fraction": -0.02705410361337679,
+        "int8_v_faster_pairs": 0,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 71.05600088834763,
+            "int8_v_us": 72.7740004658699
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 70.79800218343735,
+            "int8_v_us": 72.71300256252289
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 70.78400254249573,
+            "int8_v_us": 72.89600372314453
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 70.90900093317032,
+            "int8_v_us": 72.87599891424179
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 70.78400254249573,
+            "int8_v_us": 72.7040022611618
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 73.54000210762024,
+            "int8_v_us": 74.33699816465378
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 73.46799969673157,
+            "int8_v_us": 75.45600086450577
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 73.55800271034241,
+            "int8_v_us": 75.58699697256088
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 73.59199970960617,
+            "int8_v_us": 75.49700140953064
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 75.65099745988846,
+            "int8_v_us": 75.86000114679337
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 75.54300129413605,
+            "int8_v_us": 77.65199989080429
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 75.77600330114365,
+            "int8_v_us": 77.6280015707016
+          }
+        ]
+      },
+      {
+        "requests": 16,
+        "context_tokens_including_query": 511,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 512,
+        "storage": {
+          "fp16_bytes": 8388608,
+          "int8_v_bytes": 6422528,
+          "scale_bytes": 131072,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.00225830078125,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 303.4290075302124,
+            "median_us": 314.64099884033203,
+            "max_us": 318.9760148525238
+          },
+          "int8_v": {
+            "min_us": 308.03200602531433,
+            "median_us": 318.48499178886414,
+            "max_us": 323.64800572395325
+          }
+        },
+        "paired_latency_reduction_fraction": -0.013249755086829684,
+        "int8_v_faster_pairs": 0,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 303.4290075302124,
+            "int8_v_us": 308.03200602531433
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 313.05599212646484,
+            "int8_v_us": 315.90399146080017
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 312.8319978713989,
+            "int8_v_us": 317.1199858188629
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 313.4720027446747,
+            "int8_v_us": 317.1040117740631
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 312.7169907093048,
+            "int8_v_us": 316.7079985141754
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 313.1519854068756,
+            "int8_v_us": 316.7960047721863
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 317.1199858188629,
+            "int8_v_us": 323.4499990940094
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 318.9760148525238,
+            "int8_v_us": 323.4559893608093
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 318.897008895874,
+            "int8_v_us": 323.5200047492981
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 318.9510107040405,
+            "int8_v_us": 323.64800572395325
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 316.1129951477051,
+            "int8_v_us": 320.10701298713684
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 315.8099949359894,
+            "int8_v_us": 319.84999775886536
+          }
+        ]
+      },
+      {
+        "requests": 16,
+        "context_tokens_including_query": 2047,
+        "seed": 42,
+        "block_size": 16,
+        "allocated_blocks": 2048,
+        "storage": {
+          "fp16_bytes": 33554432,
+          "int8_v_bytes": 25690112,
+          "scale_bytes": 524288,
+          "reduction_fraction": 0.234375
+        },
+        "max_abs_error_vs_fp16": 0.000946044921875,
+        "timing_us_per_launch": {
+          "fp16": {
+            "min_us": 1255.3260326385498,
+            "median_us": 1264.6744847297668,
+            "max_us": 1279.2739868164062
+          },
+          "int8_v": {
+            "min_us": 1269.9129581451416,
+            "median_us": 1282.3514938354492,
+            "max_us": 1293.6320304870605
+          }
+        },
+        "paired_latency_reduction_fraction": -0.012458609428946499,
+        "int8_v_faster_pairs": 0,
+        "pairs": [
+          {
+            "first": "fp16",
+            "fp16_us": 1257.606029510498,
+            "int8_v_us": 1282.3679447174072
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 1258.0480575561523,
+            "int8_v_us": 1270.3360319137573
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 1265.6069993972778,
+            "int8_v_us": 1282.3699712753296
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 1263.86296749115,
+            "int8_v_us": 1270.0159549713135
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 1279.2739868164062,
+            "int8_v_us": 1289.8069620132446
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 1259.41002368927,
+            "int8_v_us": 1269.9129581451416
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 1265.800952911377,
+            "int8_v_us": 1282.3350429534912
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 1255.3260326385498,
+            "int8_v_us": 1270.2080011367798
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 1279.1080474853516,
+            "int8_v_us": 1287.8270149230957
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 1259.5560550689697,
+            "int8_v_us": 1282.8079462051392
+          },
+          {
+            "first": "fp16",
+            "fp16_us": 1274.2300033569336,
+            "int8_v_us": 1293.6320304870605
+          },
+          {
+            "first": "int8_v",
+            "fp16_us": 1265.4860019683838,
+            "int8_v_us": 1282.2730541229248
+          }
+        ]
+      }
+    ]
+  }
+}

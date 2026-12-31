@@ -236,9 +236,10 @@ not enable this cache.
 
 [G4d: INT8 values in paged decode](notebooks/G4d_int8_paged_decode.ipynb)
 compares FP16 and INT8-V versions of the same Triton attention kernel on
-synthetic TinyLlama-shaped inputs. It checks correctness before paired T4
-timing. Runtime validation is pending; the serving engine still uses its
-existing cache paths.
+synthetic TinyLlama-shaped inputs. All 124 Colab T4 tests passed. INT8-V
+used 23.4375% less allocated KV storage, but median paired kernel latency
+rose 1.25%-3.71% across nine workloads. See the
+[G4d results](results/README.md#g4d-status). The serving cache is unchanged.
 
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026

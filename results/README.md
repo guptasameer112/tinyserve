@@ -4,6 +4,39 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## G4d status
+
+[G4d_int8_paged_decode.json](G4d_int8_paged_decode.json) preserves the Colab
+T4 run at `2026-12-31T05:50:19Z`, source `db79edd`, with Triton 3.8.0. All
+124 tests passed in 49.02 seconds with no skips. The INT8-V correctness tests
+compared against a separate FP64 CPU reference using the same reconstructed
+values. The maximum absolute output difference from the unquantized FP16
+baseline across the nine timed cases was 0.00378418.
+
+| Requests | Visible tokens per request | FP16 median (us) | INT8-V median (us) | Median paired latency increase |
+|---:|---:|---:|---:|---:|
+| 1 | 127 | 106.31 | 110.18 | 3.71% |
+| 1 | 511 | 336.77 | 348.61 | 3.52% |
+| 1 | 2,047 | 607.92 | 627.54 | 3.21% |
+| 4 | 127 | 39.87 | 41.07 | 2.98% |
+| 4 | 511 | 153.87 | 158.66 | 2.98% |
+| 4 | 2,047 | 652.07 | 662.60 | 1.61% |
+| 16 | 127 | 73.50 | 74.90 | 2.71% |
+| 16 | 511 | 314.64 | 318.48 | 1.32% |
+| 16 | 2,047 | 1,264.67 | 1,282.35 | 1.25% |
+
+Allocated KV tensor storage fell **23.4375%** in every case, including the FP32
+scales. INT8-V was faster in only 1 of 108 pairs. The paired increase is the
+median of the 12 relative changes, not a ratio of medians. Absolute times
+varied across workloads, and the single-request 511-token case also showed
+variation within its pairs. Compare formats within each case.
+
+This was a synthetic, one-layer benchmark with warmed CUDA graphs and
+repeated access to the same buffers. It measured the net effect of smaller
+storage plus reconstruction, not the cost of either separately. It did not
+measure cache writes, peak memory, or end-to-end decode. The serving cache
+is unchanged.
+
 ## G4c status
 
 [G4c_int8_value_generation.json](G4c_int8_value_generation.json) preserves
