@@ -1,12 +1,12 @@
 {
-  "source_commit": "c99c6c67741884cc1bfe4c4da7b04a5707c1d239",
-  "chapter_count": 26,
+  "source_commit": "3b6935068c06665ed35ee3a323fb35865249bc16",
+  "chapter_count": 27,
   "tools": {
     "pandoc": "3.13",
     "typst": "0.15.1"
   },
   "sources": {
-    "docs/guide/README.md": "5875c405c83d0e4ca38b310af0e2847c810e057d68e697453e3a305530799787",
+    "docs/guide/README.md": "c12ae08de7c56b1aa452e73c36beac19bb2f90660da1ac2d54d51f74a04678ac",
     "docs/guide/01-tokens-tensors-logits.md": "0d2ff42e48fd86d525f0275303e4ec61f431fa2a15320d1226e77cb32d90b33a",
     "docs/guide/02-gpu-roofline.md": "7ac7bbe6bc035570520f15347907c22e48a3cdb388392df0b81ce162818e3007",
     "docs/guide/03-hf-baseline.md": "6d706951c3f358a0e05a0f2e91da6d3e12bd8896c1157a25711116057ca9bda6",
@@ -25,7 +25,7 @@
     "docs/guide/16-flattened-batching.md": "7ca740e496d58b69435f6c19c31fc2b0e78bf634996e73a47318ef7a5b06fadb",
     "docs/guide/17-paged-kv-cache.md": "11623b120e07f77738bba92d859b1e38c1de126d21ef62104cbcdef2beb2936b",
     "docs/guide/18-block-manager.md": "b74193de4870dd14ec31a59d6ed8f8bd35f305393b65085c53c7dd534779b256",
-    "docs/guide/19-continuous-batching.md": "3bc8f5fb37cc9eab6e3c3e470fa263bb9697a4898fd4402c23df65a72cc2fd76",
+    "docs/guide/19-continuous-batching.md": "54501e34095cda27d853eb87ba0bd1545089a7924f00d105c363fe482e9b2798",
     "docs/guide/20-engine-loop.md": "49f0d92f3ebaff5faf4ddc7e255666560ae1d745d47a94d00ecbc8b23284991d",
     "docs/guide/21-streaming-server.md": "b8b396428b6bbddd6eaf416a7c83859be58fe3ecab55a7fc223e0cd81801a432",
     "docs/guide/22-engine-vs-hf.md": "c1897dc535e95bdc6b133b87d0ecc6f48d4773fa0296b07d5587545c5ae981e9",
@@ -33,9 +33,10 @@
     "docs/guide/24-decode-speed.md": "1bd4f92de2524282c2b759dd65a02a7168ae0b669b7d49348e94bd98539b981f",
     "docs/guide/25-ablation-mbu.md": "855c014a6cea3fc4420b8529e62099ecd9039ff51d7595c8b750f41a084f94a9",
     "docs/guide/26-prefill-sdpa.md": "d88b1a8448c040609091da43051558ece86b5300fa5a491f5eb4d4593ea07e25",
+    "docs/guide/27-kv-cache-timeline.md": "efd10102552b589e96859dcd9a45da79adf06da1a76afafa30c59279cdc3dd44",
     "docs/CORE_REVIEW.md": "44cfb4b322126723dfd4d4c2d0ce2510fe411ce9c17977729976bd30c0bbfa57",
     "docs/guide/pdf.typ": "1ddda5957a881e11a2f30d2d6364e905fae447d7c5c2312e130acba0bc90cda3",
     "docs/guide/img/A2_roofline.png": "958e52e4f9528780f67d6189b055abc1a9e7b137b35a42cbf534f2ae4786e0b9"
   },
-  "pdf_sha256": "e771fd33c3efe9f29520e44f586c715fb58104159b044111612de919a3356a48"
+  "pdf_sha256": "62e24101d14e0f96e2d6ac38898f3229bc0a55d1b27be0ae1bb6f9e5a099624a"
 }
