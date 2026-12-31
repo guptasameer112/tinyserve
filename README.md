@@ -208,6 +208,14 @@ for both tested input tokens and cut median paired latency by 56.02%.
 See the [F3 results](results/README.md#f3-status). The benchmark does not
 change the serving engine or advance the decode position.
 
+[F3b: CUDA graph streaming](notebooks/F3b_cuda_graph_streaming.ipynb)
+tests the opt-in `cuda_graph_decode=True` engine path through the streaming
+HTTP API. It requires CUDA FP16 TinyServe Llama with
+`hoist_validation=True` and `attention_backend="triton"`. Only
+single-row decode steps use the graph; all other steps stay eager. The
+notebook checks token and cache parity, then compares client-observed
+completion latency and text chunk gaps. Colab validation is pending.
+
 [G2: Prompt-lookup speculative decoding](notebooks/G2_prompt_lookup.ipynb)
 is a standalone greedy experiment with the contiguous KV cache. It compares
 one-token decode with prompt-sourced drafts on a repeated prompt and an

@@ -46,7 +46,7 @@ class InferenceEngine:
     """
     def __init__(self, model, kv_budget_bytes, block_size=16, max_batch_tokens=128,
                  prefix_caching=False, hoist_validation=False, attention_backend="gather",
-                 *, prefill_backend="reference"):
+                 *, prefill_backend="reference", cuda_graph_decode=False):
         if model.training:
             raise ValueError("engine requires a model in eval mode")
         max_batch_tokens = _positive_integer("max_batch_tokens", max_batch_tokens)
@@ -63,6 +63,10 @@ class InferenceEngine:
         if prefill_backend != "reference":
             cache_options["prefill_backend"] = prefill_backend
         self.cache = model.new_managed_paged_cache(self.memory_budget.num_blocks, block_size, **cache_options)
+        self._graph_decode = None
+        if cuda_graph_decode:
+            from tinyserve.engine.cuda_graph_decode import SingleDecodeGraph
+            self._graph_decode = SingleDecodeGraph(model, self.cache)
         self.scheduler = Scheduler(
             self.cache, max_batch_tokens,
             (lambda owner, limit: self._requests[owner].ids[:limit].tolist()) if prefix_caching else None,
@@ -81,7 +85,7 @@ class InferenceEngine:
     @classmethod
     def from_available_memory(cls, model, reserve_bytes, block_size=16, max_batch_tokens=128,
                               prefix_caching=False, hoist_validation=False, attention_backend="gather",
-                              *, prefill_backend="reference"):
+                              *, prefill_backend="reference", cuda_graph_decode=False):
         """CUDA only: sample driver free bytes AFTER loading weights, minus explicit headroom.
 
         Headroom covers activations, logits, gather temporaries and other users.
@@ -94,8 +98,9 @@ class InferenceEngine:
         free_bytes, _ = torch.cuda.mem_get_info(device)
         if reserve_bytes >= free_bytes:
             raise ValueError("workspace reserve leaves no free memory for KV blocks")
+        graph_options = {"cuda_graph_decode": True} if cuda_graph_decode else {}
         return cls(model, free_bytes - reserve_bytes, block_size, max_batch_tokens, prefix_caching,
-                   hoist_validation, attention_backend, prefill_backend=prefill_backend)
+                   hoist_validation, attention_backend, prefill_backend=prefill_backend, **graph_options)
 
     def _check_model(self):
         if self._closed:
@@ -187,9 +192,11 @@ class InferenceEngine:
                                    for item in plan.work])
             owners = torch.cat([positions.new_full((item.end - item.start,), item.request_id)
                                 for item in plan.work])
-            self._pending_logits = self.model(
-                ids, positions, AttentionMetadata(positions, owners, paged_cache=self.cache),
-            )
+            metadata = AttentionMetadata(positions, owners, paged_cache=self.cache)
+            if self._graph_decode is not None and plan.num_tokens == 1 and plan.work[0].phase == "decode":
+                self._pending_logits = self._graph_decode.forward(ids, metadata)
+            else:
+                self._pending_logits = self.model(ids, positions, metadata)
         logits = self._pending_logits
         vocab = self.model.get_input_embeddings().num_embeddings
         if (not isinstance(logits, torch.Tensor) or logits.shape != (plan.num_tokens, vocab)
@@ -253,6 +260,7 @@ class InferenceEngine:
             return
         self._closed = True
         self._pending_logits = None
+        self._graph_decode = None
         for owner in tuple(self.cache.block_tables):
             self.cache.release_request(owner)
         for request in self._requests.values():

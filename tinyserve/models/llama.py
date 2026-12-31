@@ -93,6 +93,10 @@ class LlamaModel(nn.Module):
         self.norm = RMSNorm(config.hidden_size, config.rms_norm_eps, device=device, dtype=dtype)
 
     def forward(self, input_ids, positions, attention_metadata):
+        self._validate_inputs(input_ids, positions, attention_metadata)
+        return self._forward_prevalidated(input_ids, attention_metadata)
+
+    def _validate_inputs(self, input_ids, positions, attention_metadata):
         if input_ids.ndim != 1 or input_ids.numel() == 0 or input_ids.dtype not in (torch.int32, torch.int64):
             raise ValueError("input_ids must be a nonempty integer (N,) tensor")
         if input_ids.device != self.embed_tokens.weight.device:
@@ -107,7 +111,6 @@ class LlamaModel(nn.Module):
                 or attention_metadata.positions.dtype != positions.dtype
                 or not torch.equal(attention_metadata.positions, positions)):
             raise ValueError("explicit positions and attention_metadata.positions must agree")
-        return self._forward_prevalidated(input_ids, attention_metadata)
 
     def _forward_prevalidated(self, input_ids, attention_metadata):
         """Run decoder math with already validated inputs and prepared attention metadata."""
