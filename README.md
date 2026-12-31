@@ -215,6 +215,11 @@ allocator with scripted model work on CPU. All five targeted Colab tests passed.
 See the [G3 results](results/README.md#g3-status) and the
 [worked timeline](docs/guide/27-kv-cache-timeline.md).
 
+[G4a: INT8 KV block prototype](notebooks/G4a_int8_kv_block.ipynb) compares
+FP16 storage with INT8 codes and per-vector FP32 scales. It checks storage and
+attention error on CPU, without changing the engine or timing decode.
+Colab validation is pending.
+
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
 refresh adds [prefill profiling and SDPA](docs/guide/26-prefill-sdpa.md) alongside
