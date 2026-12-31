@@ -4,6 +4,20 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## G3 status
+
+[G3_kv_visualizer.json](G3_kv_visualizer.json) preserves the Colab run at
+`2026-12-31T04:08:15Z`, source `c3fac9b`. All five targeted tests passed in
+2.57 seconds with no skips. Colab reported a Tesla T4, but the trace used
+CPU tensors only. It simulated successful forwards by committing cache
+lengths; it did not compute KV values or measure inference performance.
+
+The ten snapshots show B reusing two committed positions from A's block `0`.
+When B finishes, its private block becomes empty while block `0` stays live
+for A. After A finishes, C takes the two empty blocks first and evicts the
+two cached blocks, getting table `[2, 3, 1, 0]` with no prefix hit. The
+[guide walkthrough](../docs/guide/27-kv-cache-timeline.md) shows the full timeline.
+
 ## G2 status
 
 [G2_prompt_lookup.json](G2_prompt_lookup.json) preserves the Colab T4 run at

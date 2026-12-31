@@ -1,0 +1,696 @@
+{
+  "name": "G3_kv_visualizer",
+  "timestamp_utc": "2026-12-31T04:08:15Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "c3fac9b",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "scope": "CPU metadata trace; model forwards and KV writes simulated by committing lengths",
+    "test_run": {
+      "stdout": ".....                                                                    [100%]\n5 passed in 2.57s\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    "trace": {
+      "block_size": 2,
+      "num_blocks": 4,
+      "input_token_ids": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          8
+        ],
+        [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      ],
+      "snapshots": [
+        {
+          "label": "Initial pool",
+          "requests": [],
+          "blocks": [
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "reused_tokens": 0,
+          "work": []
+        },
+        {
+          "label": "A prefill: schedule",
+          "requests": [
+            {
+              "id": 0,
+              "status": "running",
+              "table": [
+                0,
+                1
+              ],
+              "committed": 0,
+              "capacity": 4
+            }
+          ],
+          "blocks": [
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [
+            2,
+            3
+          ],
+          "reused_tokens": 0,
+          "work": [
+            {
+              "request_id": 0,
+              "start": 0,
+              "end": 3,
+              "phase": "prefill"
+            }
+          ]
+        },
+        {
+          "label": "A prefill: complete",
+          "requests": [
+            {
+              "id": 0,
+              "status": "running",
+              "table": [
+                0,
+                1
+              ],
+              "committed": 3,
+              "capacity": 4
+            }
+          ],
+          "blocks": [
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": true
+            },
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [
+            2,
+            3
+          ],
+          "reused_tokens": 0,
+          "work": [
+            {
+              "request_id": 0,
+              "start": 0,
+              "end": 3,
+              "phase": "prefill"
+            }
+          ]
+        },
+        {
+          "label": "A decode, B shares: schedule",
+          "requests": [
+            {
+              "id": 0,
+              "status": "running",
+              "table": [
+                0,
+                1
+              ],
+              "committed": 3,
+              "capacity": 4
+            },
+            {
+              "id": 1,
+              "status": "running",
+              "table": [
+                0,
+                2
+              ],
+              "committed": 2,
+              "capacity": 4
+            }
+          ],
+          "blocks": [
+            {
+              "state": "shared",
+              "owners": [
+                0,
+                1
+              ],
+              "refs": 2,
+              "indexed": true
+            },
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "live",
+              "owners": [
+                1
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [
+            3
+          ],
+          "reused_tokens": 2,
+          "work": [
+            {
+              "request_id": 0,
+              "start": 3,
+              "end": 4,
+              "phase": "decode"
+            },
+            {
+              "request_id": 1,
+              "start": 2,
+              "end": 3,
+              "phase": "prefill"
+            }
+          ]
+        },
+        {
+          "label": "A decode, B shares: commit",
+          "requests": [
+            {
+              "id": 0,
+              "status": "running",
+              "table": [
+                0,
+                1
+              ],
+              "committed": 4,
+              "capacity": 4
+            },
+            {
+              "id": 1,
+              "status": "running",
+              "table": [
+                0,
+                2
+              ],
+              "committed": 3,
+              "capacity": 4
+            }
+          ],
+          "blocks": [
+            {
+              "state": "shared",
+              "owners": [
+                0,
+                1
+              ],
+              "refs": 2,
+              "indexed": true
+            },
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": true
+            },
+            {
+              "state": "live",
+              "owners": [
+                1
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [
+            3
+          ],
+          "reused_tokens": 2,
+          "work": [
+            {
+              "request_id": 0,
+              "start": 3,
+              "end": 4,
+              "phase": "decode"
+            },
+            {
+              "request_id": 1,
+              "start": 2,
+              "end": 3,
+              "phase": "prefill"
+            }
+          ]
+        },
+        {
+          "label": "A decode, B shares: complete",
+          "requests": [
+            {
+              "id": 0,
+              "status": "running",
+              "table": [
+                0,
+                1
+              ],
+              "committed": 4,
+              "capacity": 4
+            },
+            {
+              "id": 1,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            }
+          ],
+          "blocks": [
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": true
+            },
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": true
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [
+            2,
+            3
+          ],
+          "reused_tokens": 2,
+          "work": [
+            {
+              "request_id": 0,
+              "start": 3,
+              "end": 4,
+              "phase": "decode"
+            },
+            {
+              "request_id": 1,
+              "start": 2,
+              "end": 3,
+              "phase": "prefill"
+            }
+          ]
+        },
+        {
+          "label": "A grows and finishes: schedule",
+          "requests": [
+            {
+              "id": 0,
+              "status": "running",
+              "table": [
+                0,
+                1,
+                2
+              ],
+              "committed": 4,
+              "capacity": 6
+            },
+            {
+              "id": 1,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            }
+          ],
+          "blocks": [
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": true
+            },
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": true
+            },
+            {
+              "state": "live",
+              "owners": [
+                0
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [
+            3
+          ],
+          "reused_tokens": 2,
+          "work": [
+            {
+              "request_id": 0,
+              "start": 4,
+              "end": 5,
+              "phase": "decode"
+            }
+          ]
+        },
+        {
+          "label": "A grows and finishes: complete",
+          "requests": [
+            {
+              "id": 0,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            },
+            {
+              "id": 1,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            }
+          ],
+          "blocks": [
+            {
+              "state": "cached",
+              "owners": [],
+              "refs": 0,
+              "indexed": true
+            },
+            {
+              "state": "cached",
+              "owners": [],
+              "refs": 0,
+              "indexed": true
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            },
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "reused_tokens": 2,
+          "work": [
+            {
+              "request_id": 0,
+              "start": 4,
+              "end": 5,
+              "phase": "decode"
+            }
+          ]
+        },
+        {
+          "label": "C needs four blocks: schedule",
+          "requests": [
+            {
+              "id": 0,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            },
+            {
+              "id": 1,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            },
+            {
+              "id": 2,
+              "status": "running",
+              "table": [
+                2,
+                3,
+                1,
+                0
+              ],
+              "committed": 0,
+              "capacity": 8
+            }
+          ],
+          "blocks": [
+            {
+              "state": "live",
+              "owners": [
+                2
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "live",
+              "owners": [
+                2
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "live",
+              "owners": [
+                2
+              ],
+              "refs": 1,
+              "indexed": false
+            },
+            {
+              "state": "live",
+              "owners": [
+                2
+              ],
+              "refs": 1,
+              "indexed": false
+            }
+          ],
+          "allocation_order": [],
+          "reused_tokens": 2,
+          "work": [
+            {
+              "request_id": 2,
+              "start": 0,
+              "end": 7,
+              "phase": "prefill"
+            }
+          ]
+        },
+        {
+          "label": "C needs four blocks: complete",
+          "requests": [
+            {
+              "id": 0,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            },
+            {
+              "id": 1,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            },
+            {
+              "id": 2,
+              "status": "finished",
+              "table": [],
+              "committed": 0,
+              "capacity": 0
+            }
+          ],
+          "blocks": [
+            {
+              "state": "empty",
+              "owners": [],
+              "refs": 0,
+              "indexed": false
+            },
+            {
+              "state": "cached",
+              "owners": [],
+              "refs": 0,
+              "indexed": true
+            },
+            {
+              "state": "cached",
+              "owners": [],
+              "refs": 0,
+              "indexed": true
+            },
+            {
+              "state": "cached",
+              "owners": [],
+              "refs": 0,
+              "indexed": true
+            }
+          ],
+          "allocation_order": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "reused_tokens": 2,
+          "work": [
+            {
+              "request_id": 2,
+              "start": 0,
+              "end": 7,
+              "phase": "prefill"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
