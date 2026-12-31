@@ -25,8 +25,8 @@ def test_graph_advances_across_a_block_and_reuses_capture_for_next_request():
             assert graph.step() == eager.step()
             assert dict(graph.cache.lengths) == dict(eager.cache.lengths)
             if step < 4:
-                expected = committed_kv(eager)[owner]
-                actual = committed_kv(graph)[owner]
+                expected = committed_kv(eager.cache)[owner]
+                actual = committed_kv(graph.cache)[owner]
                 for result, reference in zip(actual, expected):
                     torch.testing.assert_close(result, reference, atol=2e-3, rtol=2e-3)
             if step == 2 and owner == 0:

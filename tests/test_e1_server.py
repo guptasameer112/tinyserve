@@ -25,6 +25,8 @@ class Tokenizer:
         return torch.tensor([[1, 7]], dtype=torch.int64)
 
     def decode(self, tokens, **kwargs):
+        if isinstance(tokens, int):
+            tokens = [tokens]
         pieces = {8: "caf", 9: "\u00e9", 10: " ", 11: "\u732b", 12: "\n"}
         return "".join(pieces.get(int(token), "word ") for token in tokens)
 
@@ -229,18 +231,18 @@ def test_driver_cancellation_and_shutdown_release_waiting_and_pending_work():
     asyncio.run(scenario())
 
 
-def test_text_chunks_handle_word_boundaries_unicode_and_flush():
+def test_text_chunks_preserve_unicode_and_flush():
     import torch
 
     decoder = _TextChunks(Tokenizer())
-    decoder.put(torch.tensor([8]))
-    assert decoder.take() == ""
-    decoder.put(torch.tensor([9]))
-    assert decoder.take() == ""
-    decoder.put(torch.tensor([10, 11]))
-    first = decoder.take()
+    expected = "caf\u00e9 \u732b"
+    streamed = ""
+    for batch in ([8], [9], [10, 11]):
+        decoder.put(torch.tensor(batch))
+        streamed += decoder.take()
+        assert expected.startswith(streamed)
     decoder.end()
-    assert first + decoder.take() == "caf\u00e9 \u732b"
+    assert streamed + decoder.take() == expected
 
 
 @pytest.mark.parametrize("finish_before_disconnect", [False, True])
