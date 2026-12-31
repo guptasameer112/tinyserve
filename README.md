@@ -1,7 +1,8 @@
 # tinyserve
 
 A small vLLM-style inference engine built from scratch for TinyLlama-1.1B-Chat (FP16 on a Colab T4).
-TinyLlama remains the default. Native Qwen2.5-0.5B-Instruct support is implemented and awaiting Colab validation.
+TinyLlama remains the default. Native Qwen2.5-0.5B-Instruct support is
+[validated on a Colab T4](results/README.md#g1-status).
 
 See [MASTERPLAN.md](MASTERPLAN.md) for the roadmap and process rules.
 
@@ -65,7 +66,8 @@ not run inference. Unsupported architectures do not fall back to Hugging Face.
 Qwen2 support is limited to full causal attention and default RoPE. The loader
 uses the checkpoint stop IDs but keeps TinyServe's sampling defaults.
 `tinyserve.basics.load_model` remains the Hugging Face reference loader.
-See the [G1 notebook](notebooks/G1_native_qwen2.ipynb) for the validation procedure.
+See the [G1 notebook](notebooks/G1_native_qwen2.ipynb) to reproduce the
+FP32 Hugging Face comparison and FP16 paged decode checks.
 
 ## Layout
 

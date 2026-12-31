@@ -1,0 +1,107 @@
+{
+  "name": "G1_native_qwen2",
+  "timestamp_utc": "2026-12-31T09:13:00Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "c1f9d5e",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "model_type": "qwen2",
+    "triton_version": "3.8.0",
+    "eos_token_ids": [151645, 151643],
+    "prompt_token_ids": [
+      [151644, 8948, 198, 2610, 525, 1207, 16948, 11, 3465, 553, 54364, 14817, 13, 1446, 525, 264, 10950, 17847, 13, 151645, 198, 151644, 872, 198, 840, 20772, 1246, 11174, 54531, 1352, 13, 151645, 198, 151644, 77091, 198],
+      [151644, 8948, 198, 2610, 525, 1207, 16948, 11, 3465, 553, 54364, 14817, 13, 1446, 525, 264, 10950, 17847, 13, 151645, 198, 151644, 872, 198, 675, 2326, 32875, 323, 7512, 1817, 13, 151645, 198, 151644, 77091, 198]
+    ],
+    "fp32_hf_parity": [
+      {"prefix_tokens": 36, "next_token_id": 59039, "max_abs_logit_diff": 9.72747802734375e-05},
+      {"prefix_tokens": 37, "next_token_id": 54531, "max_abs_logit_diff": 9.72747802734375e-05},
+      {"prefix_tokens": 38, "next_token_id": 525, "max_abs_logit_diff": 9.72747802734375e-05},
+      {"prefix_tokens": 39, "next_token_id": 14122, "max_abs_logit_diff": 9.72747802734375e-05}
+    ],
+    "block_size": 16,
+    "new_tokens_per_request": 20,
+    "fp16_contiguous_ids": [
+      [59039, 54531, 525, 14122, 553, 279, 21844, 315, 3100, 504, 11174, 90512, 13, 3197, 11174, 90512, 4399, 389, 3015, 6973],
+      [39814, 11, 358, 4172, 387, 6247, 311, 1492, 498, 829, 2326, 32875, 0, 5692, 525, 2326, 32875, 1447, 16, 13]
+    ],
+    "fp16_paged": {
+      "gather": {
+        "trace_after_first_prefill": [
+          ["decode", "prefill"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode"]
+        ],
+        "crossings": [
+          {"request_id": 0, "position": 48, "previous_block": 2, "write_block": 6, "slot_in_block": 0},
+          {"request_id": 1, "position": 48, "previous_block": 5, "write_block": 7, "slot_in_block": 0}
+        ],
+        "generated_ids": [
+          [59039, 54531, 525, 14122, 553, 279, 21844, 315, 3100, 504, 11174, 90512, 13, 3197, 11174, 90512, 4399, 389, 3015, 6973],
+          [39814, 11, 358, 4172, 387, 6247, 311, 1492, 498, 829, 2326, 32875, 0, 5692, 525, 2326, 32875, 1447, 16, 13]
+        ]
+      },
+      "triton": {
+        "trace_after_first_prefill": [
+          ["decode", "prefill"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode", "decode"],
+          ["decode"]
+        ],
+        "crossings": [
+          {"request_id": 0, "position": 48, "previous_block": 2, "write_block": 6, "slot_in_block": 0},
+          {"request_id": 1, "position": 48, "previous_block": 5, "write_block": 7, "slot_in_block": 0}
+        ],
+        "generated_ids": [
+          [59039, 54531, 525, 14122, 553, 279, 21844, 315, 3100, 504, 11174, 90512, 13, 3197, 11174, 90512, 4399, 389, 3015, 6973],
+          [39814, 11, 358, 4172, 387, 6247, 311, 1492, 498, 829, 2326, 32875, 0, 5692, 525, 2326, 32875, 1447, 16, 13]
+        ]
+      }
+    },
+    "test_run": {
+      "stdout": "........................................................................ [ 40%]\n........................................................................ [ 81%]\n.................................                                        [100%]\n177 passed in 25.71s\n",
+      "stderr": "",
+      "returncode": 0
+    }
+  }
+}

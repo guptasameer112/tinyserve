@@ -4,6 +4,31 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## G1 status
+
+[G1_native_qwen2.json](G1_native_qwen2.json) preserves the Colab T4 run at
+`2026-12-31T09:13:00Z`, source `c1f9d5e`, with Transformers 5.24.1 and Triton
+3.8.0. All 177 tests passed in 25.71 seconds with no skips.
+
+On `Qwen/Qwen2.5-0.5B-Instruct`, native FP32 logits matched Hugging Face eager
+within tolerance on four prefixes of 36-39 tokens. The maximum absolute
+logit difference was `9.72747802734375e-05`, and the top token matched at
+every position. The checkpoint loader preserved both stop IDs (`151645`
+and `151643`).
+
+In FP16, paged gather and Triton each matched all 20 greedy tokens per
+request from the separate contiguous-cache baseline. Both requests started
+with 36-token prompts. Each paged run included one mixed prefill/decode
+batch and 18 batches with two decode rows. At zero-based position 48,
+request 0 moved from physical block 2 to block 6, and request 1 moved from
+block 5 to block 7. Both writes went to slot 0 of their next block. This
+validates Triton decode with seven query heads per KV head for this workload.
+
+The FP16 runs disabled EOS to keep request lengths fixed. This is a
+correctness check, not a throughput or latency benchmark. It did not
+exercise the Qwen HTTP endpoint or CUDA graphs. TinyLlama remains the
+default checkpoint.
+
 ## F3b status
 
 [F3b_cuda_graph_streaming.json](F3b_cuda_graph_streaming.json) preserves the
