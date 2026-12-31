@@ -4,6 +4,29 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## F3 status
+
+[F3_cuda_graph_decode.json](F3_cuda_graph_decode.json) preserves the Colab
+T4 run at `2026-12-31T06:08:20Z`, source `42267a4`, with Triton 3.8.0. All
+53 tests passed in 21.16 seconds with no skips. On real FP16 TinyLlama, both
+input token IDs matched the normal eager path exactly in logits and greedy
+choices. Decode-slot K/V writes passed the per-layer tolerance checks.
+
+| Prepared execution | Median (ms/decode) | Range (ms/decode) |
+|---|---:|---:|
+| Eager | 28.19 | 27.43-65.07 |
+| CUDA graph replay | 12.55 | 12.04-13.45 |
+
+Replay was faster in all 12 pairs. The median of the paired reductions was
+**56.02%**. Capture took 51.64 ms after warmup. The first replay took
+18.47 ms. Neither was included in the steady-state timing samples.
+
+Both timed paths used the same model, Triton kernel, and prepared metadata
+for one request with 129 visible tokens. They repeatedly wrote the same
+cache slot. The comparison did not time prefill, input-buffer updates,
+metadata preparation, or scheduling. It does not establish an end-to-end
+generation or serving speedup. The serving engine is unchanged.
+
 ## G4d status
 
 [G4d_int8_paged_decode.json](G4d_int8_paged_decode.json) preserves the Colab

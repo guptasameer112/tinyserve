@@ -1,0 +1,72 @@
+{
+  "name": "F3_cuda_graph_decode",
+  "timestamp_utc": "2026-12-31T06:08:20Z",
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "git_sha": "42267a4",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.1"
+  },
+  "data": {
+    "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "model_revision": null,
+    "triton_version": "3.8.0",
+    "scope": "FP16 TinyLlama, one fixed-slot paged decode forward with Triton attention and GPU greedy selection; no scheduler or length advance",
+    "timing_method": "synchronized wall time for prepared eager versus CUDA graph replay; alternating paired order",
+    "warmup_steps": 3,
+    "steps_per_sample": 8,
+    "pairs_per_case": 12,
+    "prompt_token_ids": [
+      1,450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204,975,278,17366,11203,29889,
+      450,4996,17354,1701,29916,432,17204
+    ],
+    "test_run": {
+      "stdout": ".....................................................                    [100%]\n53 passed in 21.16s\n",
+      "stderr": "",
+      "returncode": 0
+    },
+    "case": {
+      "prompt_tokens": 128,
+      "visible_tokens": 129,
+      "block_size": 16,
+      "capture_ms": 51.64242899996907,
+      "first_replay_ms": 18.466584000009334,
+      "parity": [
+        {"input_token_id": 975, "greedy_token_id": 278, "max_abs_logit_error_vs_public_eager": 0.0},
+        {"input_token_id": 976, "greedy_token_id": 957, "max_abs_logit_error_vs_public_eager": 0.0}
+      ],
+      "latency_ms_per_decode": {
+        "eager": {"min_ms": 27.433472499993172, "median_ms": 28.19216668750002, "max_ms": 65.0682790000019},
+        "graph": {"min_ms": 12.03771549999999, "median_ms": 12.550699249999298, "max_ms": 13.446449999996446}
+      },
+      "paired_latency_reduction_fraction": 0.5601757310881796,
+      "graph_faster_pairs": 12,
+      "pairs": [
+        {"first": "eager", "eager_ms": 28.666548374999934, "graph_ms": 13.446449999996446},
+        {"first": "graph", "eager_ms": 53.506739749998644, "graph_ms": 12.531778999999688},
+        {"first": "eager", "eager_ms": 65.0682790000019, "graph_ms": 12.388682375004123},
+        {"first": "graph", "eager_ms": 27.815158374998816, "graph_ms": 12.569619499998907},
+        {"first": "eager", "eager_ms": 27.97577862499878, "graph_ms": 12.40048237499991},
+        {"first": "graph", "eager_ms": 29.312347374997216, "graph_ms": 12.571679499998822},
+        {"first": "eager", "eager_ms": 27.629138874999626, "graph_ms": 12.03771549999999},
+        {"first": "graph", "eager_ms": 27.6660461249989, "graph_ms": 12.64958050000331},
+        {"first": "eager", "eager_ms": 28.408554750001258, "graph_ms": 12.397229874999027},
+        {"first": "graph", "eager_ms": 27.704777125002522, "graph_ms": 12.614771875000486},
+        {"first": "eager", "eager_ms": 27.433472499993172, "graph_ms": 12.385718624997821},
+        {"first": "graph", "eager_ms": 30.455633875000387, "graph_ms": 12.605230625005959}
+      ]
+    }
+  }
+}
