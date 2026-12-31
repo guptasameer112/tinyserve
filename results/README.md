@@ -4,6 +4,26 @@ These JSON files contain saved Colab observations, not fresh local runs.
 Each result includes the original UTC timestamp, GPU/library environment,
 git SHA and lesson data.
 
+## G4c status
+
+[G4c_int8_value_generation.json](G4c_int8_value_generation.json) preserves
+the Colab T4 run at `2026-12-31T05:28:46Z`, source `95e0660`. All 57 tests
+passed in 13.44 seconds with no skips. TinyLlama used its normal FP16 cache
+or a contiguous cache with FP16 keys and INT8 historical values. Both runs
+fed back their own greedy choices for 32 outputs with EOS stopping disabled.
+
+| Prompt | Matching output IDs | FP16 cache bytes | INT8-V cache bytes | Peak absolute logit error |
+|---|---:|---:|---:|---:|
+| Ordinary question (19 prompt tokens) | 32/32 | 1,148,928 | 879,648 | 0.0625 |
+| Repeated sentence (128 prompt tokens) | 32/32 | 3,604,480 | 2,759,680 | 0.0859375 |
+
+Allocated KV tensor storage fell **23.4375%** at the same capacity for both
+prompts, including the FP32 scales. First-output logits matched exactly;
+every later row had some logit drift, but its highest-scoring token stayed
+the same. These two continuations do not establish general generation quality
+or token parity. The experiment did not measure peak memory or decode speed
+and did not integrate with the paged cache.
+
 ## G4b status
 
 [G4b_int8_kv_activations.json](G4b_int8_kv_activations.json) preserves the Colab

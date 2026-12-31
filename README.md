@@ -229,9 +229,10 @@ See the [G4b results](results/README.md#g4b-status). The serving engine is uncha
 
 [G4c: Greedy generation with INT8 values](notebooks/G4c_int8_value_generation.ipynb)
 compares the normal FP16 cache with an experimental contiguous cache that
-stores FP16 keys and INT8 values. It measures token agreement, aligned logit
-error, and allocated KV tensor bytes. Colab validation is pending; the serving
-engine does not enable this cache.
+stores FP16 keys and INT8 values. All 57 Colab tests passed. Both prompts
+matched all 32 greedy outputs with 23.4375% less allocated KV tensor storage.
+See the [G4c results](results/README.md#g4c-status). The serving engine does
+not enable this cache.
 
 H includes the [blog](docs/blog.md), [compiled PDF](docs/tinyserve-study-guide.pdf)
 and [local PDF build instructions](docs/guide/README.md). The December 26, 2026
